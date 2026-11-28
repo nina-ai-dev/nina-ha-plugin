@@ -1,0 +1,20 @@
+# nina-ha-plugin: Nina's Home Assistant plugin (nina-live docs/design/plugins.md). The manifest names the plugin's
+# parts; nina-live's registry reads it (to come: the redesign's plugin step 3). Until then a part not yet here says
+# where it lives.
+name: home-assistant
+kind: full                      # knowledge | endpoints | full
+version: 0.1.0
+line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
+domains: [lights, air, media, comfort, scenes]   # domains/<pkg>: Metis packages; their images in domains/images.golden
+composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
+  - devices                     # the home's composition (image.golden)
+  - workspaces/live/domains     # Nina live: the persona, this plugin, nina-google-plugin
+interface: nina-narratives devices/iface/home.llp            # what the domains ask of the world (to move here)
+shared: nina-narratives devices/shared                       # the units every package includes (the home's map capacity)
+world: metis-worlds libs/semantic-world/go/home               # its world extension: the flat's topology and sensors
+scenarios: nina-narratives sitl/real/home                     # its acceptance with real Nina (to move here)
+binding:                        # the connector meeting the interface (to move here with nina-live's registry)
+  mcp: ha-mcp                   # Home Assistant's MCP server
+  code: nina-ha-integration hass/, cmd/nina/mcp.go; nina-live hatools/
+setup: [home_assistant]         # nina-live setup: its long-lived token
+cards: [nina-domain-card]       # nina-ha-integration ha-ui/www/nina
