@@ -10,7 +10,7 @@ guidance: |
   `room` is the room in the person's words.
 examples:
   - ["how warm is the bedroom", {"intent":"QUERY","room":"bedroom"}]
-  - ["is it cold in the lab", {"intent":"QUERY","room":"lab"}]
+  - ["is it cold in the bedroom", {"intent":"QUERY","room":"bedroom"}]
 spoken:
   heading: Spoken response (after the JSON)
   text: |

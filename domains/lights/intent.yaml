@@ -16,7 +16,7 @@ examples:
   - ["lights off", {"intent":"OFF","device":"lights"}]
   - ["turn on the living room lamp", {"intent":"ON","device":"living room lamp"}]
   - ["switch on the bedroom light", {"intent":"ON","device":"bedroom light"}]
-  - ["turn off the light in the lab", {"intent":"OFF","device":"lab light"}]
+  - ["turn off the light in the hallway", {"intent":"OFF","device":"hallway light"}]
   - ["turn on the oven", {"intent":"ON","device":"oven"}]
 spoken:
   heading: Spoken response (after the JSON)
