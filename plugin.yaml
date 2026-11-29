@@ -20,5 +20,6 @@ setup: [home_assistant]         # nina-live setup: its long-lived token
 config:                         # her Settings' card for this plugin (nina-live app/pluginconfig.go): kept on the machine
   - {key: url, label: "Home Assistant's address", kind: url, default: "http://homeassistant.local:8123", help: "where your Home Assistant answers"}
   - {key: token, label: "A long-lived access token", kind: secret, help: "Home Assistant: your profile, Security, Long-lived access tokens"}
+  - {key: exclude, label: "What Nina does not control", kind: text, help: "ids left out of her map at her next start (entities, areas or devices, comma separated): set by the 'What Nina controls' card"}
 cards: [nina-domain-card]       # the card types, nina-ha-integration ha-ui/www/nina (her presenter)
 web: web/cards.json             # her screens' tabs and Home cards for the home (nina-live docs/design/plugin-cards.md)
