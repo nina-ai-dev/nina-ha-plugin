@@ -171,7 +171,11 @@ func Found(version string, reg discover.Registries) string {
 			seen++
 		}
 	}
-	parts := []string{fmt.Sprintf("a %d-room home", len(m.Rooms)), n(len(m.Lights), "light", "lights"),
+	art := "a"
+	if r := fmt.Sprint(len(m.Rooms)); r[0] == '8' || r == "11" || r == "18" { // an 8-room, an 11-room
+		art = "an"
+	}
+	parts := []string{fmt.Sprintf("%s %d-room home", art, len(m.Rooms)), n(len(m.Lights), "light", "lights"),
 		n(len(m.Units), "ventilation unit", "ventilation units")}
 	if len(m.TVs) > 0 {
 		parts = append(parts, n(len(m.TVs), "TV", "TVs"))
