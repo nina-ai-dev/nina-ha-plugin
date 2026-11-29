@@ -104,7 +104,11 @@ class NinaHomeControlCard extends HTMLElement {
     });
     q(".test").addEventListener("click", async () => {
       if (this.editing) { q(".msg").textContent = "save first, then Test"; return; }
-      await act("plugin_test", "home-assistant", "connecting and looking at the home…");
+      const r = await act("plugin_test", "home-assistant", "connecting and looking at the home…");
+      if (r?.error) return;
+      // its answer: her panel's last word (read now: the settings event may have come before the action returned)
+      const st = await fetch(`${this.panel}/api/state`).then((x) => x.json()).catch(() => null);
+      q(".msg").textContent = st?.facts?.settings?.market?.last || "tested";
     });
     q(".restart").addEventListener("click", () => act("plugin_restart", "", "restarting: back in a few seconds"));
     this.panel = panelOf(this.c);
