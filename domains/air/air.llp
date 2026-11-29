@@ -20,8 +20,8 @@ layers (dyn).
 stages (serve).
 include "../shared/home_world.llp".
 include "../iface/home.llp".
-include "air_which.llp".                  % a unit named without its room: which room? (world/gen_map.py)
-include "air_fan.llp".                  % a scene's wish from the director, one per unit (world/gen_map.py)
+include "air_which.llp".                  % a unit named without its room: which room? (fixed, the rooms named at runtime)
+include "air_fan.llp".                  % a scene's wish, per unit the map places
 
 type air_act {on off night boost normal heat winter scene}.
 
@@ -207,5 +207,12 @@ stage serve {
 #init unit_ok(u2) 1
 #query done(on)
 #steps 4
-% the latch of air_fan.llp: the home mode at the start
-#init swept(home) 1
+% the latches of air_fan.llp: every slot at home at the start
+#init unit_swept(u1, home) 1
+#init unit_swept(u2, home) 1
+#init unit_swept(u3, home) 1
+#init unit_swept(u4, home) 1
+#init unit_swept(u5, home) 1
+#init unit_swept(u6, home) 1
+#init unit_swept(u7, home) 1
+#init unit_swept(u8, home) 1

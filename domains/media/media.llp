@@ -7,7 +7,7 @@ layers (dyn).
 stages (serve).
 include "../shared/home_world.llp".
 include "../iface/home.llp".
-include "media_fan.llp".                % a scene's wish from the director, one per TV (world/gen_map.py)
+include "media_fan.llp".                % a scene's wish, per TV the map places
 
 type media_act {on off volume ir scene}.
 type key {power up down}.
@@ -85,5 +85,8 @@ stage serve {
 #init ir_absent 1
 #query done(on)
 #steps 4
-% the latch of media_fan.llp: the home mode at the start
-#init swept(home) 1
+% the latches of media_fan.llp: every slot at home at the start
+#init tv_swept(t1, home) 1
+#init tv_swept(t2, home) 1
+#init tv_swept(t3, home) 1
+#init tv_swept(t4, home) 1

@@ -15,8 +15,8 @@ layers (dyn).
 stages (serve).
 include "../shared/home_world.llp".
 include "../iface/home.llp".
-include "lights_which.llp".                  % a light named without its room: which room? (world/gen_map.py)
-include "lights_fan.llp".                % a scene's wish from the director, one per light (world/gen_map.py)
+include "lights_which.llp".                  % a light named without its room: which room? (fixed, the rooms named at runtime)
+include "lights_fan.llp".                % a scene's wish, per light the map places
 
 type lights_act {on off scene}.
 
@@ -77,7 +77,7 @@ stage serve {
 
   % ── what the person would want without asking ──
   %% Nobody has been in {R} for a while: I turn {L} off.
-  vacant_off [dyn] : $presence(nobody, R) * light_in(L, R) * light_lit(L) * $light_ok(L) -o light_dark(L) * auto_off(L).
+  vacant_off [dyn] : $presence(nobody, R) * $light_in(L, R) * light_lit(L) * $light_ok(L) -o light_dark(L) * auto_off(L).
   %% You came into {R} and it is dark: shall I turn the light on?
   welcome_dark [dyn] : entered(R) * $night * $room_unlit(R) -o suggest_light(R).
 }
@@ -90,5 +90,20 @@ stage serve {
 #query done(on)
 #query refused(on)
 #steps 4
-% the latch of lights_fan.llp: the home mode at the start
-#init swept(home) 1
+% the latches of lights_fan.llp: every slot at home at the start
+#init light_swept(l1, home) 1
+#init light_swept(l2, home) 1
+#init light_swept(l3, home) 1
+#init light_swept(l4, home) 1
+#init light_swept(l5, home) 1
+#init light_swept(l6, home) 1
+#init light_swept(l7, home) 1
+#init light_swept(l8, home) 1
+#init light_swept(l9, home) 1
+#init light_swept(l10, home) 1
+#init light_swept(l11, home) 1
+#init light_swept(l12, home) 1
+#init light_swept(l13, home) 1
+#init light_swept(l14, home) 1
+#init light_swept(l15, home) 1
+#init light_swept(l16, home) 1

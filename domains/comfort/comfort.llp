@@ -66,35 +66,35 @@ stage serve {
 
   % ── advice on an edge, given on a sure level only; a doubtful one is noted, never advised on ──
   %% {R} is getting warm and its ventilation is stopped: shall I start it?
-  warm_start [dyn] : got_warm(R) * $heat(warm, R) * unit_in(U, R) * $power(off, U) -o advise_air(R).
+  warm_start [dyn] : got_warm(R) * $heat(warm, R) * $unit_in(U, R) * $power(off, U) -o advise_air(R).
   %% {R} is getting warm; its ventilation is already running.
-  warm_running [dyn] : got_warm(R) * $heat(warm, R) * unit_in(U, R) * $power(on, U) -o noted(R).
+  warm_running [dyn] : got_warm(R) * $heat(warm, R) * $unit_in(U, R) * $power(on, U) -o noted(R).
   %% {R} is getting warm; its ventilation has not confirmed its last switch, so I advise nothing yet.
-  warm_unconfirmed [dyn] : got_warm(R) * $heat(warm, R) * unit_in(U, R) * $power(unconfirmed, U) -o noted(R).
+  warm_unconfirmed [dyn] : got_warm(R) * $heat(warm, R) * $unit_in(U, R) * $power(unconfirmed, U) -o noted(R).
   %% {R} is getting warm and has no ventilation unit: opening a window would help.
-  warm_no_unit [dyn] : got_warm(R) * $heat(warm, R) * no_unit(R) -o advise_open(R).
+  warm_no_unit [dyn] : got_warm(R) * $heat(warm, R) * $no_unit(R) -o advise_open(R).
   %% {R} may be getting warm; the reading is borderline, so I advise nothing yet.
   warm_unsure [dyn] : got_warm(R) * $heat(maybe_warm, R) -o noted(R).
   %% {R} is getting cold and its ventilation runs without the heater: shall I turn the heater on?
-  cold_heat [dyn] : got_cold(R) * $chill(cold, R) * unit_in(U, R) * $power(on, U) * $heater_off(U) -o advise_heater(R).
+  cold_heat [dyn] : got_cold(R) * $chill(cold, R) * $unit_in(U, R) * $power(on, U) * $heater_off(U) -o advise_heater(R).
   %% {R} is getting cold; the heater is already on.
-  cold_heating [dyn] : got_cold(R) * $chill(cold, R) * unit_in(U, R) * $heater_on(U) -o noted(R).
+  cold_heating [dyn] : got_cold(R) * $chill(cold, R) * $unit_in(U, R) * $heater_on(U) -o noted(R).
   %% {R} is getting cold; its ventilation is stopped.
-  cold_stopped [dyn] : got_cold(R) * $chill(cold, R) * unit_in(U, R) * $power(off, U) * $heater_off(U) -o noted(R).
+  cold_stopped [dyn] : got_cold(R) * $chill(cold, R) * $unit_in(U, R) * $power(off, U) * $heater_off(U) -o noted(R).
   %% {R} is getting cold; its ventilation has not confirmed its last switch, so I advise nothing yet.
-  cold_unconfirmed [dyn] : got_cold(R) * $chill(cold, R) * unit_in(U, R) * $power(unconfirmed, U) * $heater_off(U) -o noted(R).
+  cold_unconfirmed [dyn] : got_cold(R) * $chill(cold, R) * $unit_in(U, R) * $power(unconfirmed, U) * $heater_off(U) -o noted(R).
   %% {R} is getting cold and has no ventilation unit.
-  cold_no_unit [dyn] : got_cold(R) * $chill(cold, R) * no_unit(R) -o noted(R).
+  cold_no_unit [dyn] : got_cold(R) * $chill(cold, R) * $no_unit(R) -o noted(R).
   %% {R} may be getting cold; the reading is borderline, so I advise nothing yet.
   cold_unsure [dyn] : got_cold(R) * $chill(maybe_cold, R) -o noted(R).
   %% {R} is getting humid and its ventilation is stopped: shall I start it?
-  humid_start [dyn] : got_humid(R) * $damp(humid, R) * unit_in(U, R) * $power(off, U) -o advise_air(R).
+  humid_start [dyn] : got_humid(R) * $damp(humid, R) * $unit_in(U, R) * $power(off, U) -o advise_air(R).
   %% {R} is getting humid; its ventilation is already running.
-  humid_running [dyn] : got_humid(R) * $damp(humid, R) * unit_in(U, R) * $power(on, U) -o noted(R).
+  humid_running [dyn] : got_humid(R) * $damp(humid, R) * $unit_in(U, R) * $power(on, U) -o noted(R).
   %% {R} is getting humid; its ventilation has not confirmed its last switch, so I advise nothing yet.
-  humid_unconfirmed [dyn] : got_humid(R) * $damp(humid, R) * unit_in(U, R) * $power(unconfirmed, U) -o noted(R).
+  humid_unconfirmed [dyn] : got_humid(R) * $damp(humid, R) * $unit_in(U, R) * $power(unconfirmed, U) -o noted(R).
   %% {R} is getting humid and has no ventilation unit: opening a window would help.
-  humid_no_unit [dyn] : got_humid(R) * $damp(humid, R) * no_unit(R) -o advise_open(R).
+  humid_no_unit [dyn] : got_humid(R) * $damp(humid, R) * $no_unit(R) -o advise_open(R).
   %% {R} may be getting humid; the reading is borderline, so I advise nothing yet.
   humid_unsure [dyn] : got_humid(R) * $damp(maybe_humid, R) -o noted(R).
 }
