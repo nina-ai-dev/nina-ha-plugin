@@ -2,10 +2,9 @@
 // Assistant"). Both talk to Nina only through her panel (/api/state, /api/do, /api/events, /api/recent): never to
 // Home Assistant, whose devices she reaches only through her rules (the user's actuation policy; nina-plugins check).
 //
-//   nina-home-control-card   her Settings: the home in a sentence, and what she may control. Her discovery's
-//                            candidates (her panel's plugins view: market.home), a checkbox per room and per device by
-//                            kind; what is unchecked is the plugin's setting 'exclude' (ids), left out of her map at her
-//                            next start, so her rules know nothing of it (she says she does not control it).
+//   nina-home-control-card   her Settings: the home in a sentence, and what she controls, by kind and room, as her
+//                            discovery found it (her panel's plugins view: market.home). Read only: what she may reach is
+//                            the Home Assistant token's (its user and permissions), not a list kept here (the user, 2026-11-29).
 //   nina-home-log-card       her Home page: what she did in the home, in words: the action, its effect, a refusal, an
 //                            error (her home tools' results, newest first).
 
@@ -74,82 +73,37 @@ class NinaHomeControlCard extends HTMLElement {
     if (this.root) return;
     this.root = this.attachShadow({ mode: "open" });
     this.root.innerHTML = `<style>${CSS}</style><div class="card"><h3>What Nina controls</h3>
-      <div class="sub">in your home, through Home Assistant: what you tick, her rules may switch; what you untick does not exist for her</div>
+      <div class="sub">in your home, as her discovery found it through Home Assistant: what she may reach is your Home Assistant token's to give</div>
       <div class="topo"></div><div class="list"><div class="empty">Asking her panel…</div></div>
-      <details class="skipped" hidden><summary></summary><div></div></details>
-      <div class="row"><button class="save">Save</button><button class="ghost restart" hidden>Restart Nina</button><span class="msg"></span></div></div>`;
+      <details class="skipped" hidden><summary></summary><div></div></details></div>`;
     this.panel = panelOf(this.c);
-    const q = (s) => this.root.querySelector(s);
-    q(".save").addEventListener("click", () => this.save());
-    q(".restart").addEventListener("click", () => this.act("plugin_restart", "", "restarting: back in a few seconds"));
-    q(".list").addEventListener("change", (e) => this.changed(e));
     fetch(`${this.panel}/api/state`).then((r) => r.json()).then((s) => this.take(s.facts?.settings?.market))
-      .catch(() => (q(".list").innerHTML = '<div class="empty">Her panel is not reachable.</div>'));
-    stream(this.panel).addEventListener("ev", (m) => { const e = JSON.parse(m.data); if (e.ev === "settings" && e.market && !this.dirty) this.take(e.market); });
+      .catch(() => (this.root.querySelector(".list").innerHTML = '<div class="empty">Her panel is not reachable.</div>'));
+    stream(this.panel).addEventListener("ev", (m) => { const e = JSON.parse(m.data); if (e.ev === "settings" && e.market) this.take(e.market); });
   }
-  getCardSize() { return 8; }
-  async act(action, arg, wait) {
-    const m = this.root.querySelector(".msg");
-    if (wait) m.textContent = wait;
-    const r = await fetch(`${this.panel}/api/do`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, arg }) })
-      .then((r) => r.json()).catch((e) => ({ error: String(e) }));
-    m.textContent = r?.error || "";
-    return r;
-  }
+  getCardSize() { return 6; }
   take(market) {
     const q = (s) => this.root.querySelector(s);
     const home = market?.home;
-    if (!home?.candidates) { q(".list").innerHTML = '<div class="empty">Her discovery has found no home yet (Home Assistant not reached, or discovery off).</div>'; return; }
-    this.cands = home.candidates;
-    this.excluded = new Set(String(home.exclude || "").split(",").map((s) => s.trim()).filter(Boolean));
-    this.render();
-  }
-  render() {
-    const q = (s) => this.root.querySelector(s), cands = this.cands;
-    q(".topo").textContent = topology(cands, this.excluded);
-    const usable = cands.filter((c) => c.kind !== "room" && (c.status === "bound" || c.status === "excluded" || c.status === "unsupported"));
+    if (!home?.candidates) { q(".list").innerHTML = '<div class="empty">Her discovery has found no home yet: give Home Assistant\'s address and token in her Plugins card, then Test.</div>'; return; }
+    const cands = home.candidates;
+    q(".topo").textContent = topology(cands, new Set());
+    const usable = cands.filter((c) => c.kind !== "room" && (c.status === "bound" || c.status === "unsupported" || c.status === "excluded"));
     const byKind = {};
     for (const c of usable) ((byKind[c.kind] ||= {})[c.room || "no room"] ||= []).push(c);
     const order = [...KINDS.map(([k]) => k), ...Object.keys(byKind).filter((k) => !kindTitle[k])];
     let h = "";
     for (const k of order.filter((k) => byKind[k])) {
       h += `<div class="kind">${esc(kindTitle[k] || k)}</div>`;
-      for (const [room, ds] of Object.entries(byKind[k])) {
-        const can = ds.filter((d) => d.status !== "unsupported");
-        const on = can.filter((d) => !this.excluded.has(d.entity));
-        const all = can.length && on.length === can.length, some = on.length > 0 && !all;
-        h += `<div class="room"><label><input type="checkbox" data-room="${esc(k)}|${esc(room)}" ${all ? "checked" : ""} ${some ? 'data-some="1"' : ""} ${can.length ? "" : "disabled"}>${esc(kindTitle[k] || k)} in the ${esc(room)}</label>`;
-        h += `<div class="devs">` + ds.map((d) => d.status === "unsupported"
-          ? `<span class="muted" title="${esc(d.reason || "")}">${esc(d.name)} (not yet: no rules for it)</span>`
-          : `<label><input type="checkbox" data-id="${esc(d.entity)}" ${this.excluded.has(d.entity) ? "" : "checked"}>${esc(d.name)}</label>`).join("") + `</div></div>`;
-      }
+      for (const [room, ds] of Object.entries(byKind[k]))
+        h += `<div class="room">in the ${esc(room)}: ` + ds.map((d) => d.status === "bound" ? esc(d.name)
+          : `<span class="muted" title="${esc(d.reason || "")}">${esc(d.name)} (seen, no rules for it yet)</span>`).join(", ") + `</div>`;
     }
     q(".list").innerHTML = h || '<div class="empty">Nothing in the home she could control.</div>';
-    this.root.querySelectorAll("input[data-some]").forEach((i) => (i.indeterminate = true));
     const sk = cands.filter((c) => c.status === "skipped" || c.status === "overflow");
     const det = q(".skipped"); det.hidden = !sk.length;
     det.querySelector("summary").textContent = `${sk.length} more Home Assistant has, left out (disabled, hidden, diagnostic, no room)`;
     det.querySelector("div").innerHTML = sk.map((c) => `${esc(c.name || c.entity)} <span class="muted">${esc(c.reason || c.status)}</span>`).join("<br>");
-  }
-  changed(e) {
-    const i = e.target;
-    if (i.dataset.id) { i.checked ? this.excluded.delete(i.dataset.id) : this.excluded.add(i.dataset.id); }
-    else if (i.dataset.room) { // a room's row: all its devices of that kind on or off
-      const [k, room] = i.dataset.room.split("|");
-      for (const c of this.cands) if (c.kind === k && (c.room || "no room") === room && c.status !== "unsupported") i.checked ? this.excluded.delete(c.entity) : this.excluded.add(c.entity);
-    }
-    this.dirty = true;
-    this.render();
-    this.root.querySelector(".msg").textContent = "not saved yet";
-  }
-  async save() {
-    const ids = [...this.excluded].sort().join(",");
-    const r = await this.act("plugin_config", JSON.stringify({ plugin: "home-assistant", values: { exclude: ids } }), "keeping it…");
-    if (!r?.error) {
-      this.dirty = false;
-      this.root.querySelector(".msg").textContent = "kept: she takes it at her next start";
-      this.root.querySelector(".restart").hidden = false;
-    }
   }
 }
 

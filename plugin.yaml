@@ -17,9 +17,10 @@ binding:                        # the connector meeting the interface (to move h
   mcp: ha-mcp                   # Home Assistant's MCP server
   code: nina-ha-integration hass/, cmd/nina/mcp.go; nina-live hatools/
 setup: [home_assistant]         # nina-live setup: its long-lived token
-config:                         # her Settings' card for this plugin (nina-live app/pluginconfig.go): kept on the machine
+test: plugin_test               # her Settings' Test: connect with the address and token, discover the home, say what was found
+config:                         # her Settings' card for this plugin: where Home Assistant is and its token, nothing more; what Nina
+                                # may reach is the token's (Home Assistant's users and permissions), not a list here (the user, 2026-11-29)
   - {key: url, label: "Home Assistant's address", kind: url, default: "http://homeassistant.local:8123", help: "where your Home Assistant answers"}
   - {key: token, label: "A long-lived access token", kind: secret, help: "Home Assistant: your profile, Security, Long-lived access tokens"}
-  - {key: exclude, label: "What Nina does not control", kind: text, help: "ids left out of her map at her next start (entities, areas or devices, comma separated): set by the 'What Nina controls' card"}
 cards: [nina-domain-card]       # the card types, nina-ha-integration ha-ui/www/nina (her presenter)
 web: web/cards.json             # her screens' tabs and Home cards for the home (nina-live docs/design/plugin-cards.md)
