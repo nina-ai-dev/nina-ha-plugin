@@ -13,9 +13,10 @@ interface: nina-narratives devices/iface/home.llp            # what the domains 
 shared: nina-narratives devices/shared                       # the units every package includes (the home's map capacity)
 world: metis-worlds libs/semantic-world/go/home               # its world extension: the flat's topology and sensors
 scenarios: nina-narratives sitl/real/home                     # its acceptance with real Nina (to move here)
-binding:                        # the connector meeting the interface (to move here with nina-live's registry)
-  mcp: ha-mcp                   # Home Assistant's MCP server
-  code: nina-ha-integration hass/, cmd/nina/mcp.go; nina-live hatools/
+binding:                        # the connector meeting the interface: linked by the deployment's binary (nina-ha-integration cmd/nina, nina-pocket nina/)
+  go: binding/                  # package binding: registers "home-assistant" (registry.Home: discovery's registries, the home's far ends; Test)
+  code: hass/                   # Home Assistant's REST and websocket client (moved from nina-ha-integration, 2026-11-29)
+  mcp: ha-mcp                   # Home Assistant's MCP server (the deployment's hass.via mcp: still nina-ha-integration cmd/nina/mcp.go)
 setup: [home_assistant]         # nina-live setup: its long-lived token
 test: plugin_test               # her Settings' Test: connect with the address and token, discover the home, say what was found
 config:                         # her Settings' card for this plugin: where Home Assistant is and its token, nothing more; what Nina
