@@ -2,7 +2,8 @@
 // Assistant"). Both talk to Nina only through her panel (/api/state, /api/do, /api/events, /api/recent): never to
 // Home Assistant, whose devices she reaches only through her rules (the user's actuation policy; nina-plugins check).
 //
-//   nina-home-control-card   her Settings: the home in a sentence, and what she controls, by kind and room, as her
+//   nina-home-control-card   her Settings' Home Assistant card: its address and token (Save, Test: she connects and
+//                            discovers, and says what she found, Restart), then the home in a sentence and what she controls, by kind and room, as her
 //                            discovery found it (her panel's plugins view: market.home). Read only: what she may reach is
 //                            the Home Assistant token's (its user and permissions), not a list kept here (the user, 2026-11-29).
 //   nina-home-log-card       her Home page: what she did in the home, in words: the action, its effect, a refusal, an
@@ -72,10 +73,40 @@ class NinaHomeControlCard extends HTMLElement {
     this.c = c || {};
     if (this.root) return;
     this.root = this.attachShadow({ mode: "open" });
-    this.root.innerHTML = `<style>${CSS}</style><div class="card"><h3>What Nina controls</h3>
-      <div class="sub">in your home, as her discovery found it through Home Assistant: what she may reach is your Home Assistant token's to give</div>
+    this.root.innerHTML = `<style>${CSS}
+      .f label { display: block; font-size: .85em; margin: 8px 0 2px; opacity: .85; } .f label small { opacity: .6; margin-left: 6px; }
+      .f input { width: 100%; box-sizing: border-box; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15);
+                 background: rgba(0,0,0,.25); color: inherit; font: inherit; }
+      h4 { margin: 14px 0 2px; font-size: .78em; letter-spacing: .06em; text-transform: uppercase; opacity: .65; font-weight: 600; }</style>
+      <div class="card"><h3>Home Assistant</h3>
+      <div class="sub">where your Home Assistant is and its token; what she may reach is the token's to give</div>
+      <div class="f"><label>Home Assistant's address</label><input class="url" type="url" autocomplete="off" spellcheck="false">
+        <label>A long-lived access token <small class="tset"></small></label><input class="token" type="password" autocomplete="off" spellcheck="false"></div>
+      <div class="row"><button class="save">Save</button><button class="ghost test">Test</button><button class="ghost restart" hidden>Restart Nina</button><span class="msg"></span></div>
+      <h4>What Nina controls</h4>
       <div class="topo"></div><div class="list"><div class="empty">Asking her panel…</div></div>
       <details class="skipped" hidden><summary></summary><div></div></details></div>`;
+    const q = (s) => this.root.querySelector(s);
+    const act = async (action, arg, wait) => {
+      q(".msg").textContent = wait;
+      const r = await fetch(`${this.panel}/api/do`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, arg }) })
+        .then((r) => r.json()).catch((e) => ({ error: String(e) }));
+      q(".msg").textContent = r?.error || "";
+      return r;
+    };
+    q(".url").addEventListener("input", () => (this.editing = true));
+    q(".token").addEventListener("input", () => (this.editing = true));
+    q(".save").addEventListener("click", async () => {
+      const values = { url: q(".url").value.trim() };
+      if (q(".token").value.trim()) values.token = q(".token").value.trim();
+      const r = await act("plugin_config", JSON.stringify({ plugin: "home-assistant", values }), "keeping it…");
+      if (!r?.error) { this.editing = false; q(".token").value = ""; q(".msg").textContent = "kept: Test it, then restart her"; q(".restart").hidden = false; }
+    });
+    q(".test").addEventListener("click", async () => {
+      if (this.editing) { q(".msg").textContent = "save first, then Test"; return; }
+      await act("plugin_test", "home-assistant", "connecting and looking at the home…");
+    });
+    q(".restart").addEventListener("click", () => act("plugin_restart", "", "restarting: back in a few seconds"));
     this.panel = panelOf(this.c);
     fetch(`${this.panel}/api/state`).then((r) => r.json()).then((s) => this.take(s.facts?.settings?.market))
       .catch(() => (this.root.querySelector(".list").innerHTML = '<div class="empty">Her panel is not reachable.</div>'));
@@ -84,6 +115,14 @@ class NinaHomeControlCard extends HTMLElement {
   getCardSize() { return 6; }
   take(market) {
     const q = (s) => this.root.querySelector(s);
+    if (market?.last && /home-assistant|Home Assistant|connected/.test(market.last)) q(".msg").textContent = market.last; // the Test's answer
+    const set = (market?.settings || []).find((c) => c.name === "home-assistant");
+    if (set && !this.editing) {
+      const f = Object.fromEntries((set.fields || []).map((x) => [x.key, x]));
+      q(".url").value = f.url?.value || ""; q(".url").placeholder = f.url?.default || "http://homeassistant.local:8123";
+      q(".tset").textContent = f.token?.set ? "set" : "not set";
+      q(".token").placeholder = f.token?.set ? "kept: type to replace" : "paste it here (made in Home Assistant: your profile, Security)";
+    }
     const home = market?.home;
     if (!home?.candidates) { q(".list").innerHTML = '<div class="empty">Her discovery has found no home yet: give Home Assistant\'s address and token in her Plugins card, then Test.</div>'; return; }
     const cands = home.candidates;
