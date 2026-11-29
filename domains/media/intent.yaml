@@ -12,7 +12,9 @@ slots:
   device: string
   key: {enum: [POWER, UP, DOWN]}
 guidance: |
-  `device` is the device in the person's words. IR uses `device` and `key`.
+  `device` is the device in the person's words. IR uses `device` and `key`, and only when the person
+  asks for a key or a change on an infrared device. A question about the TV or a device ("is the TV on?",
+  "what is the TV doing?") is no intent: answer it from the home's lines; never press a key to find out.
 examples:
   - ["turn the tv on", {"intent":"ON","device":"tv"}]
   - ["switch off the television", {"intent":"OFF","device":"television"}]
