@@ -49,8 +49,16 @@ type damp_level {dry maybe_humid humid}.
 pred damp(damp_level, room) : home.
 
 stage serve {
+  % neither cold nor warm: its humidity decides the answer (2026-12-01: a humid room was called comfortable). The
+  % host gives exactly one of the three damp levels and humidity_unknown.
   %% {R} is comfortable.
-  ask_comfy [dyn] : cmd_comfort(R) * $chill(not_cold, R) * $heat(not_warm, R) -o said(comfort).
+  ask_comfy [dyn] : cmd_comfort(R) * $chill(not_cold, R) * $heat(not_warm, R) * $damp(dry, R) -o said(comfort).
+  %% {R} is humid; its temperature is comfortable.
+  ask_humid [dyn] : cmd_comfort(R) * $chill(not_cold, R) * $heat(not_warm, R) * $damp(humid, R) -o said(comfort).
+  %% {R} may be humid: its reading is borderline or old, so I am not sure. Its temperature is comfortable.
+  ask_maybe_humid [dyn] : cmd_comfort(R) * $chill(not_cold, R) * $heat(not_warm, R) * $damp(maybe_humid, R) -o said(comfort).
+  %% The temperature in {R} is comfortable; I can't tell its humidity.
+  ask_no_humidity [dyn] : cmd_comfort(R) * $chill(not_cold, R) * $heat(not_warm, R) * $humidity_unknown(R) -o said(comfort).
   %% {R} is cold.
   ask_cold [dyn] : cmd_comfort(R) * $chill(cold, R) -o said(comfort).
   %% {R} may be cold: its thermometer's reading is borderline or old, so I am not sure.
