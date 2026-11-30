@@ -136,6 +136,20 @@ stage serve {
   boost_unconfirmed [dyn] : cmd_air_boost(U) * $power(unconfirmed, U) * $normal_mode(U) -o refused(boost).
   %% I can't boost yet: {U} has not confirmed whether it runs. Ask me again in a moment.
   boost_unconfirmed_night [dyn] : cmd_air_boost(U) * $power(unconfirmed, U) * $night_mode(U) -o refused(boost).
+  % a unit that does not answer: each change the rules above would make is refused (2026-12-01: they left these
+  % requests untaken, and nobody was told). What needs no change (already so, stopped, not confirmed) is said as before.
+  %% I can't set night mode: {U} does not answer.
+  night_missing [dyn] : cmd_air_night(U) * $power(on, U) * $normal_mode(U) * $unit_missing(U) -o refused(night).
+  %% I can't set night mode: {U} does not answer.
+  night_missing_boost [dyn] : cmd_air_night(U) * $power(on, U) * $boost_mode(U) * $unit_missing(U) -o refused(night).
+  %% I can't boost: {U} does not answer.
+  boost_missing [dyn] : cmd_air_boost(U) * $power(on, U) * $normal_mode(U) * $unit_missing(U) -o refused(boost).
+  %% I can't boost: {U} does not answer.
+  boost_missing_night [dyn] : cmd_air_boost(U) * $power(on, U) * $night_mode(U) * $unit_missing(U) -o refused(boost).
+  %% I can't take {U} out of night mode: it does not answer.
+  normal_missing_night [dyn] : cmd_air_normal(U) * $night_mode(U) * $unit_missing(U) -o refused(normal).
+  %% I can't take {U} off boost: it does not answer.
+  normal_missing_boost [dyn] : cmd_air_normal(U) * $boost_mode(U) * $unit_missing(U) -o refused(normal).
 
   % ── the heater warms the air the unit brings in: it runs only with the fans ──
   %% I turn on the heater of {U}.
@@ -150,6 +164,10 @@ stage serve {
   heater_down [dyn] : cmd_heater_off(U) * heater_on(U) * $unit_ok(U) -o heater_off(U) * done(heat).
   %% The heater of {U} is already off.
   heater_off_already [dyn] : cmd_heater_off(U) * $heater_off(U) -o refused(heat).
+  %% I can't turn on the heater of {U}: it does not answer.
+  heater_missing [dyn] : cmd_heater_on(U) * $power(on, U) * $heater_off(U) * $unit_missing(U) -o refused(heat).
+  %% I can't turn off the heater of {U}: it does not answer.
+  heater_off_missing [dyn] : cmd_heater_off(U) * $heater_on(U) * $unit_missing(U) -o refused(heat).
 
   %% I put {U} in winter mode.
   winter_up [dyn] : cmd_winter_on(U) * winter_off(U) * $unit_ok(U) -o winter_on(U) * done(winter).
@@ -159,6 +177,10 @@ stage serve {
   winter_down [dyn] : cmd_winter_off(U) * winter_on(U) * $unit_ok(U) -o winter_off(U) * done(winter).
   %% {U} is not in winter mode.
   winter_off_already [dyn] : cmd_winter_off(U) * $winter_off(U) -o refused(winter).
+  %% I can't put {U} in winter mode: it does not answer.
+  winter_missing [dyn] : cmd_winter_on(U) * $winter_off(U) * $unit_missing(U) -o refused(winter).
+  %% I can't take {U} out of winter mode: it does not answer.
+  winter_off_missing [dyn] : cmd_winter_off(U) * $winter_on(U) * $unit_missing(U) -o refused(winter).
 
   % ── the scenes' wishes ──
   %% I stop {U} for the scene.
