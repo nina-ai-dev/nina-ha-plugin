@@ -1,0 +1,20 @@
+# The lights in Nina's ontology's terms (nina-narratives ontology/PORTING.md).
+# Not here yet: confirms, the reading that shows a lamp was switched. The gate has only the words of a request, not
+# the lamp the rules chose (l1), so until that is settled a done verb is "sent", and nothing is noted of it.
+# Not here: reports. What the lights do by themselves (vacant_off, a scene's sweep) has no request; the world's
+# register tells it from the readings (RUNTIME step 2).
+plugin: lights
+domain: lights
+ontology: nina_ontology 2
+
+concepts:
+  lamp: {match: broad, class: lighting, labels: {en: {pref: light, alt: [lamp]}, ro: {pref: lumină, alt: [lampă]}}}
+
+offers:
+  ON:  {deed: begin, class: lighting}
+  OFF: {deed: end, class: lighting}
+
+# What its ports measure. It has no light sensor: a lamp that is on is what makes light, not a measure of how light it
+# is. The home's mode is no quality.
+observes:
+  present: {quality: presence, sphere: here}
