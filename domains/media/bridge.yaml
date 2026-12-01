@@ -10,7 +10,7 @@ concepts:
 
 # KNOWN GAP: IR is not really a deed on viewing. A key goes to whatever device the remote is for, and the one named in
 # the catalog is an air conditioner: its power key would be asked as a setting of the viewing, so what speaks against
-# cooling would not be weighed. It must be settled before a remote is wired (today there is none: ir_none refuses
+# cooling would not be weighed. Her own proposals never use it (hers: false). It must be settled before a remote is wired (today there is none: ir_none refuses
 # every key). A wider class (function) is no way out: her proposals to set the airing or the lighting would be
 # ambiguous with it. No reading can show what a key did: it can only be sent.
 offers:
@@ -18,4 +18,4 @@ offers:
   "OFF":   {deed: end, class: viewing}
   LOUDER:  {deed: raise, class: viewing}
   QUIETER: {deed: lower, class: viewing}
-  IR:      {deed: set, class: viewing, where: {device: "*", key: "*"}}
+  IR:      {deed: set, class: viewing, where: {device: "*", key: "*"}, hers: false}
