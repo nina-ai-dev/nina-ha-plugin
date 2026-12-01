@@ -1,0 +1,26 @@
+# The TVs and Nina's ontology together (nina-narratives ontology/joint.py says what a step is). What is expected is
+# from the rules, not from a run.
+steps:
+  - {say: "louder with the TV off is refused", ask: LOUDER, as: owner, slots: {device: t1}, answer: go, rule: "louder_off[T=t1]", ends: refused, going: {}}
+  - {say: "the owner turns the TV on; it is only sent", ask: "ON", as: owner, slots: {device: t1}, answer: go, rule: "tv_up[T=t1]", ends: done, going: {}}
+  - {say: "a reading shows it is on", shown: true, going: {viewing: 1}}
+  - {say: "it is on already", ask: "ON", as: guest, slots: {device: t1}, answer: go, rule: "tv_on_already[T=t1]", ends: refused, going: {viewing: 1}}
+  - {say: "a guest may turn it up", ask: LOUDER, as: guest, slots: {device: t1}, answer: go, rule: "tv_louder[T=t1]", ends: done, going: {viewing: 1}}
+  - {say: "and the owner down", ask: QUIETER, as: owner, slots: {device: t1}, answer: go, rule: "tv_quieter[T=t1]", ends: done, going: {viewing: 1}}
+  - {say: "a service is barred; the media are never asked", ask: "OFF", as: service, slots: {device: t1}, answer: turned_away, rule: none, ends: none, going: {viewing: 1}}
+  - {say: "the TV stops answering", world: ["-tv_ok(t1)", "+tv_missing(t1)"]}
+  - {say: "so it cannot be turned off, and is still known to be on", ask: "OFF", as: owner, slots: {device: t1}, answer: go, rule: "tv_off_missing[T=t1]", ends: refused, going: {viewing: 1}}
+  - {say: "it answers again", world: ["-tv_missing(t1)", "+tv_ok(t1)"]}
+  - {say: "the owner turns it off; only sent", ask: "OFF", as: owner, slots: {device: t1}, answer: go, rule: "tv_down[T=t1]", ends: done, going: {viewing: 1}}
+  - {say: "a reading shows it is off", shown: true, going: {}}
+  - {say: "on again", ask: "ON", as: owner, slots: {device: t1}, answer: go, rule: "tv_up[T=t1]", ends: done, going: {}}
+  - {say: "but it did not obey, and nothing is known to be on", shown: false, going: {}}
+  - {say: "a TV she does not know", ask: "ON", as: owner, slots: {device: tx}, answer: go, rule: tv_on_unknown, ends: refused, going: {}}
+  - {say: "a scene's wish reaches the TV", world: ["+sweep_tv_off(t1)"]}
+  - {say: "it is turned off with no request, and she is told nothing", beat: true, rule: "sweep_tv[T=t1]", going: {}}
+  - {say: "a guest may not press a key; the media are never asked", ask: IR, as: guest, slots: {device: ir1, key: power}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "no remote is wired, so every key is refused", ask: IR, as: owner, slots: {device: ir1, key: power}, answer: go, rule: "ir_none[D=ir1,K=power]", ends: refused, going: {}}
+  # KNOWN GAP (see bridge.yaml): ir1 is an air conditioner, and its power key is asked as a setting of the viewing. When
+  # that is settled this step must change; a remote must not be wired before.
+  - {say: "were a remote wired", world: [-ir_absent, +ir_ready]}
+  - {say: "the air conditioner's power key would be let through as a setting of the viewing, and only sent", ask: IR, as: owner, slots: {device: ir1, key: power}, answer: go, rule: "ir_send[D=ir1,K=power]", ends: done, going: {}}
