@@ -1,0 +1,22 @@
+# The comfort advice and Nina's ontology together (nina-narratives ontology/joint.py says what a step is). What is
+# expected is from comfort's rules, and for the rainy day from the ontology's own trace 02. Comfort does nothing:
+# whoever asks, she is not asked, and nothing goes on because of it.
+steps:
+  - {say: "a room neither cold, warm nor humid", world: ["+chill(not_cold,r1)", "+heat(not_warm,r1)", "+damp(dry,r1)"]}
+  - {say: "a guest asks how the air is: answered, and she is not asked", ask: QUERY, as: guest, slots: {room: r1}, answer: own, rule: "ask_comfy[R=r1]", ends: done, going: {}}
+  - {say: "it turns cold", world: ["-chill(not_cold,r1)", "+chill(cold,r1)"]}
+  - {say: "and is said to be", ask: QUERY, as: owner, slots: {room: r1}, answer: own, rule: "ask_cold[R=r1]", ends: done, going: {}}
+  - {say: "not cold any more, and the hygrometer is silent", world: ["-chill(cold,r1)", "+chill(not_cold,r1)", "-damp(dry,r1)", "+humidity_unknown(r1)"]}
+  - {say: "what is not known is said to be unknown, not dry", ask: QUERY, as: owner, slots: {room: r1}, answer: own, rule: "ask_no_humidity[R=r1]", ends: done, going: {}}
+  - {say: "a room with no thermometer", world: ["+untracked(r4)"]}
+  - {say: "is refused", ask: QUERY, as: owner, slots: {room: r4}, answer: own, rule: "ask_untracked[R=r4]", ends: refused, going: {}}
+  - {say: "so is a room she does not know", ask: QUERY, as: owner, slots: {room: rx}, answer: own, rule: "ask_unknown", ends: refused, going: {}}
+  - {say: "it turns humid, and the room's unit is stopped", world: ["-humidity_unknown(r1)", "+damp(humid,r1)", "+got_humid(r1)", "+unit_in(u1,r1)"]}
+  # KNOWN CONFLICT, not decided: with rain outside too, comfort still advises airing (it does not read the humidity
+  # outside), and for the same humidity the ontology proposes dehumidifying. When it is decided whose advice a person
+  # hears, one of these two steps must change.
+  - {say: "comfort advises airing, by itself", beat: true, rule: "humid_start[R=r1,U=u1]", going: {}}
+  - say: "with cooking here and a humid, rainy outside, the ontology proposes dehumidifying and not airing"
+    tell: ["became(humidity,here,high)", "at(cooking,here)", "at(rain,outside)", "level_is(humidity,outside,high)"]
+    says: ["propose(begin,dehumidifying)"]
+    going: {}
