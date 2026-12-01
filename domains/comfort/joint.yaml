@@ -12,9 +12,10 @@ steps:
   - {say: "is refused", ask: QUERY, as: owner, slots: {room: r4}, answer: own, rule: "ask_untracked[R=r4]", ends: refused, going: {}}
   - {say: "so is a room she does not know", ask: QUERY, as: owner, slots: {room: rx}, answer: own, rule: "ask_unknown", ends: refused, going: {}}
   - {say: "it turns humid, and the room's unit is stopped", world: ["-humidity_unknown(r1)", "+damp(humid,r1)", "+got_humid(r1)", "+unit_in(u1,r1)"]}
-  # KNOWN CONFLICT, not decided: with rain outside too, comfort still advises airing (it does not read the humidity
-  # outside), and for the same humidity the ontology proposes dehumidifying. When it is decided whose advice a person
-  # hears, one of these two steps must change.
+  # DECIDED, NOT BUILT YET (the user, 2026-12-01): humidity is the Home Assistant domain's decision, so a person hears
+  # comfort's advice, and not the ontology's. With rain outside too they differ: comfort advises airing (it does not
+  # read the humidity outside), and the ontology proposes dehumidifying. The last step shows what must not be said
+  # or carried out once the link acts.
   - {say: "comfort advises airing, by itself", beat: true, rule: "humid_start[R=r1,U=u1]", going: {}}
   - say: "with cooking here and a humid, rainy outside, the ontology proposes dehumidifying and not airing"
     tell: ["became(humidity,here,high)", "at(cooking,here)", "at(rain,outside)", "level_is(humidity,outside,high)"]
