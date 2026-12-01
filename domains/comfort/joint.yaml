@@ -1,5 +1,5 @@
 # The comfort advice and Nina's ontology together (nina-narratives ontology/joint.py says what a step is). What is
-# expected is from comfort's rules, and for the rainy day from the ontology's own trace 02. Comfort does nothing:
+# expected is from comfort's rules, and for the last two steps from the ontology's. Comfort does nothing:
 # whoever asks, she is not asked, and nothing goes on because of it.
 steps:
   - {say: "a room neither cold, warm nor humid", world: ["+chill(not_cold,r1)", "+heat(not_warm,r1)", "+damp(dry,r1)"]}
@@ -12,12 +12,14 @@ steps:
   - {say: "is refused", ask: QUERY, as: owner, slots: {room: r4}, answer: own, rule: "ask_untracked[R=r4]", ends: refused, going: {}}
   - {say: "so is a room she does not know", ask: QUERY, as: owner, slots: {room: rx}, answer: own, rule: "ask_unknown", ends: refused, going: {}}
   - {say: "it turns humid, and the room's unit is stopped", world: ["-humidity_unknown(r1)", "+damp(humid,r1)", "+got_humid(r1)", "+unit_in(u1,r1)"]}
-  # DECIDED, NOT BUILT YET (the user, 2026-12-01): humidity is the Home Assistant domain's decision, so a person hears
-  # comfort's advice, and not the ontology's. With rain outside too they differ: comfort advises airing (it does not
-  # read the humidity outside), and the ontology proposes dehumidifying. The last step shows what must not be said
-  # or carried out once the link acts.
+  # Humidity is the Home Assistant domain's decision (the user, 2026-12-01): a person hears comfort's advice, and the
+  # ontology concludes nothing about it, whatever goes on here and outside.
   - {say: "comfort advises airing, by itself", beat: true, rule: "humid_start[R=r1,U=u1]", going: {}}
-  - say: "with cooking here and a humid, rainy outside, the ontology proposes dehumidifying and not airing"
+  - say: "with cooking here and a humid, rainy outside, the ontology concludes nothing"
     tell: ["became(humidity,here,high)", "at(cooking,here)", "at(rain,outside)", "level_is(humidity,outside,high)"]
-    says: ["propose(begin,dehumidifying)"]
+    says: []
+    going: {}
+  - say: "the control: stale air from the cooking is hers"
+    tell: ["became(freshness,here,low)", "at(cooking,here)"]
+    says: ["propose(begin,airing)"]
     going: {}

@@ -8,11 +8,12 @@ ontology: nina_ontology 2
 
 concepts:
   mode: {match: broad, class: scene, labels: {en: {pref: scene, alt: [mode]}, ro: {pref: scenă, alt: [mod]}}}
-  mood: {match: broad, class: scene, labels: {en: {pref: mood}, ro: {pref: atmosferă}}}
+  mood: {match: exact, class: mood, labels: {en: {pref: mood}, ro: {pref: atmosferă}}}
 
-# One deed, four verbs: where tells them apart for her own proposals, which must say the mode or the mood.
+# The mode is set, and where tells its three verbs apart. The mood is another deed (tune) on another class: a guest may
+# change the mood and not the mode (the user, 2026-12-01). A proposal of hers must say which mood.
 offers:
   NIGHT: {deed: set, class: scene, where: {mode: night}}
   AWAY:  {deed: set, class: scene, where: {mode: away}}
   HOME:  {deed: set, class: scene, where: {mode: home}}
-  MOOD:  {deed: set, class: scene, where: {mood: "*"}}
+  MOOD:  {deed: tune, class: mood, where: {mood: "*"}}

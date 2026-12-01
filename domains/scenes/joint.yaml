@@ -17,7 +17,5 @@ steps:
   - {say: "so it is home already", ask: HOME, as: owner, slots: {}, answer: go, rule: "scene_already[S=home]", ends: refused, going: {}}
   - {say: "the owner sets a mood", ask: MOOD, as: owner, slots: {mood: cozy}, answer: go, rule: "mood_set[M=cozy]", ends: done, going: {}}
   - {say: "and another", ask: MOOD, as: owner, slots: {mood: calm}, answer: go, rule: "mood_change[M=calm,M0=cozy]", ends: done, going: {}}
-  # DECIDED, NOT BUILT YET (the user, 2026-12-01): a guest may change the mood, and still not the home's mode. Both
-  # are set scene, and a guest is barred from set on any class, so the ontology must tell them apart first. Then this
-  # step must be let through, and the steps on the mode must stay turned away.
-  - {say: "a guest is turned away from a mood as well", ask: MOOD, as: guest, slots: {mood: lively}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "a guest may change the mood (the user's decision), and not the mode, as above", ask: MOOD, as: guest, slots: {mood: lively}, answer: go, rule: "mood_change[M=lively,M0=calm]", ends: done, going: {}}
+  - {say: "a service may not", ask: MOOD, as: service, slots: {mood: cozy}, answer: turned_away, rule: none, ends: none, going: {}}
