@@ -1,0 +1,22 @@
+# The scenes and Nina's ontology together (nina-narratives ontology/joint.py says what a step is). What is expected is
+# from the rules, not from a run. The packages a scene reaches (the lights, the TVs) are not in this check.
+steps:
+  - {say: "a guest may not change the home's mode (the user's decision); the scenes are never asked", ask: NIGHT, as: guest, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "nor may a service", ask: AWAY, as: service, slots: {}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "the owner sets the night", ask: NIGHT, as: owner, slots: {}, answer: go, rule: "scene_set[S=night,M=home]", ends: done, going: {}}
+  - {say: "a set is nothing that goes on, also when a reading shows it", shown: true, going: {}}
+  - {say: "it is night already", ask: NIGHT, as: member, slots: {}, answer: go, rule: "scene_already[S=night]", ends: refused, going: {}}
+  - {say: "the sun comes up", world: [+dawn]}
+  - {say: "the scenes ask whether to end the night, and change nothing", beat: true, rule: morning, going: {}}
+  - {say: "a member sets the home back", ask: HOME, as: member, slots: {}, answer: go, rule: "scene_set[S=home,M=night]", ends: done, going: {}}
+  - {say: "everybody leaves", world: [+left_home]}
+  - {say: "the scenes ask whether to set away, and change nothing", beat: true, rule: suggest_away, going: {}}
+  - {say: "the owner sets away", ask: AWAY, as: owner, slots: {}, answer: go, rule: "scene_set[S=away,M=home]", ends: done, going: {}}
+  - {say: "somebody comes home", world: [+came_home]}
+  - {say: "the home goes back from away by itself, and she is told nothing", beat: true, rule: arrive, going: {}}
+  - {say: "so it is home already", ask: HOME, as: owner, slots: {}, answer: go, rule: "scene_already[S=home]", ends: refused, going: {}}
+  - {say: "the owner sets a mood", ask: MOOD, as: owner, slots: {mood: cozy}, answer: go, rule: "mood_set[M=cozy]", ends: done, going: {}}
+  - {say: "and another", ask: MOOD, as: owner, slots: {mood: calm}, answer: go, rule: "mood_change[M=calm,M0=cozy]", ends: done, going: {}}
+  # NOT DECIDED: the user decided that guests cannot change the home's mode. A mood is set scene too, so a guest is
+  # turned away from it as well. If guests may set a mood, it needs a class of its own, and this step must change.
+  - {say: "a guest is turned away from a mood as well", ask: MOOD, as: guest, slots: {mood: lively}, answer: turned_away, rule: none, ends: none, going: {}}

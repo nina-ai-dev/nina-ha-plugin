@@ -1,0 +1,18 @@
+# The scenes in Nina's ontology's terms (nina-narratives ontology/PORTING.md).
+# A set is nothing that goes on, so nothing is noted or confirmed. What night or away changes for her (part, the rest
+# that is assumed) is the world's register's to tell from the mode, also when the home changes it with no request
+# (arrive). Not here yet: that report (RUNTIME 1.3).
+plugin: scenes
+domain: scenes
+ontology: nina_ontology 2
+
+concepts:
+  mode: {match: broad, class: scene, labels: {en: {pref: scene, alt: [mode]}, ro: {pref: scenă, alt: [mod]}}}
+  mood: {match: broad, class: scene, labels: {en: {pref: mood}, ro: {pref: atmosferă}}}
+
+# One deed, four verbs: where tells them apart for her own proposals, which must say the mode or the mood.
+offers:
+  NIGHT: {deed: set, class: scene, where: {mode: night}}
+  AWAY:  {deed: set, class: scene, where: {mode: away}}
+  HOME:  {deed: set, class: scene, where: {mode: home}}
+  MOOD:  {deed: set, class: scene, where: {mood: "*"}}
