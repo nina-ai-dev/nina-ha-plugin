@@ -9,7 +9,7 @@
 //   nina-home-log-card       her Home page: what she did in the home, in words: the action, its effect, a refusal, an
 //                            error (her home tools' results, newest first).
 
-const panelOf = (c) => c.panel || (location.port === "8770" || location.port === "8781" ? location.origin
+const panelOf = (c) => c.panel || globalThis.NINA_PANEL || (location.port === "8770" || location.port === "8781" ? location.origin
   : location.protocol === "https:" ? `https://${location.hostname}` : `http://${location.hostname}:8770`);
 const stream = (panel) => ((window.__ninaStreams ||= {})[panel] ||= (() => {
   const t = new EventTarget();
