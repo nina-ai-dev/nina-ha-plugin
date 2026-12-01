@@ -1,0 +1,30 @@
+# The ventilation and Nina's ontology together (nina-narratives ontology/joint.py says what a step is). What is
+# expected is from the rules, not from a run. A unit's power is the world's: the rules read it and never change it.
+# A guest and the heater are left out: whether a guest may start the heating is the user's, and not decided.
+steps:
+  - {say: "the owner starts a unit; it is only sent", ask: "ON", as: owner, slots: {device: u1}, answer: go, rule: "air_on[U=u1]", ends: done, going: {}}
+  - {say: "before any reading, night mode is refused: it is stopped", ask: NIGHT, as: owner, slots: {device: u1}, answer: go, rule: "night_stopped[U=u1]", ends: refused, going: {}}
+  - {say: "the reading says it runs", world: ["-power(off,u1)", "+power(on,u1)", "-stopped(u1)"]}
+  - {say: "and that shows it was done", shown: true, going: {airing: 1}}
+  - {say: "it runs already", ask: "ON", as: owner, slots: {device: u1}, answer: go, rule: "on_already[U=u1]", ends: refused, going: {airing: 1}}
+  - {say: "a guest may not set it; the ventilation is never asked", ask: BOOST, as: guest, slots: {device: u1}, answer: turned_away, rule: none, ends: none, going: {airing: 1}}
+  - {say: "night mode; a setting is nothing that goes on", ask: NIGHT, as: owner, slots: {device: u1}, answer: go, rule: "air_night[U=u1]", ends: done, going: {airing: 1}}
+  - {say: "also when a reading shows it", shown: true, going: {airing: 1}}
+  - {say: "night mode already", ask: NIGHT, as: owner, slots: {device: u1}, answer: go, rule: "night_already[U=u1]", ends: refused, going: {airing: 1}}
+  - {say: "from night to boost", ask: BOOST, as: owner, slots: {device: u1}, answer: go, rule: "air_boost_from_night[U=u1]", ends: done}
+  - {say: "and back to normal", ask: NORMAL, as: owner, slots: {device: u1}, answer: go, rule: "normal_from_boost[U=u1]", ends: done}
+  - {say: "winter mode on", ask: WINTER_ON, as: owner, slots: {device: u1}, answer: go, rule: "winter_up[U=u1]", ends: done}
+  - {say: "winter mode off", ask: WINTER_OFF, as: owner, slots: {device: u1}, answer: go, rule: "winter_down[U=u1]", ends: done, going: {airing: 1}}
+  - {say: "the heater on; only sent", ask: HEAT_ON, as: owner, slots: {device: u1}, answer: go, rule: "heater_up[U=u1]", ends: done, going: {airing: 1}}
+  - {say: "a reading shows the heater is on", shown: true, going: {airing: 1, heating: 1}}
+  - {say: "a service is barred from stopping it", ask: HEAT_OFF, as: service, slots: {device: u1}, answer: turned_away, rule: none, ends: none, going: {airing: 1, heating: 1}}
+  - {say: "the heater off", ask: HEAT_OFF, as: owner, slots: {device: u1}, answer: go, rule: "heater_down[U=u1]", ends: done}
+  - {say: "a reading shows the heater is off", shown: true, going: {airing: 1}}
+  - {say: "the heater of a stopped unit is refused", ask: HEAT_ON, as: owner, slots: {device: u2}, answer: go, rule: "heater_stopped[U=u2]", ends: refused, going: {airing: 1}}
+  - {say: "nobody can say if the second unit runs", world: ["-power(off,u2)", "+power(unconfirmed,u2)"]}
+  - {say: "so it is not started", ask: "ON", as: owner, slots: {device: u2}, answer: go, rule: "on_unconfirmed[U=u2]", ends: refused, going: {airing: 1}}
+  - {say: "with no room said, which unit is asked and not guessed", ask: "OFF", as: owner, slots: {device: ua}, answer: go, rule: "which_air_off[W=units_rooms]", ends: refused, going: {airing: 1}}
+  - {say: "the owner stops the first; only sent", ask: "OFF", as: owner, slots: {device: u1}, answer: go, rule: "air_off_cold[U=u1]", ends: done, going: {airing: 1}}
+  - {say: "it did not obey: it still runs, and is still known to", shown: false, going: {airing: 1}}
+  - {say: "once more", ask: "OFF", as: owner, slots: {device: u1}, answer: go, rule: "air_off_cold[U=u1]", ends: done, going: {airing: 1}}
+  - {say: "and a reading shows it stopped", shown: true, going: {}}

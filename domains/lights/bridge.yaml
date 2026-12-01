@@ -17,4 +17,4 @@ offers:
 # What its ports measure. It has no light sensor: a lamp that is on is what makes light, not a measure of how light it
 # is. The home's mode is no quality.
 observes:
-  present: {quality: presence, sphere: here}
+  present: {quality: presence, sphere: here, level: high}

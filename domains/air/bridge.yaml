@@ -1,0 +1,28 @@
+# The ventilation in Nina's ontology's terms (nina-narratives ontology/PORTING.md).
+# Not here yet: confirms (see the lights' bridge): a done verb is "sent", and nothing is noted of it. And reports:
+# what the units do with no request (a scene's sweep) is the world's register's to tell (RUNTIME step 2).
+plugin: air
+domain: air
+ontology: nina_ontology 2
+
+concepts:
+  ventilation: {match: broad, class: airing, labels: {en: {pref: ventilation, alt: [vent, fan, recuperator]}, ro: {pref: ventilație, alt: [recuperator]}}}
+  heater:      {match: broad, class: heating, labels: {en: {pref: heater, alt: [heating]}, ro: {pref: încălzire}}}
+
+# A person names the verb. where is for her own proposal to set the airing: it must say which of the five it means, or
+# it is ambiguous, and nothing is done.
+offers:
+  ON:         {deed: begin, class: airing}
+  OFF:        {deed: end, class: airing}
+  NIGHT:      {deed: set, class: airing, where: {speed: night}}
+  BOOST:      {deed: set, class: airing, where: {speed: boost}}
+  NORMAL:     {deed: set, class: airing, where: {speed: normal}}
+  WINTER_ON:  {deed: set, class: airing, where: {winter: "on"}}
+  WINTER_OFF: {deed: set, class: airing, where: {winter: "off"}}
+  HEAT_ON:    {deed: begin, class: heating}
+  HEAT_OFF:   {deed: end, class: heating}
+
+# What its ports measure. out_cold is each unit's own outdoor sensor, and true means LOW. The rooms' temperature and
+# humidity are the comfort domain's ports. A unit that runs (unit_on) is what airs a room, not a measure of its air.
+observes:
+  out_cold: {quality: temperature, sphere: outside, level: low}
