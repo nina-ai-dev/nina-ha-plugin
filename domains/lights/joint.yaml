@@ -1,0 +1,24 @@
+# The lights and Nina's ontology together (nina-narratives ontology/joint.py says what a step is). What is expected is
+# from the rules (lights.llp, the ontology's agency), not from a run.
+steps:
+  - {say: "the owner turns a lamp on; it is only sent", ask: "ON", as: owner, slots: {device: l1}, answer: go, rule: "light_on[L=l1]", ends: done, going: {}}
+  - {say: "a reading shows it is on; now it is known", shown: true, going: {lighting: 1}}
+  - {say: "it is on already; she lets it through, the lights refuse, and nothing more is known", ask: "ON", as: owner, slots: {device: l1}, answer: go, rule: "on_already[L=l1]", ends: refused, going: {lighting: 1}}
+  - {say: "a guest may turn another on", ask: "ON", as: guest, slots: {device: l2}, answer: go, rule: "light_on[L=l2]", ends: done, going: {lighting: 1}}
+  - {say: "but it did not obey, and the reading says so; nothing more is known", shown: false, going: {lighting: 1}}
+  - {say: "the host puts the lights right", world: [-light_lit(l2), +light_dark(l2)], going: {lighting: 1}}
+  - {say: "the second lamp stops answering", world: [-light_ok(l2), +light_missing(l2)]}
+  - {say: "the lights refuse a lamp that does not answer", ask: "ON", as: owner, slots: {device: l2}, answer: go, rule: "on_missing[L=l2]", ends: refused, going: {lighting: 1}}
+  - {say: "a service is barred from it; the lights are never asked", ask: "OFF", as: service, slots: {device: l1}, answer: turned_away, rule: none, ends: none, going: {lighting: 1}}
+  - {say: "the owner turns the lamp off; it is only sent", ask: "OFF", as: owner, slots: {device: l1}, answer: go, rule: "light_off[L=l1]", ends: done, going: {lighting: 1}}
+  - {say: "a reading shows it is off", shown: true, going: {}}
+  - {say: "it is off already", ask: "OFF", as: owner, slots: {device: l1}, answer: go, rule: "off_already[L=l1]", ends: refused, going: {}}
+  - {say: "a light she does not know", ask: "ON", as: owner, slots: {device: lx}, answer: go, rule: "on_unknown", ends: refused, going: {}}
+  - {say: "nothing happens by itself", beat: true, rule: none, going: {}}
+  - {say: "a light with no room: which is meant is asked and not guessed, so the lights refuse it", ask: "ON", as: owner, slots: {device: la}, answer: go, rule: "which_light_on[W=lights_rooms]", ends: refused, going: {}}
+  - {say: "a lamp is turned on again", ask: "ON", as: owner, slots: {device: l1}, answer: go, rule: "light_on[L=l1]", ends: done, going: {}}
+  - {say: "and shown to be on", shown: true, going: {lighting: 1}}
+  - {say: "its room has been empty a while", world: ["+light_in(l1,r2)", "+presence(nobody,r2)"]}
+  # KNOWN GAP: the lights turn it off with no request, and the ontology still has it as going. It is told when the
+  # world's register is (RUNTIME step 2); then this step must say going: {}.
+  - {say: "the lights turn it off by themselves, and the ontology is not told yet", beat: true, rule: "vacant_off[R=r2,L=l1]", going: {lighting: 1}}
