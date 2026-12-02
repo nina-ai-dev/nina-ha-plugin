@@ -32,7 +32,8 @@ const kindTitle = Object.fromEntries(KINDS.map(([k, t]) => [k, t]));
 const CSS = `
   :host { display: block; }
   .card { border-radius: 14px; padding: 14px 16px; color: #f3eee8; font: 14px/1.4 Roboto, "Noto Sans", system-ui, sans-serif;
-          background: linear-gradient(180deg, rgba(36,30,28,.96), rgba(22,19,18,.98)); }
+          background: var(--nina-card-bg, linear-gradient(180deg, rgba(36,30,28,.96), rgba(22,19,18,.98))); /* her page's scene, when it gives one */
+          text-shadow: var(--nina-card-shadow, none); }
   h3 { margin: 0 0 2px; font-size: 16px; font-weight: 500; } .sub { opacity: .7; font-size: .85em; margin-bottom: 10px; }
   .topo { margin: 6px 0 12px; line-height: 1.45; }
   .kind { margin: 10px 0 4px; font-size: .78em; letter-spacing: .06em; text-transform: uppercase; opacity: .65; font-weight: 600; }
