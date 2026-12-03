@@ -1,0 +1,45 @@
+{
+  "format": "metis-image/1",
+  "name": "scenes",
+  "composition_key": null,
+  "toolchain": {
+    "metisc": "metisc",
+    "spec": [15, 16, 17]
+  },
+  "one_member": true,
+  "planner": null,
+  "director": null,
+  "members": [
+    {
+      "name": "scenes",
+      "role": "package",
+      "bundle": "members/scenes",
+      "bundle_key": "dbb3be7063af",
+      "wire_key": "a9d6ccebc96e1ca2dcdd932b6b41abb8355428e6fa9ac40013da9e89c1d9a10e",
+      "source_key": "f638aa6578a337ca55f1063c85e4d7058e1c37f0e05f296a0c4b2f08b5debf92",
+      "program": "scenes.llp",
+      "extensions": [],
+      "host": {
+        "py": "nina_world.host:scenes",
+        "origin": "manifest"
+      },
+      "clock": {
+        "beats": "1",
+        "period": "1"
+      },
+      "shared": {
+        "ask_scenes": "in"
+      },
+      "display": "the home",
+      "line": "scenes: the home's mode (home, night, away) at a word; away suggested when the home empties, the night's end at dawn",
+      "voice": "own"
+    }
+  ],
+  "ports": [],
+  "world": {
+    "out": [],
+    "in": []
+  },
+  "response": null,
+  "priority": []
+}
