@@ -5,7 +5,7 @@ name: home-assistant
 kind: full                      # knowledge | endpoints | full
 version: 0.1.0
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
-domains: [lights, air, media, comfort, scenes]   # domains/<pkg>: Metis packages; their images in domains/images.golden
+domains: [lights, air, media, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
   - devices                     # the home's composition (image.golden)
   - workspaces/live/domains     # Nina live: the persona, this plugin, nina-google-plugin

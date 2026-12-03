@@ -4,8 +4,9 @@
 // lists and calendars, its media players and its lines. Moved from nina-ha-integration's cmd/nina (2026-11-29: the
 // user, the HA binding for the tablet), so any Nina that installs the plugin has the home: the tablet included.
 //
-// Its config (her Settings' card: url and token; else nina.yaml's old hass: section, which also keeps what the home
-// did before the plugin):
+// Its config (her Settings' card: url and token, the token's file in its settings folder; else nina.yaml's old hass:
+// section, which also keeps what the home did before the plugin; else the local socket). Moved from nina-live with the
+// rest of Home Assistant's (2026-12-03):
 //
 //	url: http://homeassistant.local:8123
 //	token: ~/.config/fsttm/hass.token    # its file
@@ -23,6 +24,8 @@ import (
 	"encoding/json"
 	"fmt"
 	stdlog "log"
+	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -62,6 +65,56 @@ func ReadConfig(m map[string]any) Config {
 	return c
 }
 
+// Of is the plugin's config at her start: its settings' (env.Config), the token its settings folder's file (never
+// nina.yaml's: she asks the person to make one, her Settings: Home Assistant), the address else the old hass: section's
+// else the local socket; where the old section is set (not via mcp), what the home did before the plugin: its persona
+// sensor, the Echo's glow, the radar, the photo albums (each unless the config says otherwise).
+func Of(env plugin.Env) Config {
+	c := ReadConfig(env.Config)
+	var old map[string]any
+	if env.Section != nil {
+		old = env.Section("hass")
+	}
+	oldURL, _ := old["url"].(string)
+	if via, _ := old["via"].(string); via == "mcp" {
+		oldURL = "" // the deployment's own wiring: not the plugin's
+	}
+	if c.URL == "" {
+		c.URL = oldURL
+	}
+	if c.URL == "" {
+		c.URL = "http://127.0.0.1:8123"
+	}
+	c.Token = TokenFile(env)
+	if oldURL != "" {
+		def := func(k, v string, f *string) {
+			if _, set := env.Config[k]; !set {
+				*f = v
+			}
+		}
+		def("persona_sensor", "sensor.nina_persona", &c.PersonaSensor)
+		def("glow_script", "alexa_quiet", &c.GlowScript)
+		def("radar", "sensor.nina_viewer", &c.Radar)
+		if _, set := env.Config["albums"]; !set {
+			c.Albums = true
+		}
+	}
+	return c
+}
+
+// TokenFile is where her Home Assistant token is kept: the plugin's secret in its settings folder ("" when none is
+// there yet; her Settings' card and her setup save it).
+func TokenFile(env plugin.Env) string {
+	if env.ConfigDir == "" {
+		return ""
+	}
+	p := filepath.Join(env.ConfigDir, "token")
+	if st, err := os.Stat(p); err != nil || st.IsDir() || st.Size() == 0 {
+		return ""
+	}
+	return p
+}
+
 func (c Config) client() (*hass.Client, error) {
 	if c.URL == "" || c.Token == "" {
 		return nil, fmt.Errorf("Home Assistant's address and token are not set (her Settings: Home Assistant)")
@@ -72,7 +125,7 @@ func (c Config) client() (*hass.Client, error) {
 // Discover: the home's map from Home Assistant's areas, devices, entities and states (one websocket session), the
 // slots kept from prev and the person's corrections (discover.Run).
 func (ha) Discover(ctx context.Context, env plugin.Env, prev, overrides []byte) (*plugin.Discovery, error) {
-	cl, err := ReadConfig(env.Config).client()
+	cl, err := Of(env).client()
 	if err != nil {
 		return nil, err
 	}
@@ -91,7 +144,7 @@ func now() float64 { return float64(time.Now().UnixNano()) / 1e9 }
 
 // WireHome: Home Assistant's far ends over the home's map.
 func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string, h *plugin.HomeWiring) error {
-	c := ReadConfig(env.Config)
+	c := Of(env)
 	cl, err := c.client()
 	if err != nil {
 		return err
@@ -102,7 +155,6 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 	}
 	obs := hass.NewObserver(cl) // Home Assistant's standard classes: weather, lists, calendars, timers, people, players
 	h.Has = []string{"hass"}
-	h.URL, h.TokenFile = c.URL, c.Token
 	h.Device = hass.NewDevice(cl, m)
 	h.Agenda, h.AgendaHandles = Agenda{Call: call, Response: func(ctx context.Context, domain, service string, data map[string]any) (map[string]json.RawMessage, error) {
 		return cl.Service(ctx, domain, service, data, true)
@@ -147,7 +199,7 @@ func Glow(say func(ctx context.Context, commands []string) error) core.PluginHos
 // Test: her Settings' Test, with the address and token as saved now: Home Assistant reached, its home discovered (not
 // applied), what was found in words.
 func (ha) Test(ctx context.Context, env plugin.Env) (string, error) {
-	cl, err := ReadConfig(env.Config).client()
+	cl, err := Of(env).client()
 	if err != nil {
 		return "", err
 	}

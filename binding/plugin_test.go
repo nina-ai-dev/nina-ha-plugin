@@ -29,7 +29,7 @@ func TestItIsTheHome(t *testing.T) {
 
 // Without an address and token it says what to set, in words.
 func TestNoAddressNoToken(t *testing.T) {
-	_, err := ha{}.Test(context.Background(), plugin.Env{Config: map[string]any{}})
+	_, err := ha{}.Test(context.Background(), plugin.Env{Config: map[string]any{}, ConfigDir: t.TempDir()})
 	if err == nil || !strings.Contains(err.Error(), "address and token") {
 		t.Fatalf("%v", err)
 	}
@@ -38,29 +38,59 @@ func TestNoAddressNoToken(t *testing.T) {
 	}
 }
 
-// Wired over a map, it gives her the home's parts; the old section's extras only when its config names them.
+// Wired over a map, it gives her the home's parts; the old section's extras only when its config names them, or the
+// deployment's old hass: section is set (not via mcp).
 func TestWireHome(t *testing.T) {
-	tok := filepath.Join(t.TempDir(), "token")
-	os.WriteFile(tok, []byte("t"), 0o600)
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "token"), []byte("t"), 0o600)
 	m := &semhome.Map{}
 	var h plugin.HomeWiring
-	if err := (ha{}).WireHome(context.Background(), plugin.Env{Config: map[string]any{"url": "http://127.0.0.1:1", "token": tok}}, m, "", &h); err != nil {
+	if err := (ha{}).WireHome(context.Background(), plugin.Env{Config: map[string]any{"url": "http://127.0.0.1:1"}, ConfigDir: dir}, m, "", &h); err != nil {
 		t.Fatal(err)
 	}
-	if h.Device == nil || h.Agenda == nil || h.Music == nil || h.Reader == nil || h.Watch == nil || h.URL == "" || len(h.Has) != 1 {
+	if h.Device == nil || h.Agenda == nil || h.AgendaHandles["shopping"] == "" || h.Music == nil || h.Reader == nil || h.Watch == nil || len(h.Has) != 1 {
 		t.Fatalf("%+v", h)
 	}
 	if len(h.Hosts) != 0 || h.Publish != nil || h.Presence != nil || h.Albums != nil {
 		t.Fatal("the old home's extras without their config")
 	}
-	var old plugin.HomeWiring
-	cfg := map[string]any{"url": "http://127.0.0.1:1", "token": tok, "persona_sensor": "sensor.nina_persona", "glow_script": "alexa_quiet",
+	cfg := map[string]any{"url": "http://127.0.0.1:1", "persona_sensor": "sensor.nina_persona", "glow_script": "alexa_quiet",
 		"radar": "sensor.nina_viewer", "albums": true}
-	if err := (ha{}).WireHome(context.Background(), plugin.Env{Config: cfg}, m, "", &old); err != nil {
-		t.Fatal(err)
+	old := map[string]any{"url": "http://127.0.0.1:1"}
+	for name, env := range map[string]plugin.Env{
+		"its config":      {Config: cfg, ConfigDir: dir},
+		"the old section": {Config: map[string]any{}, ConfigDir: dir, Section: func(n string) map[string]any { return map[string]map[string]any{"hass": old}[n] }},
+	} {
+		var w plugin.HomeWiring
+		if err := (ha{}).WireHome(context.Background(), env, m, "", &w); err != nil {
+			t.Fatal(err)
+		}
+		if len(w.Hosts) != 1 || w.Hosts[0].Package != "glow" || w.Publish == nil || w.Presence == nil || w.Albums == nil {
+			t.Fatalf("%s: the old home's extras lost", name)
+		}
 	}
-	if len(old.Hosts) != 1 || old.Hosts[0].Package != "glow" || old.Publish == nil || old.Presence == nil || old.Albums == nil {
-		t.Fatal("the old section's extras lost")
+	viaMCP := plugin.Env{Config: map[string]any{}, ConfigDir: dir, Section: func(string) map[string]any { return map[string]any{"url": "http://x", "via": "mcp"} }}
+	if c := Of(viaMCP); c.GlowScript != "" || c.URL != "http://127.0.0.1:8123" {
+		t.Fatalf("via mcp is the deployment's own: %+v", c)
+	}
+}
+
+// Home Assistant's address: its settings', else the old section's, else the local socket; its token: its settings
+// folder's file only, never nina.yaml's (moved from nina-live's TestHassConfig).
+func TestItsAddressAndToken(t *testing.T) {
+	dir := t.TempDir()
+	sec := func(string) map[string]any {
+		return map[string]any{"url": "http://homeassistant.local:8123", "token": "/old.token"}
+	}
+	if c := Of(plugin.Env{Config: map[string]any{}, ConfigDir: dir, Section: sec}); c.URL != "http://homeassistant.local:8123" || c.Token != "" {
+		t.Fatalf("the old section: %+v", c)
+	}
+	if c := Of(plugin.Env{Config: map[string]any{}}); c.URL != "http://127.0.0.1:8123" {
+		t.Fatalf("no address anywhere: %+v", c)
+	}
+	os.WriteFile(filepath.Join(dir, "token"), []byte("t"), 0o600)
+	if c := Of(plugin.Env{Config: map[string]any{"url": "http://typed", "token": "the token's value"}, ConfigDir: dir, Section: sec}); c.URL != "http://typed" || c.Token != filepath.Join(dir, "token") {
+		t.Fatalf("the settings': %+v", c)
 	}
 }
 

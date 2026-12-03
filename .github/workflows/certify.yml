@@ -75,7 +75,7 @@ jobs:
           METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc
         run: |
           cd nina-narratives/devices
-          for p in lights air media comfort scenes; do "$METISC" --link $p --check | grep '^image '; done | diff ../../nina-ha-plugin/domains/images.golden -
+          for p in lights air media comfort scenes glow; do "$METISC" --link $p --check | grep '^image '; done | diff ../../nina-ha-plugin/domains/images.golden -
           echo "nina-ha-plugin: its images as pinned"
       - name: certify (sitl/certify.sh)
         env:
