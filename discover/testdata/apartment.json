@@ -1,0 +1,1974 @@
+{
+ "_doc": "The five-room apartment as Home Assistant's registries list it (sitl/real/home5/apartment.json): the input of",
+ "registry": {
+  "floors": [
+   {
+    "floor_id": "flat",
+    "name": "Flat",
+    "level": 0,
+    "aliases": [],
+    "icon": null
+   }
+  ],
+  "areas": [
+   {
+    "aliases": [
+     "lounge"
+    ],
+    "area_id": "living_room",
+    "floor_id": "flat",
+    "icon": null,
+    "labels": [],
+    "name": "Living room",
+    "picture": null
+   },
+   {
+    "aliases": [
+     "master bedroom"
+    ],
+    "area_id": "bedroom",
+    "floor_id": "flat",
+    "icon": null,
+    "labels": [],
+    "name": "Bedroom",
+    "picture": null
+   },
+   {
+    "aliases": [
+     "nursery"
+    ],
+    "area_id": "kids_room",
+    "floor_id": "flat",
+    "icon": null,
+    "labels": [],
+    "name": "Kids' room",
+    "picture": null
+   },
+   {
+    "aliases": [],
+    "area_id": "guest_room",
+    "floor_id": "flat",
+    "icon": null,
+    "labels": [],
+    "name": "Guest room",
+    "picture": null
+   },
+   {
+    "aliases": [
+     "study"
+    ],
+    "area_id": "office",
+    "floor_id": "flat",
+    "icon": null,
+    "labels": [],
+    "name": "Office",
+    "picture": null
+   },
+   {
+    "aliases": [],
+    "area_id": "kitchen",
+    "floor_id": "flat",
+    "icon": null,
+    "labels": [],
+    "name": "Kitchen",
+    "picture": null
+   },
+   {
+    "aliases": [],
+    "area_id": "bathroom",
+    "floor_id": "flat",
+    "icon": null,
+    "labels": [],
+    "name": "Bathroom",
+    "picture": null
+   },
+   {
+    "aliases": [
+     "hall",
+     "entrance"
+    ],
+    "area_id": "hallway",
+    "floor_id": "flat",
+    "icon": null,
+    "labels": [],
+    "name": "Hallway",
+    "picture": null
+   }
+  ],
+  "devices": [
+   {
+    "area_id": "living_room",
+    "config_entries": [
+     "ce_signify"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_lr_ceiling",
+    "identifiers": [
+     [
+      "signify",
+      "d_lr_ceiling"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Signify",
+    "model": "Hue White Ambiance",
+    "name": "Living room ceiling",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "living_room",
+    "config_entries": [
+     "ce_ikea"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_lr_floor",
+    "identifiers": [
+     [
+      "ikea",
+      "d_lr_floor"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "IKEA",
+    "model": "TRADFRI bulb",
+    "name": "Floor lamp",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "living_room",
+    "config_entries": [
+     "ce_lg"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_lr_tv",
+    "identifiers": [
+     [
+      "lg",
+      "d_lr_tv"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "LG",
+    "model": "OLED55",
+    "name": "LG TV",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "living_room",
+    "config_entries": [
+     "ce_vents"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_lr_vent",
+    "identifiers": [
+     [
+      "vents",
+      "d_lr_vent"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Vents",
+    "model": "TwinFresh Expert",
+    "name": "Living room recuperator",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "living_room",
+    "config_entries": [
+     "ce_xiaomi"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_lr_climate",
+    "identifiers": [
+     [
+      "xiaomi",
+      "d_lr_climate"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Xiaomi",
+    "model": "LYWSD03MMC",
+    "name": "Living room thermometer",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "living_room",
+    "config_entries": [
+     "ce_aqara"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_lr_radar",
+    "identifiers": [
+     [
+      "aqara",
+      "d_lr_radar"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Aqara",
+    "model": "FP2",
+    "name": "Living room presence",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "bedroom",
+    "config_entries": [
+     "ce_signify"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_br_ceiling",
+    "identifiers": [
+     [
+      "signify",
+      "d_br_ceiling"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Signify",
+    "model": "Hue White",
+    "name": "Bedroom ceiling",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "bedroom",
+    "config_entries": [
+     "ce_signify"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_br_bedside",
+    "identifiers": [
+     [
+      "signify",
+      "d_br_bedside"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Signify",
+    "model": "Hue Go",
+    "name": "Bedside lamp",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "bedroom",
+    "config_entries": [
+     "ce_xiaomi"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_br_tv",
+    "identifiers": [
+     [
+      "xiaomi",
+      "d_br_tv"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Xiaomi",
+    "model": "Mi TV",
+    "name": "Bedroom TV",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "bedroom",
+    "config_entries": [
+     "ce_vents"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_br_vent",
+    "identifiers": [
+     [
+      "vents",
+      "d_br_vent"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Vents",
+    "model": "TwinFresh Expert",
+    "name": "Bedroom recuperator",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "bedroom",
+    "config_entries": [
+     "ce_xiaomi"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_br_climate",
+    "identifiers": [
+     [
+      "xiaomi",
+      "d_br_climate"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Xiaomi",
+    "model": "LYWSD03MMC",
+    "name": "Bedroom thermometer",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "kids_room",
+    "config_entries": [
+     "ce_ikea"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_kr_ceiling",
+    "identifiers": [
+     [
+      "ikea",
+      "d_kr_ceiling"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "IKEA",
+    "model": "TRADFRI bulb",
+    "name": "Kids' room ceiling",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "kids_room",
+    "config_entries": [
+     "ce_ikea"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_kr_night",
+    "identifiers": [
+     [
+      "ikea",
+      "d_kr_night"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "IKEA",
+    "model": "TRADFRI bulb",
+    "name": "Night light",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "kids_room",
+    "config_entries": [
+     "ce_xiaomi"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_kr_climate",
+    "identifiers": [
+     [
+      "xiaomi",
+      "d_kr_climate"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Xiaomi",
+    "model": "LYWSD03MMC",
+    "name": "Kids' room thermometer",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "guest_room",
+    "config_entries": [
+     "ce_ikea"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_gr_ceiling",
+    "identifiers": [
+     [
+      "ikea",
+      "d_gr_ceiling"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "IKEA",
+    "model": "TRADFRI bulb",
+    "name": "Guest room ceiling",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "office",
+    "config_entries": [
+     "ce_yeelight"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_of_desk",
+    "identifiers": [
+     [
+      "yeelight",
+      "d_of_desk"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Yeelight",
+    "model": "LED Screen Light Bar",
+    "name": "Desk lamp",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "kitchen",
+    "config_entries": [
+     "ce_signify"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_ki_ceiling",
+    "identifiers": [
+     [
+      "signify",
+      "d_ki_ceiling"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Signify",
+    "model": "Hue White",
+    "name": "Kitchen ceiling",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "kitchen",
+    "config_entries": [
+     "ce_govee"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_ki_counter",
+    "identifiers": [
+     [
+      "govee",
+      "d_ki_counter"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Govee",
+    "model": "H6159",
+    "name": "Counter strip",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "kitchen",
+    "config_entries": [
+     "ce_amazon"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_ki_echo",
+    "identifiers": [
+     [
+      "amazon",
+      "d_ki_echo"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Amazon",
+    "model": "Echo Dot (5th Gen)",
+    "name": "Kitchen Echo Dot",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "bathroom",
+    "config_entries": [
+     "ce_shelly"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_ba_mirror",
+    "identifiers": [
+     [
+      "shelly",
+      "d_ba_mirror"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Shelly",
+    "model": "Plus 1",
+    "name": "Mirror light",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "bathroom",
+    "config_entries": [
+     "ce_shelly"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_ba_fan",
+    "identifiers": [
+     [
+      "shelly",
+      "d_ba_fan"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Shelly",
+    "model": "Plus 1",
+    "name": "Bathroom extractor",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "hallway",
+    "config_entries": [
+     "ce_shelly"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_ha_light",
+    "identifiers": [
+     [
+      "shelly",
+      "d_ha_light"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Shelly",
+    "model": "Dimmer 2",
+    "name": "Hallway light",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": "living_room",
+    "config_entries": [
+     "ce_tuya"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_old_lamp",
+    "identifiers": [
+     [
+      "tuya",
+      "d_old_lamp"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Tuya",
+    "model": "Smart bulb",
+    "name": "Old lamp",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": null,
+    "config_entries": [
+     "ce_google"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_phone",
+    "identifiers": [
+     [
+      "google",
+      "d_phone"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "Google",
+    "model": "Pixel 9",
+    "name": "Pixel 9",
+    "name_by_user": null,
+    "via_device_id": null
+   },
+   {
+    "area_id": null,
+    "config_entries": [
+     "ce_tp-link"
+    ],
+    "connections": [],
+    "disabled_by": null,
+    "entry_type": null,
+    "id": "d_router",
+    "identifiers": [
+     [
+      "tp-link",
+      "d_router"
+     ]
+    ],
+    "labels": [],
+    "manufacturer": "TP-Link",
+    "model": "Archer AX55",
+    "name": "Router",
+    "name_by_user": null,
+    "via_device_id": null
+   }
+  ],
+  "entities": [
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_signify",
+    "device_id": "d_lr_ceiling",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.living_room_ceiling",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e001",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "signify",
+    "translation_key": null,
+    "unique_id": "u001"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_ikea",
+    "device_id": "d_lr_floor",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.floor_lamp",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e002",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "ikea",
+    "translation_key": null,
+    "unique_id": "u002"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_lg",
+    "device_id": "d_lr_tv",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "media_player.lg_tv",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e003",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "lg",
+    "translation_key": null,
+    "unique_id": "u003"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_lr_vent",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "fan.living_room_recuperator_supply_fan",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e004",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Supply fan",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u004"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_lr_vent",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "fan.living_room_recuperator_extract_fan",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e005",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Extract fan",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u005"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_lr_vent",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "switch.living_room_recuperator_heater",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e006",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Heater",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u006"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_lr_vent",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "switch.living_room_recuperator_winter",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e007",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Winter",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u007"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_lr_vent",
+    "disabled_by": null,
+    "entity_category": "diagnostic",
+    "entity_id": "sensor.living_room_recuperator_filter",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e008",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Filter life",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u008"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_xiaomi",
+    "device_id": "d_lr_climate",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "sensor.living_room_temperature",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e009",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Temperature",
+    "platform": "xiaomi",
+    "translation_key": null,
+    "unique_id": "u009"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_xiaomi",
+    "device_id": "d_lr_climate",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "sensor.living_room_humidity",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e010",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Humidity",
+    "platform": "xiaomi",
+    "translation_key": null,
+    "unique_id": "u010"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_xiaomi",
+    "device_id": "d_lr_climate",
+    "disabled_by": null,
+    "entity_category": "diagnostic",
+    "entity_id": "sensor.living_room_thermometer_battery",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e011",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Battery",
+    "platform": "xiaomi",
+    "translation_key": null,
+    "unique_id": "u011"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_aqara",
+    "device_id": "d_lr_radar",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "binary_sensor.living_room_presence",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e012",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Presence",
+    "platform": "aqara",
+    "translation_key": null,
+    "unique_id": "u012"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_signify",
+    "device_id": "d_br_ceiling",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.bedroom_ceiling",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e013",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "signify",
+    "translation_key": null,
+    "unique_id": "u013"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_signify",
+    "device_id": "d_br_bedside",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.bedside_lamp",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e014",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "signify",
+    "translation_key": null,
+    "unique_id": "u014"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_xiaomi",
+    "device_id": "d_br_tv",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "media_player.bedroom_tv",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e015",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "xiaomi",
+    "translation_key": null,
+    "unique_id": "u015"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_br_vent",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "fan.bedroom_recuperator_supply_fan",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e016",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Supply fan",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u016"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_br_vent",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "fan.bedroom_recuperator_extract_fan",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e017",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Extract fan",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u017"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_br_vent",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "switch.bedroom_recuperator_heater",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e018",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Heater",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u018"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_vents",
+    "device_id": "d_br_vent",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "switch.bedroom_recuperator_winter",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e019",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Winter",
+    "platform": "vents",
+    "translation_key": null,
+    "unique_id": "u019"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_xiaomi",
+    "device_id": "d_br_climate",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "sensor.bedroom_temperature",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e020",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Temperature",
+    "platform": "xiaomi",
+    "translation_key": null,
+    "unique_id": "u020"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_xiaomi",
+    "device_id": "d_br_climate",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "sensor.bedroom_humidity",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e021",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Humidity",
+    "platform": "xiaomi",
+    "translation_key": null,
+    "unique_id": "u021"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_ikea",
+    "device_id": "d_kr_ceiling",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.kids_room_ceiling",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e022",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "ikea",
+    "translation_key": null,
+    "unique_id": "u022"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_ikea",
+    "device_id": "d_kr_night",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.night_light",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e023",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "ikea",
+    "translation_key": null,
+    "unique_id": "u023"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_xiaomi",
+    "device_id": "d_kr_climate",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "sensor.kids_room_temperature",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e024",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Temperature",
+    "platform": "xiaomi",
+    "translation_key": null,
+    "unique_id": "u024"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_ikea",
+    "device_id": "d_gr_ceiling",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.guest_room_ceiling",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e025",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "ikea",
+    "translation_key": null,
+    "unique_id": "u025"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_yeelight",
+    "device_id": "d_of_desk",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.desk_lamp",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e026",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "yeelight",
+    "translation_key": null,
+    "unique_id": "u026"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_signify",
+    "device_id": "d_ki_ceiling",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.kitchen_ceiling",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e027",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "signify",
+    "translation_key": null,
+    "unique_id": "u027"
+   },
+   {
+    "area_id": "hallway",
+    "categories": {},
+    "config_entry_id": "ce_signify",
+    "device_id": "d_ki_ceiling",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.kitchen_ceiling_2",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e028",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Hall spot",
+    "platform": "signify",
+    "translation_key": null,
+    "unique_id": "u028"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_govee",
+    "device_id": "d_ki_counter",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.counter_strip",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e029",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "govee",
+    "translation_key": null,
+    "unique_id": "u029"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_amazon",
+    "device_id": "d_ki_echo",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "media_player.kitchen_echo_dot",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e030",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "amazon",
+    "translation_key": null,
+    "unique_id": "u030"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_amazon",
+    "device_id": "d_ki_echo",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "sensor.kitchen_echo_dot_temperature",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e031",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Temperature",
+    "platform": "amazon",
+    "translation_key": null,
+    "unique_id": "u031"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_amazon",
+    "device_id": "d_ki_echo",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "binary_sensor.kitchen_echo_dot_motion",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e032",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Motion",
+    "platform": "amazon",
+    "translation_key": null,
+    "unique_id": "u032"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_shelly",
+    "device_id": "d_ba_mirror",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.mirror_light",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e033",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "shelly",
+    "translation_key": null,
+    "unique_id": "u033"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_shelly",
+    "device_id": "d_ba_fan",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "fan.bathroom_extractor",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e034",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "shelly",
+    "translation_key": null,
+    "unique_id": "u034"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_shelly",
+    "device_id": "d_ha_light",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.hallway",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e035",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "shelly",
+    "translation_key": null,
+    "unique_id": "u035"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_shelly",
+    "device_id": "d_ha_light",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "binary_sensor.hallway_motion",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e036",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Motion",
+    "platform": "shelly",
+    "translation_key": null,
+    "unique_id": "u036"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_tuya",
+    "device_id": "d_old_lamp",
+    "disabled_by": "user",
+    "entity_category": null,
+    "entity_id": "light.old_lamp",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e037",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "tuya",
+    "translation_key": null,
+    "unique_id": "u037"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_google",
+    "device_id": "d_phone",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "sensor.pixel_9_battery_level",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e038",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Battery level",
+    "platform": "google",
+    "translation_key": null,
+    "unique_id": "u038"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_google",
+    "device_id": "d_phone",
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "device_tracker.pixel_9",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e039",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": null,
+    "platform": "google",
+    "translation_key": null,
+    "unique_id": "u039"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_tp-link",
+    "device_id": "d_router",
+    "disabled_by": null,
+    "entity_category": "config",
+    "entity_id": "update.router_firmware",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e040",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Firmware",
+    "platform": "tp-link",
+    "translation_key": null,
+    "unique_id": "u040"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_tp-link",
+    "device_id": "d_router",
+    "disabled_by": null,
+    "entity_category": "config",
+    "entity_id": "switch.router_guest_wifi",
+    "has_entity_name": true,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e041",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Guest Wi-Fi",
+    "platform": "tp-link",
+    "translation_key": null,
+    "unique_id": "u041"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_group",
+    "device_id": null,
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "light.all_lights",
+    "has_entity_name": false,
+    "hidden_by": "user",
+    "icon": null,
+    "id": "e042",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "All lights",
+    "platform": "group",
+    "translation_key": null,
+    "unique_id": "u042"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_sun",
+    "device_id": null,
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "sun.sun",
+    "has_entity_name": false,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e043",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Sun",
+    "platform": "sun",
+    "translation_key": null,
+    "unique_id": "u043"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_met",
+    "device_id": null,
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "weather.forecast_home",
+    "has_entity_name": false,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e044",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Forecast Home",
+    "platform": "met",
+    "translation_key": null,
+    "unique_id": "u044"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_person",
+    "device_id": null,
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "person.resident",
+    "has_entity_name": false,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e045",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Resident",
+    "platform": "person",
+    "translation_key": null,
+    "unique_id": "u045"
+   },
+   {
+    "area_id": null,
+    "categories": {},
+    "config_entry_id": "ce_automation",
+    "device_id": null,
+    "disabled_by": null,
+    "entity_category": null,
+    "entity_id": "automation.hallway_night_light",
+    "has_entity_name": false,
+    "hidden_by": null,
+    "icon": null,
+    "id": "e046",
+    "labels": [],
+    "name": null,
+    "options": {},
+    "original_name": "Hallway night light",
+    "platform": "automation",
+    "translation_key": null,
+    "unique_id": "u046"
+   }
+  ]
+ },
+ "states": [
+  {
+   "entity_id": "light.living_room_ceiling",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Living room ceiling",
+    "supported_color_modes": [
+     "color_temp"
+    ]
+   }
+  },
+  {
+   "entity_id": "light.floor_lamp",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Floor lamp",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   }
+  },
+  {
+   "entity_id": "media_player.lg_tv",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "LG TV",
+    "device_class": "tv"
+   }
+  },
+  {
+   "entity_id": "fan.living_room_recuperator_supply_fan",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Living room recuperator Supply fan",
+    "preset_modes": [
+     "normal",
+     "night",
+     "boost"
+    ]
+   }
+  },
+  {
+   "entity_id": "fan.living_room_recuperator_extract_fan",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Living room recuperator Extract fan",
+    "preset_modes": [
+     "normal",
+     "night",
+     "boost"
+    ]
+   }
+  },
+  {
+   "entity_id": "switch.living_room_recuperator_heater",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Living room recuperator Heater"
+   }
+  },
+  {
+   "entity_id": "switch.living_room_recuperator_winter",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Living room recuperator Winter"
+   }
+  },
+  {
+   "entity_id": "sensor.living_room_recuperator_filter",
+   "state": "87",
+   "attributes": {
+    "friendly_name": "Living room recuperator Filter life",
+    "unit_of_measurement": "%"
+   }
+  },
+  {
+   "entity_id": "sensor.living_room_temperature",
+   "state": "21.4",
+   "attributes": {
+    "friendly_name": "Living room thermometer Temperature",
+    "device_class": "temperature",
+    "unit_of_measurement": "°C"
+   }
+  },
+  {
+   "entity_id": "sensor.living_room_humidity",
+   "state": "44",
+   "attributes": {
+    "friendly_name": "Living room thermometer Humidity",
+    "device_class": "humidity",
+    "unit_of_measurement": "%"
+   }
+  },
+  {
+   "entity_id": "sensor.living_room_thermometer_battery",
+   "state": "71",
+   "attributes": {
+    "friendly_name": "Living room thermometer Battery",
+    "device_class": "battery",
+    "unit_of_measurement": "%"
+   }
+  },
+  {
+   "entity_id": "binary_sensor.living_room_presence",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Living room presence Presence",
+    "device_class": "occupancy"
+   }
+  },
+  {
+   "entity_id": "light.bedroom_ceiling",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bedroom ceiling",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   }
+  },
+  {
+   "entity_id": "light.bedside_lamp",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bedside lamp",
+    "supported_color_modes": [
+     "xy"
+    ]
+   }
+  },
+  {
+   "entity_id": "media_player.bedroom_tv",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bedroom TV",
+    "device_class": "tv"
+   }
+  },
+  {
+   "entity_id": "fan.bedroom_recuperator_supply_fan",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bedroom recuperator Supply fan",
+    "preset_modes": [
+     "normal",
+     "night",
+     "boost"
+    ]
+   }
+  },
+  {
+   "entity_id": "fan.bedroom_recuperator_extract_fan",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bedroom recuperator Extract fan",
+    "preset_modes": [
+     "normal",
+     "night",
+     "boost"
+    ]
+   }
+  },
+  {
+   "entity_id": "switch.bedroom_recuperator_heater",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bedroom recuperator Heater"
+   }
+  },
+  {
+   "entity_id": "switch.bedroom_recuperator_winter",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bedroom recuperator Winter"
+   }
+  },
+  {
+   "entity_id": "sensor.bedroom_temperature",
+   "state": "20.1",
+   "attributes": {
+    "friendly_name": "Bedroom thermometer Temperature",
+    "device_class": "temperature",
+    "unit_of_measurement": "°C"
+   }
+  },
+  {
+   "entity_id": "sensor.bedroom_humidity",
+   "state": "48",
+   "attributes": {
+    "friendly_name": "Bedroom thermometer Humidity",
+    "device_class": "humidity",
+    "unit_of_measurement": "%"
+   }
+  },
+  {
+   "entity_id": "light.kids_room_ceiling",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Kids' room ceiling",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   }
+  },
+  {
+   "entity_id": "light.night_light",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Night light",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   }
+  },
+  {
+   "entity_id": "sensor.kids_room_temperature",
+   "state": "22.0",
+   "attributes": {
+    "friendly_name": "Kids' room thermometer Temperature",
+    "device_class": "temperature",
+    "unit_of_measurement": "°C"
+   }
+  },
+  {
+   "entity_id": "light.guest_room_ceiling",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Guest room ceiling",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   }
+  },
+  {
+   "entity_id": "light.desk_lamp",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Desk lamp",
+    "supported_color_modes": [
+     "color_temp"
+    ]
+   }
+  },
+  {
+   "entity_id": "light.kitchen_ceiling",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Kitchen ceiling",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   }
+  },
+  {
+   "entity_id": "light.kitchen_ceiling_2",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Kitchen ceiling Hall spot",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   }
+  },
+  {
+   "entity_id": "light.counter_strip",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Counter strip",
+    "supported_color_modes": [
+     "rgb"
+    ]
+   }
+  },
+  {
+   "entity_id": "media_player.kitchen_echo_dot",
+   "state": "idle",
+   "attributes": {
+    "friendly_name": "Kitchen Echo Dot"
+   }
+  },
+  {
+   "entity_id": "sensor.kitchen_echo_dot_temperature",
+   "state": "22.6",
+   "attributes": {
+    "friendly_name": "Kitchen Echo Dot Temperature",
+    "device_class": "temperature",
+    "unit_of_measurement": "°C"
+   }
+  },
+  {
+   "entity_id": "binary_sensor.kitchen_echo_dot_motion",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Kitchen Echo Dot Motion",
+    "device_class": "motion"
+   }
+  },
+  {
+   "entity_id": "light.mirror_light",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Mirror light",
+    "supported_color_modes": [
+     "onoff"
+    ]
+   }
+  },
+  {
+   "entity_id": "fan.bathroom_extractor",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Bathroom extractor"
+   }
+  },
+  {
+   "entity_id": "light.hallway",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Hallway light",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   }
+  },
+  {
+   "entity_id": "binary_sensor.hallway_motion",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Hallway light Motion",
+    "device_class": "motion"
+   }
+  },
+  {
+   "entity_id": "sensor.pixel_9_battery_level",
+   "state": "64",
+   "attributes": {
+    "friendly_name": "Pixel 9 Battery level",
+    "device_class": "battery",
+    "unit_of_measurement": "%"
+   }
+  },
+  {
+   "entity_id": "device_tracker.pixel_9",
+   "state": "home",
+   "attributes": {
+    "friendly_name": "Pixel 9",
+    "source_type": "router"
+   }
+  },
+  {
+   "entity_id": "update.router_firmware",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Router Firmware"
+   }
+  },
+  {
+   "entity_id": "switch.router_guest_wifi",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "Router Guest Wi-Fi"
+   }
+  },
+  {
+   "entity_id": "light.all_lights",
+   "state": "off",
+   "attributes": {
+    "friendly_name": "All lights",
+    "entity_id": []
+   }
+  },
+  {
+   "entity_id": "sun.sun",
+   "state": "above_horizon",
+   "attributes": {
+    "friendly_name": "Sun"
+   }
+  },
+  {
+   "entity_id": "weather.forecast_home",
+   "state": "cloudy",
+   "attributes": {
+    "friendly_name": "Forecast Home",
+    "temperature": 7.0
+   }
+  },
+  {
+   "entity_id": "person.resident",
+   "state": "home",
+   "attributes": {
+    "friendly_name": "Resident"
+   }
+  },
+  {
+   "entity_id": "automation.hallway_night_light",
+   "state": "on",
+   "attributes": {
+    "friendly_name": "Hallway night light"
+   }
+  }
+ ]
+}

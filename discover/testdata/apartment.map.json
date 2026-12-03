@@ -1,0 +1,50 @@
+{
+  "rooms": {
+    "r1": {"name":"living room","words":["living room","lounge"],"area":"living_room"},
+    "r2": {"name":"bedroom","words":["bedroom","master bedroom"],"area":"bedroom"},
+    "r3": {"name":"kids' room","words":["kids' room","nursery"],"area":"kids_room"},
+    "r4": {"name":"guest room","words":["guest room"],"area":"guest_room"},
+    "r5": {"name":"office","words":["office","study"],"area":"office"},
+    "r6": {"name":"kitchen","words":["kitchen"],"area":"kitchen"},
+    "r7": {"name":"bathroom","words":["bathroom"],"area":"bathroom"},
+    "r8": {"name":"hallway","words":["hallway","hall","entrance"],"area":"hallway"}
+  },
+  "lights": {
+    "l1": {"room":"r1","words":["living room ceiling light","living room ceiling"],"entity":"light.living_room_ceiling"},
+    "l2": {"room":"r1","words":["floor lamp"],"entity":"light.floor_lamp"},
+    "l3": {"room":"r2","words":["bedroom ceiling light","bedroom ceiling"],"entity":"light.bedroom_ceiling"},
+    "l4": {"room":"r2","words":["bedside lamp"],"entity":"light.bedside_lamp"},
+    "l5": {"room":"r3","words":["kids' room ceiling light","kids' room ceiling"],"entity":"light.kids_room_ceiling"},
+    "l6": {"room":"r3","words":["night light"],"entity":"light.night_light"},
+    "l7": {"room":"r4","words":["guest room ceiling light","guest room ceiling","guest room light"],"entity":"light.guest_room_ceiling"},
+    "l8": {"room":"r5","words":["desk lamp","office light","study light"],"entity":"light.desk_lamp"},
+    "l9": {"room":"r6","words":["kitchen ceiling light","kitchen ceiling"],"entity":"light.kitchen_ceiling"},
+    "l10": {"room":"r8","words":["hall spot","kitchen ceiling hall spot"],"entity":"light.kitchen_ceiling_2"},
+    "l11": {"room":"r6","words":["counter strip"],"entity":"light.counter_strip"},
+    "l12": {"room":"r7","words":["mirror light","bathroom light"],"entity":"light.mirror_light"},
+    "l13": {"room":"r8","words":["hallway light"],"entity":"light.hallway"}
+  },
+  "units": {
+    "u1": {"room":"r1","words":["living room recuperator","living room ventilation","lounge ventilation","living room vent","lounge vent","living room fan","lounge fan","lounge recuperator"],"prefix":"living_room_recuperator"},
+    "u2": {"room":"r2","words":["bedroom recuperator","bedroom ventilation","master bedroom ventilation","bedroom vent","master bedroom vent","bedroom fan","master bedroom fan","master bedroom recuperator"],"prefix":"bedroom_recuperator"}
+  },
+  "tvs": {
+    "t1": {"room":"r1","words":["lg tv","living room tv","lounge tv"],"entity":"media_player.lg_tv"},
+    "t2": {"room":"r2","words":["bedroom tv","master bedroom tv"],"entity":"media_player.bedroom_tv"}
+  },
+  "ir": {},
+  "unnamed": {"lights":{"handle":"la","noun":"light","words":["light","lights","lamp","the light","the lights"]},"units":{"handle":"ua","noun":"ventilation unit","words":["ventilation","vent","fan","recuperator","the ventilation"]}},
+  "radar": {
+    "r1": "binary_sensor.living_room_presence",
+    "r6": "binary_sensor.kitchen_echo_dot_motion",
+    "r8": "binary_sensor.hallway_motion"
+  },
+  "thermometers": {
+    "r1": {"temperature":"sensor.living_room_temperature","humidity":"sensor.living_room_humidity"},
+    "r2": {"temperature":"sensor.bedroom_temperature","humidity":"sensor.bedroom_humidity"},
+    "r3": {"temperature":"sensor.kids_room_temperature","humidity":""},
+    "r6": {"temperature":"sensor.kitchen_echo_dot_temperature","humidity":""}
+  },
+  "sun": "sun.sun",
+  "thresholds": {"humid_pct":[65,60],"outside_cold_c":[8,10],"room_cold_c":[19,20],"room_warm_c":[26,25],"vacant_after_s":[600,0]}
+}

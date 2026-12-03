@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/nina-ai-dev/nina-live/discover"
+	"github.com/nina-ai-dev/nina-ha-plugin/discover"
 )
 
 // Registries are Home Assistant's registries and states, for Nina's home discovery (nina-live discover/): one

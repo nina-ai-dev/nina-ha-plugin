@@ -9,7 +9,7 @@ import (
 
 	semhome "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/home"
 
-	"github.com/nina-ai-dev/nina-live/discover"
+	"github.com/nina-ai-dev/nina-ha-plugin/discover"
 	"github.com/nina-ai-dev/nina-live/plugin"
 )
 
@@ -33,8 +33,8 @@ func TestNoAddressNoToken(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "address and token") {
 		t.Fatalf("%v", err)
 	}
-	if _, err := (ha{}).Registries(context.Background(), plugin.Env{}); err == nil {
-		t.Fatal("registries without a token")
+	if _, err := (ha{}).Discover(context.Background(), plugin.Env{}, nil, nil); err == nil {
+		t.Fatal("a discovery without a token")
 	}
 }
 

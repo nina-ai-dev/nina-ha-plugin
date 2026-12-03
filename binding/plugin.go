@@ -28,10 +28,10 @@ import (
 
 	semhome "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/home"
 
+	"github.com/nina-ai-dev/nina-ha-plugin/discover"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 	"github.com/nina-ai-dev/nina-live/agenda"
 	"github.com/nina-ai-dev/nina-live/core"
-	"github.com/nina-ai-dev/nina-live/discover"
 	"github.com/nina-ai-dev/nina-live/music"
 	"github.com/nina-ai-dev/nina-live/plugin"
 )
@@ -69,17 +69,22 @@ func (c Config) client() (*hass.Client, error) {
 	return hass.New(c.URL, c.Token)
 }
 
-// Registries: Home Assistant's areas, devices and entities, and its states (one websocket session).
-func (ha) Registries(ctx context.Context, env plugin.Env) (*discover.Registries, error) {
+// Discover: the home's map from Home Assistant's areas, devices, entities and states (one websocket session), the
+// slots kept from prev and the person's corrections (discover.Run).
+func (ha) Discover(ctx context.Context, env plugin.Env, prev, overrides []byte) (*plugin.Discovery, error) {
 	cl, err := ReadConfig(env.Config).client()
 	if err != nil {
 		return nil, err
 	}
 	r, err := cl.Registries(ctx)
 	if err != nil {
+		return nil, fmt.Errorf("Home Assistant's registries: %w", err)
+	}
+	d, err := discover.Run(r, prev, overrides)
+	if err != nil {
 		return nil, err
 	}
-	return &r, nil
+	return &plugin.Discovery{Map: d.Map, Report: d.Report, Summary: d.Summary, Notes: d.Notes}, nil
 }
 
 func now() float64 { return float64(time.Now().UnixNano()) / 1e9 }
