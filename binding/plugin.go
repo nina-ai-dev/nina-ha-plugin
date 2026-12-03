@@ -30,6 +30,7 @@ import (
 
 	"github.com/nina-ai-dev/nina-ha-plugin/discover"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
+	"github.com/nina-ai-dev/nina-ha-plugin/hatools"
 	"github.com/nina-ai-dev/nina-live/core"
 	"github.com/nina-ai-dev/nina-live/plugin"
 )
@@ -107,6 +108,7 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 	}}, AgendaHandles
 	h.Music = Music{Call: call}
 	h.Reader = reader{obs}
+	h.TaskTools = hatools.Dial(ctx, env.MCP, env.Logf) // her own three over Home Assistant's MCP servers (the tasks')
 	h.Observed = obs.Lines
 	h.Watch = func(ctx context.Context, apply func(semhome.Event) (semhome.Out, error), line func(key, text string)) {
 		obs.OnLine = line
