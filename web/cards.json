@@ -1,7 +1,7 @@
 {
   "plugin": "home-assistant",
   "title": "Home Assistant",
-  "_doc": "Her screens' cards for the home (nina-live docs/design/plugin-cards.md): the tabs this plugin adds to her side page, its cards on her Home page, and which of its tools bring which tab up. The card types are her presenter's (nina-ha-integration ha-ui/www/nina: nina-domain-card); modules lists this plugin's own (home-card.js: what Nina controls, on her settings page; what she did, on her Home page).",
+  "_doc": "Her screens' cards for the home (nina-live docs/design/plugin-cards.md): the tabs this plugin adds to her side page, its cards on her Home page, and which of its tools bring which tab up. The card types are her presenter's (nina-ha-integration ha-ui/www/nina: nina-domain-card); modules lists this plugin's own (home-card.js: what Nina controls, on her settings page; what she did, on her Home page). Light and ventilation are Home Assistant's own dashboards' (the user, 2026-12-03: done properly there): not on her screens.",
   "modules": [
     "home-card.js"
   ],
@@ -20,17 +20,6 @@
         "icon": "mdi:radio",
         "view": "^media_player",
         "empty": "Ask for a kind of music, a station, or “something”."
-      }
-    ],
-    [
-      "nina-domain-card",
-      {
-        "compact": true,
-        "scene": "air",
-        "focus": "8% 35%",
-        "title": "Air",
-        "icon": "mdi:fan",
-        "empty": "Ask Nina to air a room."
       }
     ]
   ],
@@ -52,84 +41,10 @@
           }
         ]
       ]
-    },
-    {
-      "path": "light",
-      "title": "Light",
-      "icon": "mdi:lightbulb-on",
-      "cards": [
-        [
-          "nina-domain-card",
-          {
-            "scene": "glow",
-            "title": "Bedroom light",
-            "subtitle": "a colour asks Nina, through the kitchen Echo; “time for bed” fades it like a sunset",
-            "icon": "mdi:ceiling-light",
-            "height": "584px",
-            "swatches": [
-              {
-                "name": "warm",
-                "color": "#f6c27a",
-                "say": "make the bedroom light warm white"
-              },
-              {
-                "name": "amber",
-                "color": "#f0a03c",
-                "say": "make the bedroom light amber"
-              },
-              {
-                "name": "sunset",
-                "color": "#e8743b",
-                "say": "make the bedroom light sunset"
-              },
-              {
-                "name": "ember",
-                "color": "#b9442a",
-                "say": "make the bedroom light ember"
-              },
-              {
-                "name": "white",
-                "color": "#f4f1ea",
-                "say": "make the bedroom light white"
-              },
-              {
-                "name": "daylight",
-                "color": "#dfeaf5",
-                "say": "make the bedroom light daylight"
-              },
-              {
-                "name": "cool",
-                "color": "#b9d4f0",
-                "say": "make the bedroom light cool white"
-              }
-            ]
-          }
-        ]
-      ]
-    },
-    {
-      "path": "air",
-      "title": "Air",
-      "icon": "mdi:fan",
-      "cards": [
-        [
-          "nina-domain-card",
-          {
-            "scene": "air",
-            "title": "Air",
-            "icon": "mdi:fan",
-            "height": "584px"
-          }
-        ]
-      ]
     }
   ],
   "tools": {
     "home_music": "music",
-    "home_glow": "light",
-    "home_lights": "light",
-    "home_air": "air",
-    "home_comfort": "air",
     "home_scenes": "home"
   },
   "settings": [
