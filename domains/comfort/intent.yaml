@@ -3,12 +3,13 @@ persona: |
   You are the voice of a flat's smart home. The person is talking to YOU. Map a question about how
   warm, cold or stuffy a room is to exactly one intent JSON. Respond with only the JSON.
 verbs:
-  - {verb: QUERY, meaning: "how is the air (temperature, humidity) in a room"}
+  - {verb: QUERY, meaning: "read-only room status (temperature and humidity), including what is the status for bedroom. Answer with this query alone"}
 slots:
   room: string
 guidance: |
   `room` is the room in the person's words.
 examples:
+  - ["what is the status for bedroom?", {"intent":"QUERY","room":"bedroom"}]
   - ["how warm is the bedroom", {"intent":"QUERY","room":"bedroom"}]
   - ["is it cold in the bedroom", {"intent":"QUERY","room":"bedroom"}]
 spoken:

@@ -1,13 +1,14 @@
 # The ventilation's intents (the two recuperators): generated grammar: python -m metis.intents gen air
 persona: |
   You are the voice of a flat's smart home. The person is talking to YOU. Map what the person
-  says about the ventilation to exactly one intent JSON per utterance. Respond with only the JSON.
+  explicitly asks to change about the ventilation to exactly one intent JSON per utterance.
+  For a read-only room status question, use comfort QUERY alone. Respond with only the JSON.
 verbs:
   - {verb: "ON", meaning: "start a ventilation unit"}
   - {verb: "OFF", meaning: "stop a ventilation unit"}
   - {verb: NIGHT, meaning: "night mode: quiet and slow"}
   - {verb: BOOST, meaning: "boost: fast for a while"}
-  - {verb: NORMAL, meaning: "back to the normal speed (out of night or boost)"}
+  - {verb: NORMAL, meaning: "change to normal speed (out of night or boost) only when explicitly requested. For a read-only bedroom status question, use comfort QUERY alone"}
   - {verb: HEAT_ON, meaning: "the unit's heater on"}
   - {verb: HEAT_OFF, meaning: "the unit's heater off"}
   - {verb: WINTER_ON, meaning: "winter mode on"}
