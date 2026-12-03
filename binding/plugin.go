@@ -29,6 +29,7 @@ import (
 	semhome "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/home"
 
 	"github.com/nina-ai-dev/nina-ha-plugin/discover"
+	"github.com/nina-ai-dev/nina-ha-plugin/glow"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 	"github.com/nina-ai-dev/nina-ha-plugin/hatools"
 	"github.com/nina-ai-dev/nina-live/core"
@@ -117,10 +118,10 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 			stdlog.Printf("[hass] %v: the world gets no readings", err)
 		}
 	}
-	if c.GlowScript != "" { // the Echo silenced
-		h.Glow = func(ctx context.Context, commands []string) error {
+	if c.GlowScript != "" { // the bedroom light through Alexa, the Echo silenced: the glow package's host
+		h.Hosts = append(h.Hosts, Glow(func(ctx context.Context, commands []string) error {
 			return call(ctx, "script", c.GlowScript, map[string]any{"commands": commands})
-		}
+		}))
 	}
 	if c.PersonaSensor != "" { // her persona, for the home's dashboards
 		h.Publish = func(state string, attrs map[string]any) {
@@ -136,6 +137,11 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 		h.Albums = func(ctx context.Context) ([]string, error) { return googleAlbums(ctx, cl) }
 	}
 	return nil
+}
+
+// Glow is the glow package's host for her rules (core.PluginHost): the bedroom light's colours said to Alexa by say.
+func Glow(say func(ctx context.Context, commands []string) error) core.PluginHost {
+	return core.PluginHost{Package: "glow", Host: &glow.Host{Say: say}, Outcomes: glow.Outcomes}
 }
 
 // Test: her Settings' Test, with the address and token as saved now: Home Assistant reached, its home discovered (not

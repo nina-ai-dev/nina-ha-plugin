@@ -50,7 +50,7 @@ func TestWireHome(t *testing.T) {
 	if h.Device == nil || h.Agenda == nil || h.Music == nil || h.Reader == nil || h.Watch == nil || h.URL == "" || len(h.Has) != 1 {
 		t.Fatalf("%+v", h)
 	}
-	if h.Glow != nil || h.Publish != nil || h.Presence != nil || h.Albums != nil {
+	if len(h.Hosts) != 0 || h.Publish != nil || h.Presence != nil || h.Albums != nil {
 		t.Fatal("the old home's extras without their config")
 	}
 	var old plugin.HomeWiring
@@ -59,7 +59,7 @@ func TestWireHome(t *testing.T) {
 	if err := (ha{}).WireHome(context.Background(), plugin.Env{Config: cfg}, m, "", &old); err != nil {
 		t.Fatal(err)
 	}
-	if old.Glow == nil || old.Publish == nil || old.Presence == nil || old.Albums == nil {
+	if len(old.Hosts) != 1 || old.Hosts[0].Package != "glow" || old.Publish == nil || old.Presence == nil || old.Albums == nil {
 		t.Fatal("the old section's extras lost")
 	}
 }
