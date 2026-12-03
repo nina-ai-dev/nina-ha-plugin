@@ -30,9 +30,7 @@ import (
 
 	"github.com/nina-ai-dev/nina-ha-plugin/discover"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
-	"github.com/nina-ai-dev/nina-live/agenda"
 	"github.com/nina-ai-dev/nina-live/core"
-	"github.com/nina-ai-dev/nina-live/music"
 	"github.com/nina-ai-dev/nina-live/plugin"
 )
 
@@ -104,10 +102,10 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 	h.Has = []string{"hass"}
 	h.URL, h.TokenFile = c.URL, c.Token
 	h.Device = hass.NewDevice(cl, m)
-	h.Agenda = agenda.HA{Call: call, Response: func(ctx context.Context, domain, service string, data map[string]any) (map[string]json.RawMessage, error) {
+	h.Agenda, h.AgendaHandles = Agenda{Call: call, Response: func(ctx context.Context, domain, service string, data map[string]any) (map[string]json.RawMessage, error) {
 		return cl.Service(ctx, domain, service, data, true)
-	}}
-	h.Music = music.HA{Call: call}
+	}}, AgendaHandles
+	h.Music = Music{Call: call}
 	h.Reader = reader{obs}
 	h.Observed = obs.Lines
 	h.Watch = func(ctx context.Context, apply func(semhome.Event) (semhome.Out, error), line func(key, text string)) {

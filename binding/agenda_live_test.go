@@ -1,4 +1,4 @@
-package hass
+package binding
 
 import (
 	"context"
@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 	"github.com/nina-ai-dev/nina-live/agenda"
 )
 
@@ -18,11 +19,11 @@ func TestAgendaWritesReachHomeAssistant(t *testing.T) {
 	if os.Getenv("NINA_LIVE_HA") == "" {
 		t.Skip("NINA_LIVE_HA=1 writes to the local test calendar and list")
 	}
-	c, err := New("http://homeassistant.local:8123", "~/.config/fsttm/hass.token")
+	c, err := hass.New("http://homeassistant.local:8123", "~/.config/fsttm/hass.token")
 	if err != nil {
 		t.Fatal(err)
 	}
-	be := agenda.HA{Call: func(ctx context.Context, d, s string, data map[string]any) error {
+	be := Agenda{Call: func(ctx context.Context, d, s string, data map[string]any) error {
 		_, err := c.Service(ctx, d, s, data, false)
 		return err
 	}}
