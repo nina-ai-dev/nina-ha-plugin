@@ -1,0 +1,25 @@
+ontology: home_assistant
+source: ha-mcp@9.2.0
+# Keys are scoped to one HA instance. Nested positions are scoped to a config version.
+entities:
+  automation: {key: config_id, class: automation_definition, fields: [alias, description, mode, config_hash], links: {runtime: automation_entity, triggers: trigger, conditions: condition, actions: action, blueprint: blueprint}}
+  automation_entity: {key: entity_id, class: function, fields: [armed, last_triggered], links: {definition: automation}}
+  blueprint: {key: path, class: plan, fields: [inputs]}
+  trigger: {key: config_position, fields: [kind, trigger_id], links: {source: entity}}
+  condition: {key: config_position, fields: [predicate], links: {subject: entity, children: condition}}
+  action: {key: config_position, fields: [data], links: {service: service, entity: entity, area: area, device: device, children: action}}
+  entity: {key: entity_id, fields: [domain, state, attributes], links: {device: device, area: area}}
+  device: {key: registry_id, class: device, links: {area: area}}
+  area: {key: registry_id, class: place}
+  service: {key: [domain, name], fields: [target_schema, data_schema]}
+  scene: {key: entity_id, class: record, links: {states_for: entity}}
+  script: {key: entity_id, class: plan, links: {steps: action}}
+  run: {key: [config_id, run_id], class: occurrence, links: {definition: automation, fired: trigger}}
+operations:
+  inspect: {entity: automation, tool: ha_config_get_automation, effect: read}
+  create: {entity: automation, tool: ha_config_set_automation, effect: create}
+  update: {entity: automation, tool: ha_config_set_automation, effect: replace}
+  enable: {entity: automation, target: automation_entity, tool: ha_call_service, service: automation.turn_on, effect: arm}
+  disable: {entity: automation, target: automation_entity, tool: ha_call_service, service: automation.turn_off, effect: disarm}
+  delete: {entity: automation, tool: ha_config_remove_automation, effect: delete}
+  trace: {entity: run, tool: ha_get_automation_traces, effect: read}

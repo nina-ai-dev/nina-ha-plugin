@@ -28,3 +28,10 @@ An unused config ID on set can create an automation. Resolve the intended existi
 | Run | Automation + trace run ID | One trigger firing, evaluated conditions, executed steps and outcome. Mode single/restart/queued/parallel controls overlap |
 
 For a motion light, a state trigger references the motion sensor, a condition tests darkness, and an action calls light.turn_on with an area target. Saving the definition changes future behavior. A later trace and observed light state provide distinct evidence about a particular run. [Automation structure](https://www.home-assistant.io/docs/automation/yaml/) · [Action sequences](https://www.home-assistant.io/docs/scripts/)
+
+The configuration bridge maps creation, replacement, enablement, disablement and deletion to install, revise, arm, disarm and retire on Nina's automation_definition subclass of plan. An enable or disable call addresses the definition through its runtime entity. The five deeds describe configuration changes and await agency classification before execution. The scenes member's set/scene deed selects the home's active mode.
+
+
+## Checking the model
+
+Set METISC to the compiler and NINA_NARRATIVES to the narratives checkout. Run python -m pytest -q test_service_ontology.py. The check grounds Nina's class hierarchy and deed applicability, validates entity references, and accounts for every mutating tool variant in the configuration bridge.
