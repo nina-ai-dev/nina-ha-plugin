@@ -3,7 +3,7 @@
 # where it lives.
 name: home-assistant
 kind: full                      # knowledge | endpoints | full
-version: 0.1.0
+version: 0.2.0
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
 domains: [lights, air, media, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
@@ -13,15 +13,22 @@ interface: nina-narratives devices/iface/home.llp            # what the domains 
 shared: nina-narratives devices/shared                       # the units every package includes (the home's map capacity)
 world: metis-worlds libs/semantic-world/go/home               # its world extension: the flat's topology and sensors
 scenarios: nina-narratives sitl/real/home                     # its acceptance with real Nina (to move here)
-binding:                        # the connector meeting the interface: linked by the deployment's binary (nina-ha-integration cmd/nina, nina-pocket nina/)
-  go: binding/                  # package binding: registers "home-assistant" (registry.Home: discovery's registries, the home's far ends; Test)
-  code: hass/                   # Home Assistant's REST and websocket client (moved from nina-ha-integration, 2026-11-29)
-  mcp: ha-mcp                   # Home Assistant's MCP server (the deployment's hass.via mcp: still nina-ha-integration cmd/nina/mcp.go)
+process:                        # its own process (cmd/nina-ha; the user, 2026-12-04: Home Assistant, this plugin and Nina three
+  exec: nina-ha                 # separate parts): started by Nina from her plugin store before her, her home over its MCP
+  mcp: true                     # (nina_home_*: nina-live app/remotehome.go), her tasks' tools beside them (hatools)
+  home: true                    # its release carries nina-ha-<os>-<arch>
+binding:                        # the connector meeting the interface
+  code: [ha/, hass/, discover/, glow/, hatools/]   # Home Assistant's side, no Nina linked (no cgo): what cmd/nina-ha serves
+  go: binding/                  # the same linked into a Nina's own process (registry.Home), for a deployment that still links it
 setup: [home_assistant]         # nina-live setup: its long-lived token
 test: plugin_test               # her Settings' Test: connect with the address and token, discover the home, say what was found
 config:                         # her Settings' card for this plugin: where Home Assistant is and its token, nothing more; what Nina
                                 # may reach is the token's (Home Assistant's users and permissions), not a list here (the user, 2026-11-29)
   - {key: url, label: "Home Assistant's address", kind: url, default: "http://homeassistant.local:8123", help: "where your Home Assistant answers"}
   - {key: token, label: "A long-lived access token", kind: secret, help: "Home Assistant: your profile, Security, Long-lived access tokens"}
+  - {key: glow_script, label: "The Echo's light: its script", kind: text, help: "a script that says commands to Alexa (alexa_quiet); empty: no glow"}
+  - {key: persona_sensor, label: "Her persona's sensor", kind: text, help: "her mood shown on Home Assistant's dashboards (sensor.nina_persona); empty: not"}
+  - {key: radar, label: "A radar's sensor", kind: text, help: "someone in front of her screen (sensor.nina_viewer); empty: none"}
+  - {key: config_mcp, label: "ha-mcp's address", kind: url, help: "Home Assistant's configuration for her tasks (http://127.0.0.1:8086/mcp); empty: only its own MCP"}
 cards: [nina-domain-card]       # the card types, nina-ha-integration ha-ui/www/nina (her presenter)
 web: web/cards.json             # her screens' tabs and Home cards for the home (nina-live docs/design/plugin-cards.md)

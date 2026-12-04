@@ -1,4 +1,4 @@
-package binding
+package ha
 
 // Home Assistant's service vocabularies for her agenda and her music, and the agenda's handles on Home Assistant's
 // entities (moved from nina-live agenda/ and music/, 2026-12-03: Home Assistant's code out of the persona).

@@ -1,0 +1,32 @@
+# A tag v*: the plugin's process binaries, attached to the tag's release. Nina's plugin store takes the one for its
+# machine (nina-live market: nina-ha-<os>-<arch>, as plugin.yaml's process.exec). Static (CGO off): it runs beside her,
+# in her persona's container from the mounted store or on the host, whatever is there. Only Home Assistant's side is
+# built (ha, hass, discover, glow, hatools, cmd/nina-ha): binding/ links a Nina and is not the process's.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  binaries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: test
+        run: CGO_ENABLED=0 go test ./ha ./hass ./discover ./glow ./hatools ./cmd/nina-ha
+      - name: build
+        run: |
+          mkdir dist
+          for arch in amd64 arm64; do
+            CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath -ldflags "-s -w" -o dist/nina-ha-linux-$arch ./cmd/nina-ha
+          done
+          v=$(sed -n 's/^version: *//p' plugin.yaml)
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "plugin.yaml's version $v is not the tag $GITHUB_REF_NAME"; exit 1; }
+      - name: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "nina-ha, the Home Assistant plugin's own process (linux amd64, arm64)" || gh release upload "$GITHUB_REF_NAME" dist/* --clobber

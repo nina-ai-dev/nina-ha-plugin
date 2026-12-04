@@ -22,16 +22,15 @@ package binding
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	stdlog "log"
 	"os"
 	"path/filepath"
-	"strings"
 	"time"
 
 	semhome "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/home"
 
 	"github.com/nina-ai-dev/nina-ha-plugin/discover"
+	haside "github.com/nina-ai-dev/nina-ha-plugin/ha"
 	"github.com/nina-ai-dev/nina-ha-plugin/glow"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 	"github.com/nina-ai-dev/nina-ha-plugin/hatools"
@@ -45,25 +44,11 @@ type ha struct{}
 
 func (ha) Name() string { return "home-assistant" }
 
-// Config is the plugin's config.
-type Config struct {
-	URL, Token                       string
-	PersonaSensor, GlowScript, Radar string
-	Albums                           bool
-}
+// Config is the plugin's config (package ha's).
+type Config = haside.Config
 
 // ReadConfig is the plugin's config from its map.
-func ReadConfig(m map[string]any) Config {
-	s := func(k string) string { v, _ := m[k].(string); return strings.TrimSpace(v) }
-	c := Config{URL: s("url"), Token: s("token"), PersonaSensor: s("persona_sensor"), GlowScript: s("glow_script"), Radar: s("radar")}
-	switch v := m["albums"].(type) {
-	case bool:
-		c.Albums = v
-	case string:
-		c.Albums = v == "true" || v == "yes"
-	}
-	return c
-}
+func ReadConfig(m map[string]any) Config { return haside.ReadConfig(m) }
 
 // Of is the plugin's config at her start: its settings' (env.Config), the token its settings folder's file (never
 // nina.yaml's: she asks the person to make one, her Settings: Home Assistant), the address else the old hass: section's
@@ -85,7 +70,7 @@ func Of(env plugin.Env) Config {
 	if c.URL == "" {
 		c.URL = "http://127.0.0.1:8123"
 	}
-	c.Token = TokenFile(env)
+	c.Token, c.TokenFile = "", TokenFile(env)
 	if oldURL != "" {
 		def := func(k, v string, f *string) {
 			if _, set := env.Config[k]; !set {
@@ -115,25 +100,14 @@ func TokenFile(env plugin.Env) string {
 	return p
 }
 
-func (c Config) client() (*hass.Client, error) {
-	if c.URL == "" || c.Token == "" {
-		return nil, fmt.Errorf("Home Assistant's address and token are not set (her Settings: Home Assistant)")
-	}
-	return hass.New(c.URL, c.Token)
-}
-
 // Discover: the home's map from Home Assistant's areas, devices, entities and states (one websocket session), the
 // slots kept from prev and the person's corrections (discover.Run).
 func (ha) Discover(ctx context.Context, env plugin.Env, prev, overrides []byte) (*plugin.Discovery, error) {
-	cl, err := Of(env).client()
+	cl, err := Of(env).Client()
 	if err != nil {
 		return nil, err
 	}
-	r, err := cl.Registries(ctx)
-	if err != nil {
-		return nil, fmt.Errorf("Home Assistant's registries: %w", err)
-	}
-	d, err := discover.Run(r, prev, overrides)
+	d, err := haside.Discover(ctx, cl, prev, overrides)
 	if err != nil {
 		return nil, err
 	}
@@ -145,7 +119,7 @@ func now() float64 { return float64(time.Now().UnixNano()) / 1e9 }
 // WireHome: Home Assistant's far ends over the home's map.
 func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string, h *plugin.HomeWiring) error {
 	c := Of(env)
-	cl, err := c.client()
+	cl, err := c.Client()
 	if err != nil {
 		return err
 	}
@@ -156,10 +130,10 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 	obs := hass.NewObserver(cl) // Home Assistant's standard classes: weather, lists, calendars, timers, people, players
 	h.Has = []string{"hass"}
 	h.Device = hass.NewDevice(cl, m)
-	h.Agenda, h.AgendaHandles = Agenda{Call: call, Response: func(ctx context.Context, domain, service string, data map[string]any) (map[string]json.RawMessage, error) {
+	h.Agenda, h.AgendaHandles = haside.Agenda{Call: call, Response: func(ctx context.Context, domain, service string, data map[string]any) (map[string]json.RawMessage, error) {
 		return cl.Service(ctx, domain, service, data, true)
-	}}, AgendaHandles
-	h.Music = Music{Call: call}
+	}}, haside.AgendaHandles
+	h.Music = haside.Music{Call: call}
 	h.Reader = reader{obs}
 	h.TaskTools = hatools.Dial(ctx, env.MCP, env.Logf) // her own three over Home Assistant's MCP servers (the tasks')
 	h.Observed = obs.Lines
@@ -183,10 +157,10 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 		}
 	}
 	if c.Radar != "" {
-		h.Presence = func(ctx context.Context, set func(core.Presence)) { Radar(ctx, restViewer(cl, c.Radar), set) }
+		h.Presence = func(ctx context.Context, set func(core.Presence)) { haside.Radar(ctx, haside.RestViewer(cl, c.Radar), func(p haside.Presence) { set(core.Presence(p)) }) }
 	}
 	if c.Albums {
-		h.Albums = func(ctx context.Context) ([]string, error) { return googleAlbums(ctx, cl) }
+		h.Albums = func(ctx context.Context) ([]string, error) { return haside.GoogleAlbums(ctx, cl) }
 	}
 	return nil
 }
@@ -199,69 +173,23 @@ func Glow(say func(ctx context.Context, commands []string) error) core.PluginHos
 // Test: her Settings' Test, with the address and token as saved now: Home Assistant reached, its home discovered (not
 // applied), what was found in words.
 func (ha) Test(ctx context.Context, env plugin.Env) (string, error) {
-	cl, err := Of(env).client()
+	cl, err := Of(env).Client()
 	if err != nil {
 		return "", err
 	}
-	raw, err := cl.Call("GET", "/api/config", nil)
-	if err != nil {
-		return "", fmt.Errorf("Home Assistant at %s did not answer with this token: %v", cl.URL, err)
-	}
-	var info struct {
-		Version string `json:"version"`
-	}
-	_ = json.Unmarshal(raw, &info)
-	reg, err := cl.Registries(ctx)
-	if err != nil {
-		return "", fmt.Errorf("connected, but its registries could not be read: %v", err)
-	}
-	return Found(info.Version, reg), nil
+	return haside.Test(ctx, cl)
 }
 
-// Found says what a discovery of reg finds: "connected to Home Assistant 2026.11.3: a 3-room home, 1 light, 2
-// ventilation units, 11 switches seen".
-func Found(version string, reg discover.Registries) string {
-	m, rep := discover.Discover(reg, nil, discover.Overrides{})
-	n := func(k int, one, many string) string {
-		if k == 1 {
-			return "1 " + one
-		}
-		return fmt.Sprintf("%d %s", k, many)
-	}
-	seen := 0
-	for _, c := range rep.Candidates {
-		if c.Status == "unsupported" {
-			seen++
-		}
-	}
-	art := "a"
-	if r := fmt.Sprint(len(m.Rooms)); r[0] == '8' || r == "11" || r == "18" { // an 8-room, an 11-room
-		art = "an"
-	}
-	parts := []string{fmt.Sprintf("%s %d-room home", art, len(m.Rooms)), n(len(m.Lights), "light", "lights"),
-		n(len(m.Units), "ventilation unit", "ventilation units")}
-	if len(m.TVs) > 0 {
-		parts = append(parts, n(len(m.TVs), "TV", "TVs"))
-	}
-	s := "connected to Home Assistant"
-	if version != "" {
-		s += " " + version
-	}
-	s += ": " + strings.Join(parts, ", ")
-	if seen > 0 {
-		s += "; " + n(seen, "more device", "more devices") + " seen that she cannot switch yet"
-	}
-	return s
-}
+// Found says what a discovery of reg finds (package ha's).
+func Found(version string, reg discover.Registries) string { return haside.Found(version, reg) }
 
 // reader: the read tools' lists, calendars and weather, Home Assistant's entities of each class.
 type reader struct{ o *hass.Observer }
 
 func (r reader) named(class string) []plugin.Named {
 	var out []plugin.Named
-	for _, st := range r.o.Entities(class) {
-		n, _ := st.Attributes["friendly_name"].(string)
-		out = append(out, plugin.Named{ID: st.EntityID, Name: n})
+	for _, e := range haside.Entities(r.o, class) {
+		out = append(out, plugin.Named{ID: e.ID, Name: e.Name})
 	}
 	return out
 }

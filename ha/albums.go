@@ -1,4 +1,4 @@
-package binding
+package ha
 
 import (
 	"context"
@@ -10,10 +10,10 @@ import (
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 )
 
-// googleAlbums lists the Google Photos albums Home Assistant can show (its media source, as her
+// GoogleAlbums lists the Google Photos albums Home Assistant can show (its media source, as her
 // photos card browses it: the albums the integration made; Google's rule since 2025). One short
 // websocket session: auth, the source's accounts, each account's albums.
-func googleAlbums(ctx context.Context, ha *hass.Client) ([]string, error) {
+func GoogleAlbums(ctx context.Context, ha *hass.Client) ([]string, error) {
 	ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
 	defer cancel()
 	u := strings.Replace(strings.Replace(ha.URL, "https://", "wss://", 1), "http://", "ws://", 1) + "/api/websocket"

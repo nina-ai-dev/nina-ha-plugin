@@ -82,14 +82,14 @@ func TestItsAddressAndToken(t *testing.T) {
 	sec := func(string) map[string]any {
 		return map[string]any{"url": "http://homeassistant.local:8123", "token": "/old.token"}
 	}
-	if c := Of(plugin.Env{Config: map[string]any{}, ConfigDir: dir, Section: sec}); c.URL != "http://homeassistant.local:8123" || c.Token != "" {
+	if c := Of(plugin.Env{Config: map[string]any{}, ConfigDir: dir, Section: sec}); c.URL != "http://homeassistant.local:8123" || c.Token != "" || c.TokenFile != "" {
 		t.Fatalf("the old section: %+v", c)
 	}
 	if c := Of(plugin.Env{Config: map[string]any{}}); c.URL != "http://127.0.0.1:8123" {
 		t.Fatalf("no address anywhere: %+v", c)
 	}
 	os.WriteFile(filepath.Join(dir, "token"), []byte("t"), 0o600)
-	if c := Of(plugin.Env{Config: map[string]any{"url": "http://typed", "token": "the token's value"}, ConfigDir: dir, Section: sec}); c.URL != "http://typed" || c.Token != filepath.Join(dir, "token") {
+	if c := Of(plugin.Env{Config: map[string]any{"url": "http://typed", "token": "the token's value"}, ConfigDir: dir, Section: sec}); c.URL != "http://typed" || c.TokenFile != filepath.Join(dir, "token") {
 		t.Fatalf("the settings': %+v", c)
 	}
 }
