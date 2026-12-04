@@ -1,0 +1,13 @@
+ontology: nina_ontology 2
+# Descriptive projection for the configuration role. No executable config card is installed.
+# Creating an armed definition can initiate future actions; the record deed alone cannot authorize them.
+concepts:
+  automation: {match: exact, class: automation_definition}
+  automation_entity: {match: broad, class: function}
+  run: {match: broad, class: occurrence}
+operations:
+  create: {deed: install, class: automation_definition, scope: definition}
+  delete: {deed: retire, class: automation_definition, scope: definition}
+  update: {deed: revise, class: automation_definition, scope: replace_definition}
+  enable: {deed: arm, class: automation_definition, scope: arm_triggers}
+  disable: {deed: disarm, class: automation_definition, scope: disarm_triggers}
