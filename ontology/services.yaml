@@ -23,3 +23,15 @@ operations:
   disable: {entity: automation, target: automation_entity, tool: ha_call_service, service: automation.turn_off, effect: disarm}
   delete: {entity: automation, tool: ha_config_remove_automation, effect: delete}
   trace: {entity: run, tool: ha_get_automation_traces, effect: read}
+scope: configured_ha_instance
+callbacks:
+  ha_find: {effect: read, target: exposed_registry, receipt: search_results}
+  ha_diagnose: {effect: read, target: history_or_system_log, receipt: observations}
+  ha_automation:
+    discriminator: action
+    variants:
+      list: {effect: read, target: instance, receipt: search_results}
+      get: {operation: inspect, target: config_id, receipt: configuration}
+      runs: {operation: trace, target: entity_id, receipt: traces}
+      set: {effect: write, target: config_id, receipt: refused, available: false}
+      remove: {operation: delete, target: config_id, receipt: refused, available: false}

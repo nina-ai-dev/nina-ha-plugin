@@ -1,0 +1,15 @@
+steps:
+  - {say: "the person chooses a warm light", ask: COLOUR, as: owner, slots: {colour: warm}, answer: go, rule: "glow[O=warm]", ends: done, going: {}}
+  - {say: "an accepted command is only sent", shown: false, going: {}}
+  - {say: "the person chose the light; her mood leaves it alone", world: ["+chosen", "+her_mood(calm)"]}
+  - {say: "keep the chosen colour", beat: true, rule: "her_yours[M=calm,A=warm]", going: {}}
+  - {say: "brighter", ask: BRIGHTER, as: owner, answer: go, rule: "up[O=warm]", ends: done, going: {}}
+  - {say: "dimmer", ask: DIMMER, as: owner, answer: go, rule: "down[O=warm]", ends: done, going: {}}
+  - {say: "off", ask: OFF, as: owner, answer: go, rule: "off[O=warm]", ends: done, going: {}}
+  - {say: "her mood never starts the light", world: ["-chosen", "+her_mood(calm)", "+last_here(amber)"]}
+  - {say: "only her voice changes when the light is off", beat: true, rule: "her_off[M=calm]", going: {}}
+  - {say: "last time's colour", ask: AGAIN, as: owner, answer: go, rule: "again[O=amber]", ends: done, going: {}}
+  - {say: "show her mood on a light that follows her", world: ["+follows", "+her_mood(calm)", "+mood_pick(calm,warm)", "+runner_up(white)"]}
+  - {say: "the light follows her mood", beat: true, rule: "her_glow[M=calm,A=amber,O=warm]", going: {}}
+  - {say: "the person asks for another colour", ask: SOMETHING, as: owner, answer: go, rule: "something_else[A=warm,O=white]", ends: done, going: {}}
+  - {say: "mood expression is a mild deed of its own", tell: ["idea(tune,mood)"], says: ["propose(tune,mood)"], going: {}}

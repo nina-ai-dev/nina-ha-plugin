@@ -1,0 +1,21 @@
+# The person's bedroom-light commands are lighting. Nina's her_glow rule expresses her existing mood.
+# No intent verb addresses her_glow. It still runs on the host's her_mood input and respects a chosen colour.
+plugin: glow
+domain: glow
+ontology: nina_ontology 2
+
+concepts:
+  bedroom_light: {match: broad, class: lighting, labels: {en: {pref: bedroom light, alt: [colour light]}}}
+  expression: {match: broad, class: mood, labels: {en: {pref: mood expression}}}
+
+offers:
+  COLOUR:   {deed: set, class: lighting, hers: false, confirms: none}
+  SOMETHING: {deed: begin, class: lighting, hers: false, confirms: none}
+  AGAIN:    {deed: begin, class: lighting, where: {repeat: last}, hers: false, confirms: none}
+  OFF:      {deed: end, class: lighting, hers: false, confirms: none}
+  BRIGHTER: {deed: raise, class: lighting, hers: false, confirms: none}
+  DIMMER:   {deed: lower, class: lighting, hers: false, confirms: none}
+
+# A host that confirms the change caused by her_glow can report the expression on this port.
+reports:
+  her_glow: {noted: [tune, mood]}
