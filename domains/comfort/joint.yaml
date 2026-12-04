@@ -4,6 +4,8 @@
 steps:
   - {say: "a room neither cold, warm nor humid", world: ["+chill(not_cold,r1)", "+heat(not_warm,r1)", "+damp(dry,r1)"]}
   - {say: "a guest asks how the air is: answered, and she is not asked", ask: QUERY, as: guest, slots: {room: r1}, answer: own, rule: "ask_comfy[R=r1]", ends: done, going: {}}
+  # The observed status question should read the room, without a ventilation mode change.
+  - {say: "what is the status for bedroom?", ask: QUERY, as: owner, slots: {room: r1}, answer: own, rule: "ask_comfy[R=r1]", ends: done, going: {}}
   - {say: "it turns cold", world: ["-chill(not_cold,r1)", "+chill(cold,r1)"]}
   - {say: "and is said to be", ask: QUERY, as: owner, slots: {room: r1}, answer: own, rule: "ask_cold[R=r1]", ends: done, going: {}}
   - {say: "not cold any more, and the hygrometer is silent", world: ["-chill(cold,r1)", "+chill(not_cold,r1)", "-damp(dry,r1)", "+humidity_unknown(r1)"]}
