@@ -1,0 +1,26 @@
+% The home's role slots: fixed, so one image serves every home (the user, 2026-11-29: discover the apartment, its
+% topology and its devices, from Home Assistant, as a MiniHack level's cells are a fixed pool its perception fills).
+% A five-room apartment's worth of each kind (eight rooms: five, the kitchen, the bathroom, the hall). The home's map
+% (world/home.map.json: written by hand, or by the discovery) binds the slots it uses to rooms, words and Home
+% Assistant entities; where each device is comes from the host as readings (home_world.llp: light_in, unit_in,
+% tv_in, has_unit, no_unit). A slot the map leaves unbound has no readings, no handle and no words: no rule about it
+% fires, and nobody can name it.
+catalog home_map 2.
+type room {r1 .. r8 rx}.
+% the composition's members (its capacity: the director routes a scene's wishes between them)
+type domain {lights air media comfort scenes timers agenda music habits glow temperament escalate situations commitments attention social curiosity self_model persona}.
+% each device type ends with its standing handle (lx, ux, tx, irx): a device the person named that the home does not
+% have (the rules refuse it, the host never actuates it), and for lights and units the unnamed handle (la, ua): the
+% device named without its room where the home has more than one (refused: which room?)
+type light {l1 .. l16 lx la}.
+type unit {u1 .. u8 ux ua}.
+type tv {t1 .. t4 tx}.
+type irdev {ir1 .. ir4 irx}.
+
+% the rooms that have a device of a kind, as a refusal says them ("there is one in {W}"): the host names them from
+% the map ("the bedroom and the living room")
+type rooms_of {lights_rooms units_rooms}.
+bwd of_lights(rooms_of).
+bwd of_units(rooms_of).
+of_lights(lights_rooms).
+of_units(units_rooms).

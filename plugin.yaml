@@ -9,8 +9,8 @@ domains: [lights, air, media, comfort, scenes, glow]   # domains/<pkg>: Metis pa
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
   - devices                     # the home's composition (image.golden)
   - workspaces/live/domains     # Nina live: the persona, this plugin, nina-google-plugin
-interface: nina-narratives devices/iface/home.llp            # what the domains ask of the world (to move here)
-shared: nina-narratives devices/shared                       # the units every package includes (the home's map capacity)
+interface: domains/iface/home.llp
+shared: domains/shared
 world: metis-worlds libs/semantic-world/go/home               # its world extension: the flat's topology and sensors
 scenarios: nina-narratives sitl/real/home                     # its acceptance with real Nina (to move here)
 process:                        # its own process (cmd/nina-ha; the user, 2026-12-04: Home Assistant, this plugin and Nina three
