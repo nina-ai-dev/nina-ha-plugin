@@ -17,7 +17,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: test
-        run: CGO_ENABLED=0 go test ./ha ./hass ./discover ./glow ./hatools ./cmd/nina-ha
+        run: CGO_ENABLED=0 go test ./ha ./hass ./discover ./hatools ./cmd/nina-ha && CGO_ENABLED=0 go build ./glow   # glow's rig test links the Metis runtime (certify.yml runs it)
       - name: build
         run: |
           mkdir dist
