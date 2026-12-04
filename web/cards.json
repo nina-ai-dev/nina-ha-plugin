@@ -1,7 +1,7 @@
 {
   "plugin": "home-assistant",
   "title": "Home Assistant",
-  "_doc": "Her screens' cards for the home (nina-live docs/design/plugin-cards.md): the tabs this plugin adds to her side page, its cards on her Home page, and which of its tools bring which tab up. The card types are her presenter's (nina-ha-integration ha-ui/www/nina: nina-domain-card); modules lists this plugin's own (home-card.js: what Nina controls, on her settings page; what she did, on her Home page). Light and ventilation are Home Assistant's own dashboards' (the user, 2026-12-03: done properly there): not on her screens.",
+  "_doc": "Her screens' cards for the home (nina-live docs/design/plugin-cards.md): the tabs this plugin adds to her side page, its cards on her Home page, and which of its tools bring which tab up. The card types are her presenter's (nina-ha-integration ha-ui/www/nina: nina-domain-card); modules lists this plugin's own (home-card.js: what Nina controls, on her settings page; what she did, on her Home page). The Radio and Music are Nina's own (her music on the host's MPD: acasa side.html). Light and ventilation are Home Assistant's own dashboards' (the user, 2026-12-03: done properly there): not on her screens.",
   "modules": [
     "home-card.js"
   ],
@@ -9,42 +9,10 @@
     [
       "nina-home-log-card",
       {}
-    ],
-    [
-      "nina-domain-card",
-      {
-        "compact": true,
-        "scene": "music",
-        "focus": "92% 55%",
-        "title": "Radio",
-        "icon": "mdi:radio",
-        "view": "^media_player",
-        "empty": "Ask for a kind of music, a station, or “something”."
-      }
     ]
   ],
-  "pages": [
-    {
-      "path": "music",
-      "title": "Music",
-      "icon": "mdi:music",
-      "cards": [
-        [
-          "nina-domain-card",
-          {
-            "scene": "music",
-            "title": "Music",
-            "subtitle": "ask for a kind of music, a station, or “something”",
-            "icon": "mdi:radio",
-            "height": "584px",
-            "view": "^media_player"
-          }
-        ]
-      ]
-    }
-  ],
+  "pages": [],
   "tools": {
-    "home_music": "music",
     "home_scenes": "home"
   },
   "settings": [
