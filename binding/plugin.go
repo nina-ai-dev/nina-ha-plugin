@@ -30,8 +30,8 @@ import (
 	semhome "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/home"
 
 	"github.com/nina-ai-dev/nina-ha-plugin/discover"
-	haside "github.com/nina-ai-dev/nina-ha-plugin/ha"
 	"github.com/nina-ai-dev/nina-ha-plugin/glow"
+	haside "github.com/nina-ai-dev/nina-ha-plugin/ha"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 	"github.com/nina-ai-dev/nina-ha-plugin/hatools"
 	"github.com/nina-ai-dev/nina-live/core"
@@ -157,7 +157,9 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 		}
 	}
 	if c.Radar != "" {
-		h.Presence = func(ctx context.Context, set func(core.Presence)) { haside.Radar(ctx, haside.RestViewer(cl, c.Radar), func(p haside.Presence) { set(core.Presence(p)) }) }
+		h.Presence = func(ctx context.Context, set func(core.Presence)) {
+			haside.Radar(ctx, haside.RestViewer(cl, c.Radar), func(p haside.Presence) { set(core.Presence(p)) })
+		}
 	}
 	if c.Albums {
 		h.Albums = func(ctx context.Context) ([]string, error) { return haside.GoogleAlbums(ctx, cl) }
