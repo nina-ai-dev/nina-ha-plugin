@@ -12,3 +12,6 @@
 {"in": {"args": {"device": "heating"}, "verb": "HEAT_ON"}, "out": {"atom": "cmd_heater_on(ua)", "act": "heat", "used": ["device"], "dropped": {}}}
 {"in": {"args": {"device": "the ventilation"}, "verb": "ON"}, "out": {"atom": "cmd_air_on(ua)", "act": "on", "used": ["device"], "dropped": {}}}
 {"in": {"args": {"device": "fan"}, "verb": "NIGHT"}, "out": {"atom": "cmd_air_night(ua)", "act": "night", "used": ["device"], "dropped": {}}}
+{"in": {"args": {"device": "bedroom ventilation"}, "verb": "QUERY"}, "out": {"atom": "cmd_air_query(u1)", "act": "query", "used": ["device"], "dropped": {}}}
+{"in": {"args": {"device": "fan"}, "verb": "QUERY"}, "out": {"atom": "cmd_air_query(ua)", "act": "query", "used": ["device"], "dropped": {}}}
+{"in": {"args": {"device": "kitchen fan"}, "verb": "QUERY"}, "out": {"atom": "cmd_air_query(ux)", "act": "query", "used": ["device"], "dropped": {}}}

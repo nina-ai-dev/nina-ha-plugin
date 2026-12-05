@@ -1,6 +1,6 @@
 # The two recuperators over roles u1, u2; world/home.map.json binds them to Home Assistant.
 display: the ventilation
-line: "the ventilation: the recuperators on, off, night or boost, the heater, winter mode, and advice when it turns cold outside"
+line: "the ventilation: read the recuperators' running status and speed, change settings, or get advice when it turns cold outside"
 voice: own
 program: air.llp
 host: nina_world.host:air   # the runtime's world host (interfaces/README.md): SITL sitl/nina_world, nina-live its own

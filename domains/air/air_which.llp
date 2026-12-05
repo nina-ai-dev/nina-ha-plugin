@@ -5,6 +5,8 @@
 catalog air_which 2.
 stage serve {
   %% I can't tell which ventilation unit you mean: there is one in {W}. Which room?
+  which_air_query [dyn] : cmd_air_query(ua) * of_units(W) -o refused(query).
+  %% I can't tell which ventilation unit you mean: there is one in {W}. Which room?
   which_air_on [dyn] : cmd_air_on(ua) * of_units(W) -o refused(on).
   %% I can't tell which ventilation unit you mean: there is one in {W}. Which room?
   which_air_off [dyn] : cmd_air_off(ua) * of_units(W) -o refused(off).

@@ -12,3 +12,6 @@
 {"args": {"device": "heating"}, "verb": "HEAT_ON"}
 {"args": {"device": "the ventilation"}, "verb": "ON"}
 {"args": {"device": "fan"}, "verb": "NIGHT"}
+{"args": {"device": "bedroom ventilation"}, "verb": "QUERY"}
+{"args": {"device": "fan"}, "verb": "QUERY"}
+{"args": {"device": "kitchen fan"}, "verb": "QUERY"}

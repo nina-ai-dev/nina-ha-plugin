@@ -23,7 +23,7 @@ include "../iface/home.llp".
 include "air_which.llp".                  % a unit named without its room: which room? (fixed, the rooms named at runtime)
 include "air_fan.llp".                  % a scene's wish, per unit the map places
 
-type air_act {on off night boost normal heat winter scene}.
+type air_act {on off night boost normal heat winter scene query}.
 
 pred normal_mode(unit) : home.
 pred night_mode(unit) : home.
@@ -40,6 +40,7 @@ pred out_cold_b(unit) : home.
 type outside_level {mild_out cold_out}.
 pred outside(outside_level, unit) : home.
 
+pred cmd_air_query(unit) : home.
 pred cmd_air_on(unit) : home.
 pred cmd_air_off(unit) : home.
 pred cmd_air_night(unit) : home.
@@ -61,6 +62,21 @@ pred advise_winter(unit) : home.
 pred noted(unit) : home.
 
 stage serve {
+  %% {U} is stopped.
+  query_stopped [dyn] : cmd_air_query(U) * $power(off, U) * $unit_ok(U) -o done(query).
+  %% {U} is running at normal speed.
+  query_normal [dyn] : cmd_air_query(U) * $power(on, U) * $normal_mode(U) * $unit_ok(U) -o done(query).
+  %% {U} is running in night mode.
+  query_night [dyn] : cmd_air_query(U) * $power(on, U) * $night_mode(U) * $unit_ok(U) -o done(query).
+  %% {U} is running in boost mode.
+  query_boost [dyn] : cmd_air_query(U) * $power(on, U) * $boost_mode(U) * $unit_ok(U) -o done(query).
+  %% I can't confirm whether {U} is running yet.
+  query_unconfirmed [dyn] : cmd_air_query(U) * $power(unconfirmed, U) * $unit_ok(U) -o refused(query).
+  %% I can't tell whether {U} is running: it does not answer.
+  query_missing [dyn] : cmd_air_query(U) * $unit_missing(U) -o refused(query).
+  %% There is no such ventilation unit in this home.
+  query_unknown [dyn] : cmd_air_query(ux) -o refused(query).
+
   % ── on and off: both fans together; the switch is the world's to confirm ──
   %% I start {U}.
   air_on [dyn] : cmd_air_on(U) * $power(off, U) * $unit_ok(U) -o done(on).

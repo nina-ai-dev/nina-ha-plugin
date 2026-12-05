@@ -22,6 +22,9 @@ offers:
   HEAT_ON:    {deed: begin, class: heating}
   HEAT_OFF:   {deed: end, class: heating}
 
+own:
+  QUERY: {effects: state}
+
 # What its ports measure. out_cold is each unit's own outdoor sensor, and true means LOW. The rooms' temperature and
 # humidity are the comfort domain's ports. A unit that runs (unit_on) is what airs a room, not a measure of its air.
 observes:

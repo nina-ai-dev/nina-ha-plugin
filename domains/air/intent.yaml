@@ -1,14 +1,16 @@
 # The ventilation's intents (the two recuperators): generated grammar: python -m metis.intents gen air
 persona: |
-  You are the voice of a flat's smart home. The person is talking to YOU. Map what the person
-  explicitly asks to change about the ventilation to exactly one intent JSON per utterance.
-  For a read-only room status question, use comfort QUERY alone. Respond with only the JSON.
+  You are the voice of a flat's smart home. The person is talking to YOU. Map their question
+  or explicit request about a ventilation unit to exactly one intent JSON per utterance.
+  Use QUERY for questions about whether a unit runs or what speed it is in. Use comfort QUERY
+  for room temperature and humidity. Respond with only the JSON.
 verbs:
+  - {verb: QUERY, meaning: "read whether a ventilation unit is running and its current speed mode, without changing it"}
   - {verb: "ON", meaning: "start a ventilation unit"}
   - {verb: "OFF", meaning: "stop a ventilation unit"}
   - {verb: NIGHT, meaning: "night mode: quiet and slow"}
   - {verb: BOOST, meaning: "boost: fast for a while"}
-  - {verb: NORMAL, meaning: "change to normal speed (out of night or boost) only when explicitly requested. For a read-only bedroom status question, use comfort QUERY alone"}
+  - {verb: NORMAL, meaning: "change to normal speed (out of night or boost) only when explicitly requested"}
   - {verb: HEAT_ON, meaning: "the unit's heater on"}
   - {verb: HEAT_OFF, meaning: "the unit's heater off"}
   - {verb: WINTER_ON, meaning: "winter mode on"}
@@ -20,6 +22,8 @@ guidance: |
   When no room is said, `device` is the bare word ("ventilation", "heating"): never guess a room;
   the home asks which one.
 examples:
+  - ["Is the bedroom ventilation running?", {"intent":"QUERY","device":"bedroom ventilation"}]
+  - ["what mode is the living room fan in?", {"intent":"QUERY","device":"living room fan"}]
   - ["turn off the ventilation", {"intent":"OFF","device":"ventilation"}]
   - ["turn on the heating", {"intent":"HEAT_ON","device":"heating"}]
   - ["start the ventilation in the bedroom", {"intent":"ON","device":"bedroom ventilation"}]
@@ -39,6 +43,7 @@ spoken:
   examples:
     - ["open the front door", {"intent":"UNKNOWN"}, "I can't do that."]
 map:
+  - {verb: QUERY, atom: "cmd_air_query({device:unit})", act: query}
   - {verb: "ON", atom: "cmd_air_on({device:unit})", act: "on"}
   - {verb: "OFF", atom: "cmd_air_off({device:unit})", act: "off"}
   - {verb: NIGHT, atom: "cmd_air_night({device:unit})", act: night}
