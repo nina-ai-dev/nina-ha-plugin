@@ -1,16 +1,11 @@
 {
   "plugin": "home-assistant",
   "title": "Home Assistant",
-  "_doc": "Her screens' cards for the home (nina-live docs/design/plugin-cards.md): the tabs this plugin adds to her side page, its cards on her Home page, and which of its tools bring which tab up. The card types are her presenter's (nina-ha-integration ha-ui/www/nina: nina-domain-card); modules lists this plugin's own (home-card.js: what Nina controls, on her settings page; what she did, on her Home page). The Radio and Music are Nina's own (her music on the host's MPD: acasa side.html). Light and ventilation are Home Assistant's own dashboards' (the user, 2026-12-03: done properly there): not on her screens.",
+  "_doc": "Her screens' cards for the home (nina-live docs/design/plugin-cards.md): the tabs this plugin adds to her side page, no cards on her Home page (the user, 2026-12-05: with the plugin in, only its Home Assistant button beside her gear and its settings card), and which of its tools bring which tab up. The card types are her presenter's (nina-ha-integration ha-ui/www/nina: nina-domain-card); modules lists this plugin's own (home-card.js: what Nina controls, on her settings page). The Radio and Music are Nina's own (her music on the host's MPD: acasa side.html). Light and ventilation are Home Assistant's own dashboards' (the user, 2026-12-03: done properly there): not on her screens.",
   "modules": [
     "home-card.js"
   ],
-  "home": [
-    [
-      "nina-home-log-card",
-      {}
-    ]
-  ],
+  "home": [],
   "pages": [],
   "tools": {
     "home_scenes": "home"
