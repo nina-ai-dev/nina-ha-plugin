@@ -1,2 +1,1 @@
-# home — the natures of the home's crossing preds (spec/15 I11)
-nature: {ask_lights: signal, ask_air: signal, ask_media: signal, ask_comfort: signal, ask_scenes: signal, ask_timers: signal, ask_agenda: signal, ask_music: signal, ask_habits: signal, ask_glow: signal, ask_temperament: signal, ask_escalate: signal}
+../../../nina-household-plugin/domains/iface/home.yaml

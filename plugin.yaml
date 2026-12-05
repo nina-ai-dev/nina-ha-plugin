@@ -3,14 +3,14 @@
 # where it lives.
 name: home-assistant
 kind: full                      # knowledge | endpoints | full
-version: 0.3.0
+version: 0.4.0
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
 domains: [lights, air, media, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
   - devices                     # the home's composition (image.golden)
   - workspaces/live/domains     # Nina live: the persona, this plugin, nina-google-plugin
-interface: domains/iface/home.llp
-shared: domains/shared
+interface: domains/iface/home.llp   # Household's (nina-household-plugin), linked: the interface its packages serve
+shared: domains/shared              # Household's map and world readings linked in, beside its own again and offers
 world: metis-worlds libs/semantic-world/go/home               # its world extension: the flat's topology and sensors
 scenarios: nina-narratives sitl/real/home                     # its acceptance with real Nina (to move here)
 process:                        # its own process (cmd/nina-ha; the user, 2026-12-04: Home Assistant, this plugin and Nina three
@@ -30,12 +30,12 @@ config:                         # her Settings' card for this plugin: where Home
   - {key: persona_sensor, label: "Her persona's sensor", kind: text, help: "her mood shown on Home Assistant's dashboards (sensor.nina_persona); empty: not"}
   - {key: radar, label: "A radar's sensor", kind: text, help: "someone in front of her screen (sensor.nina_viewer); empty: none"}
   - {key: config_mcp, label: "ha-mcp's address", kind: url, help: "Home Assistant's configuration for her tasks (http://127.0.0.1:8086/mcp); empty: only its own MCP"}
-binds:                          # it binds her to a house, as its housekeeper (nina-live app/binding.go; design
-  premises: house               # PREMISES-AND-ROLES.md): the machine's role: house picks it
-  role: housekeeper
-  called: housekeeper
-  charter: charter/house.md     # the house's slots of her core charter (her lights, air, Home Assistant, the home's cards)
-  map: discover                 # its process finds the home's map (nina_home_discover)
-  tasks: {plugins: [home-assistant, google-services, communication, tuya]}   # whose tools her tasks see in a house
+provides:                       # what it provides of her skills (nina-live app/skills.go; SKILLS-AND-PROVIDERS.md)
+  home: {discover: true, devices: [lights, air, media, comfort, scenes, glow]}   # the Household plugin's home interface
+                                # (nina-household-plugin domains/iface, domains/shared: linked here): the map found by
+                                # discovery, the devices carried out (the maintainer, 2026-12-05: HA a provider, not premises)
+skills:                         # its own skills, in her charter's {{skills}} wherever it is installed (any premises)
+  automations:                  # Home Assistant's own tools and how she works with its automations
+    charter: charter/automations.md
 cards: [nina-domain-card]       # the card types, nina-ha-integration ha-ui/www/nina (her presenter)
 web: web/cards.json             # her screens' tabs and Home cards for the home (nina-live docs/design/plugin-cards.md)

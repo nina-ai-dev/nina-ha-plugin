@@ -7,34 +7,34 @@
       "host": "manifest",
       "dir": {
         "place": "dir",
-        "path": "/home/axadmin/repo/redesign/haplug/nina-live/catalog/domains/scenes"
+        "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-live/catalog/domains/scenes"
       },
-      "served": "/home/axadmin/repo/redesign/haplug/nina-live/catalog/domains/scenes/scenes.llp",
+      "served": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-live/catalog/domains/scenes/scenes.llp",
       "includes": [
         {
           "name": "../shared/home_world.llp",
           "place": "dir",
-          "path": "/home/axadmin/repo/redesign/haplug/nina-live/catalog/domains/scenes/../shared/home_world.llp",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-live/catalog/domains/scenes/../shared/home_world.llp",
           "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
         },
         {
           "name": "home_map.llp",
           "place": "dir",
-          "path": "/home/axadmin/repo/redesign/haplug/nina-live/catalog/domains/scenes/../shared/home_map.llp",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-live/catalog/domains/scenes/../shared/home_map.llp",
           "key": "a9e522f7e055a292bdcf4e78d8ec0f0e7fe8cec9cb648bc0d58bdb6ab43f1b4d"
         },
         {
           "name": "../iface/home.llp",
           "place": "dir",
-          "path": "/home/axadmin/repo/redesign/haplug/nina-live/catalog/domains/scenes/../iface/home.llp",
+          "path": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-live/catalog/domains/scenes/../iface/home.llp",
           "key": "03e10f8f54092768f01558ff8444af2177361f4cf9cc515c159aa03e46bb957d"
         }
       ]
     }
   },
   "places": {
-    "root": "/home/axadmin/repo/redesign/haplug/nina-live/catalog/domains/scenes",
-    "std": "/home/axadmin/repo/pascal-main/perotheia-packages/metis-lang/iface",
+    "root": "/tmp/claude-1000/s/847394288923/scratchpad/hh/nina-live/catalog/domains/scenes",
+    "std": "/home/axadmin/repo/perotheia-packages/metis-lang/iface",
     "home": null
   },
   "image": "29630920262417a6421adca6f984ad3346573c8d973aeb4dacc5173ba8e3dbab"
