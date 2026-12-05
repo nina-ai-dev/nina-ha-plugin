@@ -12,3 +12,13 @@ MCP. The architecture: nina-live `docs/design/plugins.md`.
   version of the plugin in it. No LLM is involved.
 
 Deployed by nina-ha-integration ("Nina with Home Assistant").
+
+## Her hush (other players)
+
+While the person and Nina talk, every sound stops (nina-live `music/hush.go`, fsttm-live's Husher). Her own radio
+(`media_player.music_player_daemon`) is paused and resumed through the music tool (`nina_home_music` ops `pause`,
+`resume`, `state`: playing, paused or idle and its media). Other players are opt-in: `hush_players` in her Settings
+(a list of `media_player.*` ids; none by default). Through `nina_home_hush` (ops `hush`, `continue`) each listed player
+that plays is paused (`media_pause`) and played on (`media_play`) when she sleeps, only if it is still paused on the
+same media: one the person stopped, turned off or put something else on is left be. A TV often loses its place when
+paused; list only the players that pause well.

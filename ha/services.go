@@ -76,6 +76,9 @@ type Music struct {
 	Player string
 }
 
+// Entity is the player's entity id.
+func (a Music) Entity() string { return a.entity() }
+
 func (a Music) entity() string {
 	if a.Player != "" {
 		return a.Player

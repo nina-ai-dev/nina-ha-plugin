@@ -81,6 +81,7 @@ type Plugin struct {
 	dev    *hass.Device
 	obs    *hass.Observer
 	hosts  map[string]*glow.Host
+	hush   *ha.Players // hush_players, for nina_home_hush
 	wired  bool
 	cancel context.CancelFunc
 }
@@ -96,6 +97,35 @@ func (p *Plugin) client() (*hass.Client, error) {
 		p.cl = cl
 	}
 	return cl, err
+}
+
+// getState: an entity's state through Home Assistant's REST API.
+func (p *Plugin) getState() (ha.GetState, error) {
+	cl, err := p.client()
+	if err != nil {
+		return nil, err
+	}
+	return ha.RestState(cl.Call), nil
+}
+
+// players: the other players her hush pauses (hush_players; her own radio left to her music host), made once.
+func (p *Plugin) players() (*ha.Players, error) {
+	get, err := p.getState()
+	if err != nil {
+		return nil, err
+	}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.hush == nil {
+		var ids []string
+		for _, id := range p.cfg.HushPlayers {
+			if id != (ha.Music{}).Entity() {
+				ids = append(ids, id)
+			}
+		}
+		p.hush = &ha.Players{IDs: ids, Get: get, Call: p.call}
+	}
+	return p.hush, nil
 }
 
 func (p *Plugin) call(ctx context.Context, domain, service string, data map[string]any) error {
@@ -177,8 +207,31 @@ func (p *Plugin) homeTools() []Tool {
 				return nil, m.Stop(ctx)
 			case "volume":
 				return nil, m.Volume(ctx, num(a, "volume"))
+			case "pause": // her hush (nina-live music/hush.go): paused, not stopped
+				return nil, m.Pause(ctx)
+			case "resume":
+				return nil, m.Resume(ctx)
+			case "state": // playing, paused or idle, and what it plays: her hush sees what changed while she listened
+				get, err := p.getState()
+				if err != nil {
+					return nil, err
+				}
+				return m.State(ctx, get)
 			}
 			return nil, fmt.Errorf("music: no op %q", str(a, "op"))
+		}),
+		t("nina_home_hush", "Nina's own: the other players (hush_players) paused while the person and she talk, and played on after", func(ctx context.Context, a map[string]any) (any, error) {
+			pl, err := p.players()
+			if err != nil {
+				return nil, err
+			}
+			switch str(a, "op") {
+			case "hush":
+				return map[string]int{"paused": pl.Hush(ctx)}, nil
+			case "continue":
+				return map[string]int{"played": pl.Continue(ctx)}, nil
+			}
+			return nil, fmt.Errorf("hush: no op %q", str(a, "op"))
 		}),
 		t("nina_home_agenda", "Nina's own: her lists and calendars in Home Assistant", func(ctx context.Context, a map[string]any) (any, error) {
 			cl, err := p.client()
@@ -305,7 +358,9 @@ func (p *Plugin) wire(a map[string]any) (any, error) {
 		})
 	}
 	caps := map[string]any{"has": []string{"hass"}, "device": true, "music": true, "agenda": true, "handles": ha.AgendaHandles,
-		"reader": true, "watch": true, "observed": true, "publish": p.cfg.PersonaSensor != "", "presence": p.cfg.Radar != "", "albums": p.cfg.Albums}
+		"reader": true, "watch": true, "observed": true, "publish": p.cfg.PersonaSensor != "", "presence": p.cfg.Radar != "", "albums": p.cfg.Albums,
+		"music_pause": true,                       // the music tool's pause, resume and state (her hush pauses her radio, nina-live music/hush.go)
+		"hush":        len(p.cfg.HushPlayers) > 0} // nina_home_hush: the other players listed, paused while the person and she talk
 	if p.cfg.GlowScript != "" {
 		caps["hosts"] = []map[string]any{{"package": "glow", "outcomes": glow.Outcomes, "mood_kind": "colour"}}
 	}
