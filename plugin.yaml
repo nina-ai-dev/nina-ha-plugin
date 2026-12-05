@@ -30,6 +30,7 @@ config:                         # her Settings' card for this plugin: where Home
   - {key: persona_sensor, label: "Her persona's sensor", kind: text, help: "her mood shown on Home Assistant's dashboards (sensor.nina_persona); empty: not"}
   - {key: radar, label: "A radar's sensor", kind: text, help: "someone in front of her screen (sensor.nina_viewer); empty: none"}
   - {key: config_mcp, label: "ha-mcp's address", kind: url, help: "Home Assistant's configuration for her tasks (http://127.0.0.1:8086/mcp); empty: only its own MCP"}
+  - {key: hush_players, label: "Players paused while you talk to her", kind: text, help: "media players (TVs, speakers) paused when her name is heard and played on when she sleeps, if still paused on the same thing: their ids, e.g. media_player.living_room_tv, media_player.kitchen; empty (the default): none. Her own radio is always paused"}
 provides:                       # what it provides of her skills (nina-live app/skills.go; SKILLS-AND-PROVIDERS.md)
   home: {discover: true, devices: [lights, air, media, comfort, scenes, glow]}   # the Household plugin's home interface
                                 # (nina-household-plugin domains/iface, domains/shared: linked here): the map found by

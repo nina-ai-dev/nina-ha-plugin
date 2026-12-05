@@ -26,16 +26,20 @@ import (
 //	glow_script: alexa_quiet              # the Echo silenced for the glow ("": no glow)
 //	radar: sensor.nina_viewer             # a radar's presence ("": none)
 //	albums: true                          # Google Photos' albums through Home Assistant's media source
+//	hush_players: [media_player.lg_tv]    # other players paused while the person and Nina talk (opt-in: none by
+//	                                      # default; a list, or ids separated by commas); her own radio is hers
 type Config struct {
 	URL, Token, TokenFile            string
 	PersonaSensor, GlowScript, Radar string
 	Albums                           bool
+	HushPlayers                      []string
 }
 
 // ReadConfig is the plugin's config from its map.
 func ReadConfig(m map[string]any) Config {
 	s := func(k string) string { v, _ := m[k].(string); return strings.TrimSpace(v) }
-	c := Config{URL: s("url"), Token: s("token"), TokenFile: s("token_file"), PersonaSensor: s("persona_sensor"), GlowScript: s("glow_script"), Radar: s("radar")}
+	c := Config{URL: s("url"), Token: s("token"), TokenFile: s("token_file"), PersonaSensor: s("persona_sensor"), GlowScript: s("glow_script"), Radar: s("radar"),
+		HushPlayers: hushList(m["hush_players"])}
 	switch v := m["albums"].(type) {
 	case bool:
 		c.Albums = v

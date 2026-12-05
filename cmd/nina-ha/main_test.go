@@ -97,3 +97,49 @@ func TestHerHomesCallsReachHomeAssistant(t *testing.T) {
 		t.Errorf("CONTROL: a host it has not: %s", txt)
 	}
 }
+
+// Her hush through the plugin: the music tool's pause, resume and state reach Home Assistant; nina_home_hush pauses
+// only the players listed (hush_players). CONTROLS: none listed: nothing paused; an op it has not: an error.
+func TestHerHushReachesHomeAssistant(t *testing.T) {
+	var mu sync.Mutex
+	var got []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		got = append(got, r.Method+" "+r.URL.Path)
+		mu.Unlock()
+		if r.Method == "GET" {
+			w.Write([]byte(`{"state":"playing","attributes":{"media_content_id":"http://jazz"}}`))
+			return
+		}
+		w.Write([]byte(`[]`))
+	}))
+	t.Cleanup(srv.Close)
+	p := &Plugin{cfg: ha.Config{URL: srv.URL, Token: "tok", HushPlayers: []string{"media_player.tv", "media_player.music_player_daemon"}},
+		ctx: context.Background(), hosts: map[string]*glow.Host{}}
+	m := &MCP{Tools: p.homeTools()}
+	for _, op := range []string{"pause", "resume"} {
+		if txt, e := call(t, m, "nina_home_music", map[string]any{"op": op}); e {
+			t.Fatalf("%s: %s", op, txt)
+		}
+	}
+	if txt, e := call(t, m, "nina_home_music", map[string]any{"op": "state"}); e || txt != `{"state":"playing","media":"http://jazz"}` {
+		t.Fatalf("state: %s %v", txt, e)
+	}
+	if txt, e := call(t, m, "nina_home_hush", map[string]any{"op": "hush"}); e || txt != `{"paused":1}` { // her radio is her music host's
+		t.Fatalf("hush: %s %v", txt, e)
+	}
+	if txt, e := call(t, m, "nina_home_hush", map[string]any{"op": "louder"}); !e {
+		t.Errorf("CONTROL: an op it has not: %s", txt)
+	}
+	calls := strings.Join(got, "\n")
+	for _, w := range []string{"POST /api/services/media_player/media_pause", "POST /api/services/media_player/media_play",
+		"GET /api/states/media_player.music_player_daemon", "GET /api/states/media_player.tv"} {
+		if !strings.Contains(calls, w) {
+			t.Errorf("not asked %s:\n%s", w, calls)
+		}
+	}
+	none := &Plugin{cfg: ha.Config{URL: srv.URL, Token: "tok"}, ctx: context.Background(), hosts: map[string]*glow.Host{}}
+	if txt, _ := call(t, &MCP{Tools: none.homeTools()}, "nina_home_hush", map[string]any{"op": "hush"}); txt != `{"paused":0}` {
+		t.Errorf("CONTROL: none listed: %s", txt)
+	}
+}
