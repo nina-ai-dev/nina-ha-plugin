@@ -1,7 +1,6 @@
 % Scenes: the mode the home is in (home | night | away), at the person's word or suggested by what
-% the home sees. The mode is the program's own (it changes only here); the host fans a new mode out
-% to the other packages as one wish per device (sweep_off, sweep_air_off, sweep_air_night,
-% sweep_tv_off), and each package settles its own devices by its own rules ('Commands as
+% the home sees. The mode is the program's own (it changes only here). The lighting sweep
+% carries its scope through the director. Each package settles its own devices by its own rules ('Commands as
 % constraints': the scene says WHAT, each package knows HOW). A suggestion is said, never done:
 % the person decides.
 catalog scenes 1.
@@ -10,11 +9,14 @@ layers (dyn).
 stages (serve).
 include "../shared/home_world.llp".
 include "../iface/home.llp".
+include "../shared/scene_roles.llp".
 
 type scenes_act {scene}.
 
 pred mode(scene) : home.
 pred cmd_scene(scene) : home.
+pred cmd_scene_except_room(scene, room) : home.
+pred cmd_scene_except_light(scene, light) : home.
 
 pred done(scenes_act) : home.
 pred refused(scenes_act) : home.
@@ -35,9 +37,23 @@ stage serve {
   %% From {M0} to {M}.
   mood_change [dyn] : cmd_mood(M) * mood_now(M0) -o mood_now(M) * done(scene).
   %% I switch the home to its {S} mode.
-  scene_set [dyn] : cmd_scene(S) * mode(M) * other(M, S) -o mode(S) * done(scene).
+  scene_set [dyn] : cmd_scene(S) * mode(M) * other(M, S) -o mode(S) * scene_light_scope(S, rx, lx) * done(scene).
+  %% I switch the home to its {S} mode, leaving the lights in {R} as they are.
+  scene_set-except_room [dyn] : cmd_scene_except_room(S, R) * $room_exception(R) * mode(M) * other(M, S) -o mode(S) * scene_light_scope(S, R, lx) * done(scene).
+  %% I switch the home to its {S} mode, leaving {L} as it is.
+  scene_set-except_light [dyn] : cmd_scene_except_light(S, L) * $light_exception(L) * mode(M) * other(M, S) -o mode(S) * scene_light_scope(S, rx, L) * done(scene).
+  %% Which room should the scene leave alone?
+  scene_which_room [dyn] : cmd_scene_except_room(S, rx) -o refused(scene).
+  %% Which light should the scene leave alone?
+  scene_which_light [dyn] : cmd_scene_except_light(S, la) -o refused(scene).
+  %% I cannot find the light to leave alone.
+  scene_unknown_light [dyn] : cmd_scene_except_light(S, lx) -o refused(scene).
   %% The home is already in its {S} mode.
   scene_already [dyn] : cmd_scene(S) * $mode(S) -o refused(scene).
+  %% The home is already in its {S} mode.
+  scene_already_except_room [dyn] : cmd_scene_except_room(S, R) * $room_exception(R) * $mode(S) -o refused(scene).
+  %% The home is already in its {S} mode.
+  scene_already_except_light [dyn] : cmd_scene_except_light(S, L) * $light_exception(L) * $mode(S) -o refused(scene).
 
   %% Nobody seems to be home: shall I set the home to away?
   suggest_away [dyn] : left_home * $mode(home) -o suggest(away).
@@ -46,7 +62,7 @@ stage serve {
   %% Nobody seems to be home, at night: shall I set the home to away?
   suggest_away_night [dyn] : left_home * $mode(night) -o suggest(away).
   %% Welcome home: I set the home back from away.
-  arrive [dyn] : came_home * mode(away) -o mode(home) * welcomed.
+  arrive [dyn] : came_home * mode(away) -o mode(home) * scene_light_scope(home, rx, lx) * welcomed.
   %% Someone came home.
   arrive_home [dyn] : came_home * $mode(home) -o welcomed.
   %% Someone came home at night.

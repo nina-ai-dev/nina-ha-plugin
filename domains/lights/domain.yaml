@@ -11,4 +11,4 @@ records: records/
 beliefs: {present_b: {port: present}, mode_b: {port: mode, one: M}}
 levels: {presence: {from: {belief: present}, at: [0.3, 0.7], names: [nobody, maybe_someone, someone]}, home_mode: {from: {belief: mode}, at: [0.5], names: ["no", "yes"]}}
 commands: [light_on, light_off, sweep_off, vacant_off]
-shared: {ask_lights: in}   # the home composition: a scene's wishes (iface/home.llp)
+shared: {ask_lights: in, apply_light_scope: in}

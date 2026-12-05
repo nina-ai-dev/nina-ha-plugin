@@ -7,13 +7,24 @@ Intent categories:
 | NIGHT | the night scene: going to bed |
 | AWAY | the away scene: leaving the flat |
 | HOME | back to normal: awake and at home |
+| MOOD | the home's mood, light and music together (mood) |
 
-One of the three modes, from what the person says they are doing.
+One of the three modes, from what the person says they are doing; or a mood (`mood`: calm, cozy,
+focus, lively, sleep, wake, or the person's word for it) for the light and the music together.
+`except` is the name of the one room or light whose lighting NIGHT or AWAY should leave as it is.
+Leave it out for the whole home. If the person names several exceptions or a different kind of
+exception, ask what they want to do before calling the scene.
 
 ## Examples (utterance → JSON)
 "good night" → {"intent":"NIGHT"}
 "i am going to bed" → {"intent":"NIGHT"}
+"get the flat ready for the night, but keep the living room bright" → {"intent":"NIGHT","except":"living room"}
 "i am leaving" → {"intent":"AWAY"}
 "we are going out" → {"intent":"AWAY"}
+"set away mode but leave the living room lamp on" → {"intent":"AWAY","except":"living room lamp"}
 "good morning" → {"intent":"HOME"}
 "i am back" → {"intent":"HOME"}
+"make it calm" → {"intent":"MOOD","mood":"calm"}
+"cozy evening please" → {"intent":"MOOD","mood":"cozy"}
+"time for bed" → {"intent":"MOOD","mood":"sleep"}
+"I need to focus" → {"intent":"MOOD","mood":"focus"}

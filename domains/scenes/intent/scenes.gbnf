@@ -1,9 +1,12 @@
 char ::= [^"\\] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])
 decimal-part ::= [0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9])?)?)?)?)?)?)?)?)?)?)?)?)?)?)?
+except-kv ::= "\"except\"" space ":" space string
 integral-part ::= [0-9] | [1-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9] ([0-9])?)?)?)?)?)?)?)?)?)?)?)?)?)?)?
-intent ::= "\"NIGHT\"" | "\"AWAY\"" | "\"HOME\""
+intent ::= "\"NIGHT\"" | "\"AWAY\"" | "\"HOME\"" | "\"MOOD\""
 intent-kv ::= "\"intent\"" space ":" space intent
+mood-kv ::= "\"mood\"" space ":" space string
+mood-rest ::= ( "," space except-kv )?
 number ::= ("-"? integral-part) ("." decimal-part)? ([eE] [-+]? integral-part)? space
-root ::= "{" space intent-kv "}" space
+root ::= "{" space intent-kv ( "," space ( mood-kv mood-rest | except-kv ) )? "}" space
 space ::= " "?
 string ::= "\"" char* "\"" space

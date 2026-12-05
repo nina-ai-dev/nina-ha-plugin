@@ -91,6 +91,8 @@ stage serve {
 #query refused(on)
 #steps 4
 % the latches of lights_fan.llp: every slot at home at the start
+#init active_light_mode(home) 1
+#init active_light_scope(home, rx, lx) 1
 #init light_swept(l1, home) 1
 #init light_swept(l2, home) 1
 #init light_swept(l3, home) 1

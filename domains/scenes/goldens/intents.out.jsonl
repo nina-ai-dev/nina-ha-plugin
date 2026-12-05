@@ -1,3 +1,6 @@
-{"in": {"args": {}, "verb": "NIGHT"}, "out": {"atom": "cmd_scene(night)", "act": "scene", "used": [], "dropped": {}}}
-{"in": {"args": {}, "verb": "AWAY"}, "out": {"atom": "cmd_scene(away)", "act": "scene", "used": [], "dropped": {}}}
+{"in": {"args": {}, "verb": "NIGHT"}, "out": {"atom": "cmd_scene(night)", "act": "scene", "used": ["except"], "dropped": {}}}
+{"in": {"args": {}, "verb": "AWAY"}, "out": {"atom": "cmd_scene(away)", "act": "scene", "used": ["except"], "dropped": {}}}
 {"in": {"args": {}, "verb": "HOME"}, "out": {"atom": "cmd_scene(home)", "act": "scene", "used": [], "dropped": {}}}
+{"in": {"args": {"except": "living room"}, "verb": "NIGHT"}, "out": {"atom": "cmd_scene_except_room(night,r2)", "act": "scene", "used": ["except"], "dropped": {}}}
+{"in": {"args": {"except": "living room lamp"}, "verb": "AWAY"}, "out": {"atom": "cmd_scene_except_light(away,l1)", "act": "scene", "used": ["except"], "dropped": {}}}
+{"in": {"args": {"except": "unknown room"}, "verb": "NIGHT"}, "out": {"error": "no room for except 'unknown room'"}}

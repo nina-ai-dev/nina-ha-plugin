@@ -8,4 +8,4 @@ intent: {spec: intent.yaml}
 clock: {beats: 1, period: 1}
 records: records/
 commands: [scene_set, arrive, mood_set, mood_change]
-shared: {ask_scenes: in}   # the home composition: a scene's wishes (iface/home.llp)
+shared: {ask_scenes: in, scene_light_scope: out}

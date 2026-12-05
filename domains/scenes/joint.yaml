@@ -15,6 +15,7 @@ steps:
   - {say: "somebody comes home", world: [+came_home]}
   - {say: "the home goes back from away by itself, and she is told nothing", beat: true, rule: arrive, going: {}}
   - {say: "so it is home already", ask: HOME, as: owner, slots: {}, answer: go, rule: "scene_already[S=home]", ends: refused, going: {}}
+  - {say: "the owner sets the night, preserving one room", ask: NIGHT, as: owner, slots: {except: r2}, answer: go, rule: "scene_set-except_room[S=night,R=r2,M=home]", ends: done, going: {}}
   - {say: "the owner sets a mood", ask: MOOD, as: owner, slots: {mood: cozy}, answer: go, rule: "mood_set[M=cozy]", ends: done, going: {}}
   - {say: "and another", ask: MOOD, as: owner, slots: {mood: calm}, answer: go, rule: "mood_change[M=calm,M0=cozy]", ends: done, going: {}}
   - {say: "a guest may change the mood (the user's decision), and not the mode, as above", ask: MOOD, as: guest, slots: {mood: lively}, answer: go, rule: "mood_change[M=lively,M0=calm]", ends: done, going: {}}

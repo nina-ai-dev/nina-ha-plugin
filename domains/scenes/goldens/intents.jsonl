@@ -1,3 +1,6 @@
 {"args": {}, "verb": "NIGHT"}
 {"args": {}, "verb": "AWAY"}
 {"args": {}, "verb": "HOME"}
+{"args": {"except": "living room"}, "verb": "NIGHT"}
+{"args": {"except": "living room lamp"}, "verb": "AWAY"}
+{"args": {"except": "unknown room"}, "verb": "NIGHT"}

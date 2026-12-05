@@ -1,0 +1,10 @@
+% Role slots that can name an exception. The sentinels and the unnamed light cannot.
+catalog scene_roles 1.
+bwd room_exception(room).
+room_exception(r1). room_exception(r2). room_exception(r3). room_exception(r4).
+room_exception(r5). room_exception(r6). room_exception(r7). room_exception(r8).
+bwd light_exception(light).
+light_exception(l1). light_exception(l2). light_exception(l3). light_exception(l4).
+light_exception(l5). light_exception(l6). light_exception(l7). light_exception(l8).
+light_exception(l9). light_exception(l10). light_exception(l11). light_exception(l12).
+light_exception(l13). light_exception(l14). light_exception(l15). light_exception(l16).

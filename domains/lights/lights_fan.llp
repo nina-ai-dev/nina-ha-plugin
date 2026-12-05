@@ -1,13 +1,42 @@
-% The home's mode, read from the world as a level (home_mode), swept once per change and per device: each light
-% the map places (light_in: the topology the host reads from the map) gets its wish, its own latch the mode it last
-% swept for (light_swept). The scenes say WHAT, the package knows HOW. Fixed for every home: no device named here.
+% A lighting sweep has one active scope. Its latch fires once per light for every scene change,
+% including lights explicitly left alone. All switching rules read the selected scope.
 catalog lights_fan 2.
-pred light_swept(light, scene) : home.   % a device's latch: the mode it last swept for (#init in lights.llp: each slot at home)
+include "../shared/scene_roles.llp".
+namespace light_scope produce (dyn).
+pred light_swept(light, scene) : light_scope.
+pred active_light_mode(scene) : light_scope.
+pred active_light_scope(scene, room, light) : light_scope.
+pred clear_sweep(scene) : light_scope.
+pred next_sweep(scene, room, light) : light_scope.
+pred light_scope_cleared : light_scope.
+
 stage serve {
+  %% A new scene's scope replaces the previous one.
+  prepare_sweep [dyn] : active_light_mode(M) * apply_light_scope(S, R, L) * other(M, S) -o clear_sweep(M) * next_sweep(S, R, L).
+  %% The previous lighting scope is cleared.
+  drop_sweep [dyn] : clear_sweep(M) * active_light_scope(M, R, L) -o light_scope_cleared.
+  %% The lighting sweep for the {S} scene can begin.
+  start_sweep [dyn] : light_scope_cleared * next_sweep(S, R, L) -o active_light_mode(S) * active_light_scope(S, R, L).
+  %% This lighting sweep was already taken.
+  same_sweep [dyn] : $active_light_mode(S) * apply_light_scope(S, R, L) -o ().
+
+  %% The scene leaves {L} alone in {R}.
+  keep_room_light [dyn] : $active_light_mode(S) * $active_light_scope(S, R, lx) * $room_exception(R) * $light_in(L, R) * light_swept(L, M) * other(M, S) -o light_swept(L, S).
+  %% The scene leaves {L} alone.
+  keep_one_light [dyn] : $active_light_mode(S) * $active_light_scope(S, rx, L) * $light_exception(L) * $light_in(L, R) * light_swept(L, M) * other(M, S) -o light_swept(L, S).
+
   %% The home scene: nothing to do for {L}.
-  fan_home [dyn] : $home_mode(yes, home) * $light_in(L, R) * light_swept(L, M) * other(M, home) -o light_swept(L, home).
+  fan_home [dyn] : $active_light_mode(home) * $light_in(L, R) * light_swept(L, M) * other(M, home) -o light_swept(L, home).
   %% The night scene: {L} gets its wish.
-  fan_night [dyn] : $home_mode(yes, night) * $light_in(L, R) * light_swept(L, M) * other(M, night) -o light_swept(L, night) * sweep_off(L).
+  fan_night [dyn] : $active_light_mode(night) * $active_light_scope(night, rx, lx) * $light_in(L, R) * light_swept(L, M) * other(M, night) -o light_swept(L, night) * sweep_off(L).
+  %% The night scene: {L} gets its wish.
+  fan_night_except_room [dyn] : $active_light_mode(night) * $active_light_scope(night, E, lx) * $room_exception(E) * $light_in(L, R) * light_swept(L, M) * other(M, night) * R <> E -o light_swept(L, night) * sweep_off(L).
+  %% The night scene: {L} gets its wish.
+  fan_night_except_light [dyn] : $active_light_mode(night) * $active_light_scope(night, rx, E) * $light_exception(E) * $light_in(L, R) * light_swept(L, M) * other(M, night) * L <> E -o light_swept(L, night) * sweep_off(L).
   %% The away scene: {L} gets its wish.
-  fan_away [dyn] : $home_mode(yes, away) * $light_in(L, R) * light_swept(L, M) * other(M, away) -o light_swept(L, away) * sweep_off(L).
+  fan_away [dyn] : $active_light_mode(away) * $active_light_scope(away, rx, lx) * $light_in(L, R) * light_swept(L, M) * other(M, away) -o light_swept(L, away) * sweep_off(L).
+  %% The away scene: {L} gets its wish.
+  fan_away_except_room [dyn] : $active_light_mode(away) * $active_light_scope(away, E, lx) * $room_exception(E) * $light_in(L, R) * light_swept(L, M) * other(M, away) * R <> E -o light_swept(L, away) * sweep_off(L).
+  %% The away scene: {L} gets its wish.
+  fan_away_except_light [dyn] : $active_light_mode(away) * $active_light_scope(away, rx, E) * $light_exception(E) * $light_in(L, R) * light_swept(L, M) * other(M, away) * L <> E -o light_swept(L, away) * sweep_off(L).
 }
