@@ -24,8 +24,11 @@ pred got_cold(room) : home.
 pred got_warm(room) : home.
 pred got_humid(room) : home.
 
-type comfort_act {comfort}.
+type comfort_act {comfort aim}.
 pred cmd_comfort(room) : home.         % a person's question: how is the air in R?
+pred cmd_aim(room) : home.             % a person's goal for R's air ("make it 21 in the bedroom"); the degree is
+                                       % the call's own, kept by the semantic world beside the reading
+pred cmd_unaim(room) : home.           % the goal taken back
 pred said(comfort_act) : home.
 pred refused(comfort_act) : home.
 
@@ -71,6 +74,21 @@ stage serve {
   ask_untracked [dyn] : cmd_comfort(R) * $untracked(R) -o refused(comfort).
   %% I can't tell: there is no such room in this home.
   ask_unknown [dyn] : cmd_comfort(rx) -o refused(comfort).
+
+  % ── a goal: the person's word, kept by the world; cold and warm are then measured from it, and the advice below
+  % follows by itself. This package still switches nothing ──
+  %% I keep {R} to that, and tell you when it gets under or over it.
+  aim [dyn] : cmd_aim(R) * $chill(C, R) -o said(aim).
+  %% I can't keep {R} to a goal: it has no thermometer, or its last reading is too old.
+  aim_untracked [dyn] : cmd_aim(R) * $untracked(R) -o refused(aim).
+  %% I can't tell which room: there is no such room in this home.
+  aim_unknown [dyn] : cmd_aim(rx) -o refused(aim).
+  %% I no longer keep {R} to a goal.
+  unaim [dyn] : cmd_unaim(R) * $chill(C, R) -o said(aim).
+  %% {R} had no goal I could keep.
+  unaim_untracked [dyn] : cmd_unaim(R) * $untracked(R) -o refused(aim).
+  %% I can't tell which room: there is no such room in this home.
+  unaim_unknown [dyn] : cmd_unaim(rx) -o refused(aim).
 
   % ── advice on an edge, given on a sure level only; a doubtful one is noted, never advised on ──
   %% {R} is getting warm and its ventilation is stopped: shall I start it?

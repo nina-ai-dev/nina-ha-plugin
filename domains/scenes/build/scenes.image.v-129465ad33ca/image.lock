@@ -1,0 +1,47 @@
+{
+  "members": {
+    "scenes": {
+      "bundle": "1d8f8d107cec",
+      "source": "bcaa75d9f8445958af143f09ee7c3232c037436117ae1d846c06c75a6c8f6e5e",
+      "program": "a2c9603a1847eaedab70db7a187e7ab7302d3673e894f3aeac3b78ce5c319f44",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/gate/nina-live/catalog/domains/scenes"
+      },
+      "served": "/home/axadmin/repo/r4t/gate/nina-live/catalog/domains/scenes/scenes.llp",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/gate/nina-live/catalog/domains/scenes/../shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/gate/nina-live/catalog/domains/scenes/../shared/home_map.llp",
+          "key": "12eb732018e8431399d56864e6fdaaea0fe9774c150ded2defc0589fe792724a"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/gate/nina-live/catalog/domains/scenes/../iface/home.llp",
+          "key": "d07bb5b654660d71e40dbb8e1e4d3d15f02595485e4af8c07d0cf527895b3cd9"
+        },
+        {
+          "name": "../shared/scene_roles.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/gate/nina-live/catalog/domains/scenes/../shared/scene_roles.llp",
+          "key": "97e83de0187d940aae11c2704c590f4dfcc25f2a6c5f105f68186be4f761a750"
+        }
+      ]
+    }
+  },
+  "places": {
+    "root": "/home/axadmin/repo/r4t/gate/nina-live/catalog/domains/scenes",
+    "std": "/home/axadmin/repo/pascal-main/perotheia-packages/metis-lang/iface",
+    "home": null
+  },
+  "image": "129465ad33ca73d92a5b8431e7d04d9b673d65b0db32dbfd748f40e20850951d"
+}

@@ -1,9 +1,21 @@
-# The comfort advice in Nina's ontology's terms (nina-narratives ontology/PORTING.md). It only reads: it answers a
-# question, or gives advice, and switches nothing. The rooms' sensors are its ports.
+# The comfort advice in Nina's ontology's terms (nina-narratives ontology/PORTING.md). It answers a question, gives
+# advice, and keeps a person's goal for a room (the world's: the degree is not a rule's). It switches nothing. The
+# rooms' sensors are its ports.
 plugin: comfort
 domain: comfort
 ontology: nina_ontology 2
-kind: reads
+
+concepts:
+  room_goal: {match: broad, class: climate, labels: {en: {pref: target, alt: [goal, setpoint]}, ro: {pref: țintă}}}
+
+# a goal for a room's air: stated, and taken back. Both set it: who may not state it may not take it back either
+# (a guest may end things, and not this). She never takes a person's goal back herself
+offers:
+  AIM:   {deed: set, class: climate}
+  UNAIM: {deed: set, class: climate, hers: false}
+
+own:
+  QUERY: {effects: state}
 
 # What its ports measure. cold and warm are two thresholds on one temperature: when neither is true, that alone is no
 # reading that the room is fair. Its unit_on is no measure of a quality.
