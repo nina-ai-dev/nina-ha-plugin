@@ -5,6 +5,9 @@ plugin: comfort
 domain: comfort
 ontology: nina_ontology 2
 
+concepts:
+  room_goal: {match: broad, class: climate, labels: {en: {pref: target, alt: [goal, setpoint]}, ro: {pref: țintă}}}
+
 # a goal for a room's air: stated, and taken back. Both set it: who may not state it may not take it back either
 # (a guest may end things, and not this). She never takes a person's goal back herself
 offers:
