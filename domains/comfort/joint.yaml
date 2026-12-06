@@ -13,6 +13,12 @@ steps:
   - {say: "a room with no thermometer", world: ["+untracked(r4)"]}
   - {say: "is refused", ask: QUERY, as: owner, slots: {room: r4}, answer: own, rule: "ask_untracked[R=r4]", ends: refused, going: {}}
   - {say: "so is a room she does not know", ask: QUERY, as: owner, slots: {room: rx}, answer: own, rule: "ask_unknown", ends: refused, going: {}}
+  # A goal for the room's air: the person's word, kept by the world (the degree is the call's own). Nothing goes on.
+  - {say: "the owner names a goal for the room: kept", ask: AIM, as: owner, slots: {room: r1}, answer: go, rule: "aim[R=r1,C=not_cold]", ends: done, going: {}}
+  - {say: "a guest may not set the room's goal: comfort is never asked", ask: AIM, as: guest, slots: {room: r1}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "nor take it back", ask: UNAIM, as: guest, slots: {room: r1}, answer: turned_away, rule: none, ends: none, going: {}}
+  - {say: "no goal for a room with no thermometer", ask: AIM, as: owner, slots: {room: r4}, answer: go, rule: "aim_untracked[R=r4]", ends: refused, going: {}}
+  - {say: "the owner takes it back", ask: UNAIM, as: owner, slots: {room: r1}, answer: go, rule: "unaim[R=r1,C=not_cold]", ends: done, going: {}}
   - {say: "it turns humid, and the room's unit is stopped", world: ["-humidity_unknown(r1)", "+damp(humid,r1)", "+got_humid(r1)", "+unit_in(u1,r1)"]}
   # Humidity is the Home Assistant domain's decision (the user, 2026-12-01): a person hears comfort's advice, and the
   # ontology concludes nothing about it, whatever goes on here and outside.

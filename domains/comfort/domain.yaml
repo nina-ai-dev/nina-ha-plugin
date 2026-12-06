@@ -1,6 +1,6 @@
 # Advice about a room's air from the thermometers (not wired yet) and the units' state. Switches nothing.
 display: the comfort advice
-line: "comfort: a room turning cold, warm or humid, and what would help"
+line: "comfort: a room turning cold, warm or humid, and what would help; AIM keeps a room to a temperature or humidity the person names (a goal: nothing is switched), UNAIM takes it back"
 voice: third
 program: comfort.llp
 host: nina_world.host:comfort   # the runtime's world host (interfaces/README.md): SITL sitl/nina_world, nina-live its own

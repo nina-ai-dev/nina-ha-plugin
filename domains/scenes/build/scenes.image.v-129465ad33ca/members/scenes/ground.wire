@@ -1,0 +1,303 @@
+# metis ground-wire artifact — catalog scenes v1; GENERATED, do not edit.
+N 1 0
+E 0 -1 1 mood_set[M=calm] ; c cmd_mood(calm) 1 no_mood 1 ; o done(scene) 1 mood_now(calm) 1
+E 0 -1 1 mood_set[M=cozy] ; c cmd_mood(cozy) 1 no_mood 1 ; o done(scene) 1 mood_now(cozy) 1
+E 0 -1 1 mood_set[M=focus] ; c cmd_mood(focus) 1 no_mood 1 ; o done(scene) 1 mood_now(focus) 1
+E 0 -1 1 mood_set[M=lively] ; c cmd_mood(lively) 1 no_mood 1 ; o done(scene) 1 mood_now(lively) 1
+E 0 -1 1 mood_set[M=sleep] ; c cmd_mood(sleep) 1 no_mood 1 ; o done(scene) 1 mood_now(sleep) 1
+E 0 -1 1 mood_set[M=wake] ; c cmd_mood(wake) 1 no_mood 1 ; o done(scene) 1 mood_now(wake) 1
+E 0 -1 1 mood_set[M=none] ; c cmd_mood(none) 1 no_mood 1 ; o done(scene) 1 mood_now(none) 1
+E 0 -1 1 mood_change[M=calm,M0=calm] ; c cmd_mood(calm) 1 mood_now(calm) 1 ; o done(scene) 1 mood_now(calm) 1
+E 0 -1 1 mood_change[M=calm,M0=cozy] ; c cmd_mood(calm) 1 mood_now(cozy) 1 ; o done(scene) 1 mood_now(calm) 1
+E 0 -1 1 mood_change[M=calm,M0=focus] ; c cmd_mood(calm) 1 mood_now(focus) 1 ; o done(scene) 1 mood_now(calm) 1
+E 0 -1 1 mood_change[M=calm,M0=lively] ; c cmd_mood(calm) 1 mood_now(lively) 1 ; o done(scene) 1 mood_now(calm) 1
+E 0 -1 1 mood_change[M=calm,M0=sleep] ; c cmd_mood(calm) 1 mood_now(sleep) 1 ; o done(scene) 1 mood_now(calm) 1
+E 0 -1 1 mood_change[M=calm,M0=wake] ; c cmd_mood(calm) 1 mood_now(wake) 1 ; o done(scene) 1 mood_now(calm) 1
+E 0 -1 1 mood_change[M=calm,M0=none] ; c cmd_mood(calm) 1 mood_now(none) 1 ; o done(scene) 1 mood_now(calm) 1
+E 0 -1 1 mood_change[M=cozy,M0=calm] ; c cmd_mood(cozy) 1 mood_now(calm) 1 ; o done(scene) 1 mood_now(cozy) 1
+E 0 -1 1 mood_change[M=cozy,M0=cozy] ; c cmd_mood(cozy) 1 mood_now(cozy) 1 ; o done(scene) 1 mood_now(cozy) 1
+E 0 -1 1 mood_change[M=cozy,M0=focus] ; c cmd_mood(cozy) 1 mood_now(focus) 1 ; o done(scene) 1 mood_now(cozy) 1
+E 0 -1 1 mood_change[M=cozy,M0=lively] ; c cmd_mood(cozy) 1 mood_now(lively) 1 ; o done(scene) 1 mood_now(cozy) 1
+E 0 -1 1 mood_change[M=cozy,M0=sleep] ; c cmd_mood(cozy) 1 mood_now(sleep) 1 ; o done(scene) 1 mood_now(cozy) 1
+E 0 -1 1 mood_change[M=cozy,M0=wake] ; c cmd_mood(cozy) 1 mood_now(wake) 1 ; o done(scene) 1 mood_now(cozy) 1
+E 0 -1 1 mood_change[M=cozy,M0=none] ; c cmd_mood(cozy) 1 mood_now(none) 1 ; o done(scene) 1 mood_now(cozy) 1
+E 0 -1 1 mood_change[M=focus,M0=calm] ; c cmd_mood(focus) 1 mood_now(calm) 1 ; o done(scene) 1 mood_now(focus) 1
+E 0 -1 1 mood_change[M=focus,M0=cozy] ; c cmd_mood(focus) 1 mood_now(cozy) 1 ; o done(scene) 1 mood_now(focus) 1
+E 0 -1 1 mood_change[M=focus,M0=focus] ; c cmd_mood(focus) 1 mood_now(focus) 1 ; o done(scene) 1 mood_now(focus) 1
+E 0 -1 1 mood_change[M=focus,M0=lively] ; c cmd_mood(focus) 1 mood_now(lively) 1 ; o done(scene) 1 mood_now(focus) 1
+E 0 -1 1 mood_change[M=focus,M0=sleep] ; c cmd_mood(focus) 1 mood_now(sleep) 1 ; o done(scene) 1 mood_now(focus) 1
+E 0 -1 1 mood_change[M=focus,M0=wake] ; c cmd_mood(focus) 1 mood_now(wake) 1 ; o done(scene) 1 mood_now(focus) 1
+E 0 -1 1 mood_change[M=focus,M0=none] ; c cmd_mood(focus) 1 mood_now(none) 1 ; o done(scene) 1 mood_now(focus) 1
+E 0 -1 1 mood_change[M=lively,M0=calm] ; c cmd_mood(lively) 1 mood_now(calm) 1 ; o done(scene) 1 mood_now(lively) 1
+E 0 -1 1 mood_change[M=lively,M0=cozy] ; c cmd_mood(lively) 1 mood_now(cozy) 1 ; o done(scene) 1 mood_now(lively) 1
+E 0 -1 1 mood_change[M=lively,M0=focus] ; c cmd_mood(lively) 1 mood_now(focus) 1 ; o done(scene) 1 mood_now(lively) 1
+E 0 -1 1 mood_change[M=lively,M0=lively] ; c cmd_mood(lively) 1 mood_now(lively) 1 ; o done(scene) 1 mood_now(lively) 1
+E 0 -1 1 mood_change[M=lively,M0=sleep] ; c cmd_mood(lively) 1 mood_now(sleep) 1 ; o done(scene) 1 mood_now(lively) 1
+E 0 -1 1 mood_change[M=lively,M0=wake] ; c cmd_mood(lively) 1 mood_now(wake) 1 ; o done(scene) 1 mood_now(lively) 1
+E 0 -1 1 mood_change[M=lively,M0=none] ; c cmd_mood(lively) 1 mood_now(none) 1 ; o done(scene) 1 mood_now(lively) 1
+E 0 -1 1 mood_change[M=sleep,M0=calm] ; c cmd_mood(sleep) 1 mood_now(calm) 1 ; o done(scene) 1 mood_now(sleep) 1
+E 0 -1 1 mood_change[M=sleep,M0=cozy] ; c cmd_mood(sleep) 1 mood_now(cozy) 1 ; o done(scene) 1 mood_now(sleep) 1
+E 0 -1 1 mood_change[M=sleep,M0=focus] ; c cmd_mood(sleep) 1 mood_now(focus) 1 ; o done(scene) 1 mood_now(sleep) 1
+E 0 -1 1 mood_change[M=sleep,M0=lively] ; c cmd_mood(sleep) 1 mood_now(lively) 1 ; o done(scene) 1 mood_now(sleep) 1
+E 0 -1 1 mood_change[M=sleep,M0=sleep] ; c cmd_mood(sleep) 1 mood_now(sleep) 1 ; o done(scene) 1 mood_now(sleep) 1
+E 0 -1 1 mood_change[M=sleep,M0=wake] ; c cmd_mood(sleep) 1 mood_now(wake) 1 ; o done(scene) 1 mood_now(sleep) 1
+E 0 -1 1 mood_change[M=sleep,M0=none] ; c cmd_mood(sleep) 1 mood_now(none) 1 ; o done(scene) 1 mood_now(sleep) 1
+E 0 -1 1 mood_change[M=wake,M0=calm] ; c cmd_mood(wake) 1 mood_now(calm) 1 ; o done(scene) 1 mood_now(wake) 1
+E 0 -1 1 mood_change[M=wake,M0=cozy] ; c cmd_mood(wake) 1 mood_now(cozy) 1 ; o done(scene) 1 mood_now(wake) 1
+E 0 -1 1 mood_change[M=wake,M0=focus] ; c cmd_mood(wake) 1 mood_now(focus) 1 ; o done(scene) 1 mood_now(wake) 1
+E 0 -1 1 mood_change[M=wake,M0=lively] ; c cmd_mood(wake) 1 mood_now(lively) 1 ; o done(scene) 1 mood_now(wake) 1
+E 0 -1 1 mood_change[M=wake,M0=sleep] ; c cmd_mood(wake) 1 mood_now(sleep) 1 ; o done(scene) 1 mood_now(wake) 1
+E 0 -1 1 mood_change[M=wake,M0=wake] ; c cmd_mood(wake) 1 mood_now(wake) 1 ; o done(scene) 1 mood_now(wake) 1
+E 0 -1 1 mood_change[M=wake,M0=none] ; c cmd_mood(wake) 1 mood_now(none) 1 ; o done(scene) 1 mood_now(wake) 1
+E 0 -1 1 mood_change[M=none,M0=calm] ; c cmd_mood(none) 1 mood_now(calm) 1 ; o done(scene) 1 mood_now(none) 1
+E 0 -1 1 mood_change[M=none,M0=cozy] ; c cmd_mood(none) 1 mood_now(cozy) 1 ; o done(scene) 1 mood_now(none) 1
+E 0 -1 1 mood_change[M=none,M0=focus] ; c cmd_mood(none) 1 mood_now(focus) 1 ; o done(scene) 1 mood_now(none) 1
+E 0 -1 1 mood_change[M=none,M0=lively] ; c cmd_mood(none) 1 mood_now(lively) 1 ; o done(scene) 1 mood_now(none) 1
+E 0 -1 1 mood_change[M=none,M0=sleep] ; c cmd_mood(none) 1 mood_now(sleep) 1 ; o done(scene) 1 mood_now(none) 1
+E 0 -1 1 mood_change[M=none,M0=wake] ; c cmd_mood(none) 1 mood_now(wake) 1 ; o done(scene) 1 mood_now(none) 1
+E 0 -1 1 mood_change[M=none,M0=none] ; c cmd_mood(none) 1 mood_now(none) 1 ; o done(scene) 1 mood_now(none) 1
+E 0 -1 1 scene_set[S=home,M=night] ; c cmd_scene(home) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,lx) 1
+E 0 -1 1 scene_set[S=home,M=away] ; c cmd_scene(home) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,lx) 1
+E 0 -1 1 scene_set[S=night,M=home] ; c cmd_scene(night) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,lx) 1
+E 0 -1 1 scene_set[S=night,M=away] ; c cmd_scene(night) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,lx) 1
+E 0 -1 1 scene_set[S=away,M=home] ; c cmd_scene(away) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,lx) 1
+E 0 -1 1 scene_set[S=away,M=night] ; c cmd_scene(away) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r1,M=night] ; c cmd_scene_except_room(home,r1) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r1,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r1,M=away] ; c cmd_scene_except_room(home,r1) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r1,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r2,M=night] ; c cmd_scene_except_room(home,r2) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r2,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r2,M=away] ; c cmd_scene_except_room(home,r2) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r2,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r3,M=night] ; c cmd_scene_except_room(home,r3) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r3,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r3,M=away] ; c cmd_scene_except_room(home,r3) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r3,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r4,M=night] ; c cmd_scene_except_room(home,r4) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r4,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r4,M=away] ; c cmd_scene_except_room(home,r4) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r4,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r5,M=night] ; c cmd_scene_except_room(home,r5) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r5,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r5,M=away] ; c cmd_scene_except_room(home,r5) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r5,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r6,M=night] ; c cmd_scene_except_room(home,r6) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r6,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r6,M=away] ; c cmd_scene_except_room(home,r6) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r6,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r7,M=night] ; c cmd_scene_except_room(home,r7) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r7,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r7,M=away] ; c cmd_scene_except_room(home,r7) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r7,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r8,M=night] ; c cmd_scene_except_room(home,r8) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r8,lx) 1
+E 0 -1 1 scene_set-except_room[S=home,R=r8,M=away] ; c cmd_scene_except_room(home,r8) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,r8,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r1,M=home] ; c cmd_scene_except_room(night,r1) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r1,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r1,M=away] ; c cmd_scene_except_room(night,r1) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r1,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r2,M=home] ; c cmd_scene_except_room(night,r2) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r2,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r2,M=away] ; c cmd_scene_except_room(night,r2) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r2,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r3,M=home] ; c cmd_scene_except_room(night,r3) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r3,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r3,M=away] ; c cmd_scene_except_room(night,r3) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r3,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r4,M=home] ; c cmd_scene_except_room(night,r4) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r4,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r4,M=away] ; c cmd_scene_except_room(night,r4) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r4,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r5,M=home] ; c cmd_scene_except_room(night,r5) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r5,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r5,M=away] ; c cmd_scene_except_room(night,r5) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r5,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r6,M=home] ; c cmd_scene_except_room(night,r6) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r6,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r6,M=away] ; c cmd_scene_except_room(night,r6) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r6,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r7,M=home] ; c cmd_scene_except_room(night,r7) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r7,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r7,M=away] ; c cmd_scene_except_room(night,r7) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r7,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r8,M=home] ; c cmd_scene_except_room(night,r8) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r8,lx) 1
+E 0 -1 1 scene_set-except_room[S=night,R=r8,M=away] ; c cmd_scene_except_room(night,r8) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,r8,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r1,M=home] ; c cmd_scene_except_room(away,r1) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r1,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r1,M=night] ; c cmd_scene_except_room(away,r1) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r1,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r2,M=home] ; c cmd_scene_except_room(away,r2) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r2,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r2,M=night] ; c cmd_scene_except_room(away,r2) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r2,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r3,M=home] ; c cmd_scene_except_room(away,r3) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r3,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r3,M=night] ; c cmd_scene_except_room(away,r3) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r3,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r4,M=home] ; c cmd_scene_except_room(away,r4) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r4,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r4,M=night] ; c cmd_scene_except_room(away,r4) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r4,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r5,M=home] ; c cmd_scene_except_room(away,r5) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r5,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r5,M=night] ; c cmd_scene_except_room(away,r5) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r5,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r6,M=home] ; c cmd_scene_except_room(away,r6) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r6,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r6,M=night] ; c cmd_scene_except_room(away,r6) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r6,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r7,M=home] ; c cmd_scene_except_room(away,r7) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r7,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r7,M=night] ; c cmd_scene_except_room(away,r7) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r7,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r8,M=home] ; c cmd_scene_except_room(away,r8) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r8,lx) 1
+E 0 -1 1 scene_set-except_room[S=away,R=r8,M=night] ; c cmd_scene_except_room(away,r8) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,r8,lx) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l1,M=night] ; c cmd_scene_except_light(home,l1) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l1) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l1,M=away] ; c cmd_scene_except_light(home,l1) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l1) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l2,M=night] ; c cmd_scene_except_light(home,l2) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l2) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l2,M=away] ; c cmd_scene_except_light(home,l2) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l2) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l3,M=night] ; c cmd_scene_except_light(home,l3) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l3) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l3,M=away] ; c cmd_scene_except_light(home,l3) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l3) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l4,M=night] ; c cmd_scene_except_light(home,l4) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l4) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l4,M=away] ; c cmd_scene_except_light(home,l4) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l4) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l5,M=night] ; c cmd_scene_except_light(home,l5) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l5) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l5,M=away] ; c cmd_scene_except_light(home,l5) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l5) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l6,M=night] ; c cmd_scene_except_light(home,l6) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l6) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l6,M=away] ; c cmd_scene_except_light(home,l6) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l6) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l7,M=night] ; c cmd_scene_except_light(home,l7) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l7) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l7,M=away] ; c cmd_scene_except_light(home,l7) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l7) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l8,M=night] ; c cmd_scene_except_light(home,l8) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l8) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l8,M=away] ; c cmd_scene_except_light(home,l8) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l8) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l9,M=night] ; c cmd_scene_except_light(home,l9) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l9) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l9,M=away] ; c cmd_scene_except_light(home,l9) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l9) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l10,M=night] ; c cmd_scene_except_light(home,l10) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l10) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l10,M=away] ; c cmd_scene_except_light(home,l10) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l10) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l11,M=night] ; c cmd_scene_except_light(home,l11) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l11) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l11,M=away] ; c cmd_scene_except_light(home,l11) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l11) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l12,M=night] ; c cmd_scene_except_light(home,l12) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l12) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l12,M=away] ; c cmd_scene_except_light(home,l12) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l12) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l13,M=night] ; c cmd_scene_except_light(home,l13) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l13) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l13,M=away] ; c cmd_scene_except_light(home,l13) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l13) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l14,M=night] ; c cmd_scene_except_light(home,l14) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l14) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l14,M=away] ; c cmd_scene_except_light(home,l14) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l14) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l15,M=night] ; c cmd_scene_except_light(home,l15) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l15) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l15,M=away] ; c cmd_scene_except_light(home,l15) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l15) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l16,M=night] ; c cmd_scene_except_light(home,l16) 1 mode(night) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l16) 1
+E 0 -1 1 scene_set-except_light[S=home,L=l16,M=away] ; c cmd_scene_except_light(home,l16) 1 mode(away) 1 ; o done(scene) 1 mode(home) 1 scene_light_scope(home,rx,l16) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l1,M=home] ; c cmd_scene_except_light(night,l1) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l1) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l1,M=away] ; c cmd_scene_except_light(night,l1) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l1) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l2,M=home] ; c cmd_scene_except_light(night,l2) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l2) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l2,M=away] ; c cmd_scene_except_light(night,l2) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l2) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l3,M=home] ; c cmd_scene_except_light(night,l3) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l3) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l3,M=away] ; c cmd_scene_except_light(night,l3) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l3) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l4,M=home] ; c cmd_scene_except_light(night,l4) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l4) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l4,M=away] ; c cmd_scene_except_light(night,l4) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l4) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l5,M=home] ; c cmd_scene_except_light(night,l5) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l5) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l5,M=away] ; c cmd_scene_except_light(night,l5) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l5) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l6,M=home] ; c cmd_scene_except_light(night,l6) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l6) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l6,M=away] ; c cmd_scene_except_light(night,l6) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l6) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l7,M=home] ; c cmd_scene_except_light(night,l7) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l7) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l7,M=away] ; c cmd_scene_except_light(night,l7) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l7) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l8,M=home] ; c cmd_scene_except_light(night,l8) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l8) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l8,M=away] ; c cmd_scene_except_light(night,l8) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l8) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l9,M=home] ; c cmd_scene_except_light(night,l9) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l9) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l9,M=away] ; c cmd_scene_except_light(night,l9) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l9) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l10,M=home] ; c cmd_scene_except_light(night,l10) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l10) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l10,M=away] ; c cmd_scene_except_light(night,l10) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l10) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l11,M=home] ; c cmd_scene_except_light(night,l11) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l11) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l11,M=away] ; c cmd_scene_except_light(night,l11) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l11) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l12,M=home] ; c cmd_scene_except_light(night,l12) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l12) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l12,M=away] ; c cmd_scene_except_light(night,l12) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l12) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l13,M=home] ; c cmd_scene_except_light(night,l13) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l13) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l13,M=away] ; c cmd_scene_except_light(night,l13) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l13) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l14,M=home] ; c cmd_scene_except_light(night,l14) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l14) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l14,M=away] ; c cmd_scene_except_light(night,l14) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l14) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l15,M=home] ; c cmd_scene_except_light(night,l15) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l15) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l15,M=away] ; c cmd_scene_except_light(night,l15) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l15) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l16,M=home] ; c cmd_scene_except_light(night,l16) 1 mode(home) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l16) 1
+E 0 -1 1 scene_set-except_light[S=night,L=l16,M=away] ; c cmd_scene_except_light(night,l16) 1 mode(away) 1 ; o done(scene) 1 mode(night) 1 scene_light_scope(night,rx,l16) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l1,M=home] ; c cmd_scene_except_light(away,l1) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l1) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l1,M=night] ; c cmd_scene_except_light(away,l1) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l1) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l2,M=home] ; c cmd_scene_except_light(away,l2) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l2) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l2,M=night] ; c cmd_scene_except_light(away,l2) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l2) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l3,M=home] ; c cmd_scene_except_light(away,l3) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l3) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l3,M=night] ; c cmd_scene_except_light(away,l3) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l3) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l4,M=home] ; c cmd_scene_except_light(away,l4) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l4) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l4,M=night] ; c cmd_scene_except_light(away,l4) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l4) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l5,M=home] ; c cmd_scene_except_light(away,l5) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l5) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l5,M=night] ; c cmd_scene_except_light(away,l5) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l5) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l6,M=home] ; c cmd_scene_except_light(away,l6) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l6) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l6,M=night] ; c cmd_scene_except_light(away,l6) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l6) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l7,M=home] ; c cmd_scene_except_light(away,l7) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l7) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l7,M=night] ; c cmd_scene_except_light(away,l7) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l7) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l8,M=home] ; c cmd_scene_except_light(away,l8) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l8) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l8,M=night] ; c cmd_scene_except_light(away,l8) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l8) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l9,M=home] ; c cmd_scene_except_light(away,l9) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l9) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l9,M=night] ; c cmd_scene_except_light(away,l9) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l9) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l10,M=home] ; c cmd_scene_except_light(away,l10) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l10) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l10,M=night] ; c cmd_scene_except_light(away,l10) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l10) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l11,M=home] ; c cmd_scene_except_light(away,l11) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l11) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l11,M=night] ; c cmd_scene_except_light(away,l11) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l11) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l12,M=home] ; c cmd_scene_except_light(away,l12) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l12) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l12,M=night] ; c cmd_scene_except_light(away,l12) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l12) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l13,M=home] ; c cmd_scene_except_light(away,l13) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l13) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l13,M=night] ; c cmd_scene_except_light(away,l13) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l13) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l14,M=home] ; c cmd_scene_except_light(away,l14) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l14) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l14,M=night] ; c cmd_scene_except_light(away,l14) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l14) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l15,M=home] ; c cmd_scene_except_light(away,l15) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l15) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l15,M=night] ; c cmd_scene_except_light(away,l15) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l15) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l16,M=home] ; c cmd_scene_except_light(away,l16) 1 mode(home) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l16) 1
+E 0 -1 1 scene_set-except_light[S=away,L=l16,M=night] ; c cmd_scene_except_light(away,l16) 1 mode(night) 1 ; o done(scene) 1 mode(away) 1 scene_light_scope(away,rx,l16) 1
+E 0 -1 1 scene_which_room[S=home] ; c cmd_scene_except_room(home,rx) 1 ; o refused(scene) 1
+E 0 -1 1 scene_which_room[S=night] ; c cmd_scene_except_room(night,rx) 1 ; o refused(scene) 1
+E 0 -1 1 scene_which_room[S=away] ; c cmd_scene_except_room(away,rx) 1 ; o refused(scene) 1
+E 0 -1 1 scene_which_light[S=home] ; c cmd_scene_except_light(home,la) 1 ; o refused(scene) 1
+E 0 -1 1 scene_which_light[S=night] ; c cmd_scene_except_light(night,la) 1 ; o refused(scene) 1
+E 0 -1 1 scene_which_light[S=away] ; c cmd_scene_except_light(away,la) 1 ; o refused(scene) 1
+E 0 -1 1 scene_unknown_light[S=home] ; c cmd_scene_except_light(home,lx) 1 ; o refused(scene) 1
+E 0 -1 1 scene_unknown_light[S=night] ; c cmd_scene_except_light(night,lx) 1 ; o refused(scene) 1
+E 0 -1 1 scene_unknown_light[S=away] ; c cmd_scene_except_light(away,lx) 1 ; o refused(scene) 1
+E 0 -1 1 scene_already[S=home] ; c cmd_scene(home) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already[S=night] ; c cmd_scene(night) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already[S=away] ; c cmd_scene(away) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_room[S=home,R=r1] ; c cmd_scene_except_room(home,r1) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_room[S=home,R=r2] ; c cmd_scene_except_room(home,r2) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_room[S=home,R=r3] ; c cmd_scene_except_room(home,r3) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_room[S=home,R=r4] ; c cmd_scene_except_room(home,r4) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_room[S=home,R=r5] ; c cmd_scene_except_room(home,r5) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_room[S=home,R=r6] ; c cmd_scene_except_room(home,r6) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_room[S=home,R=r7] ; c cmd_scene_except_room(home,r7) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_room[S=home,R=r8] ; c cmd_scene_except_room(home,r8) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_room[S=night,R=r1] ; c cmd_scene_except_room(night,r1) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_room[S=night,R=r2] ; c cmd_scene_except_room(night,r2) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_room[S=night,R=r3] ; c cmd_scene_except_room(night,r3) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_room[S=night,R=r4] ; c cmd_scene_except_room(night,r4) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_room[S=night,R=r5] ; c cmd_scene_except_room(night,r5) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_room[S=night,R=r6] ; c cmd_scene_except_room(night,r6) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_room[S=night,R=r7] ; c cmd_scene_except_room(night,r7) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_room[S=night,R=r8] ; c cmd_scene_except_room(night,r8) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_room[S=away,R=r1] ; c cmd_scene_except_room(away,r1) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_room[S=away,R=r2] ; c cmd_scene_except_room(away,r2) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_room[S=away,R=r3] ; c cmd_scene_except_room(away,r3) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_room[S=away,R=r4] ; c cmd_scene_except_room(away,r4) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_room[S=away,R=r5] ; c cmd_scene_except_room(away,r5) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_room[S=away,R=r6] ; c cmd_scene_except_room(away,r6) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_room[S=away,R=r7] ; c cmd_scene_except_room(away,r7) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_room[S=away,R=r8] ; c cmd_scene_except_room(away,r8) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l1] ; c cmd_scene_except_light(home,l1) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l2] ; c cmd_scene_except_light(home,l2) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l3] ; c cmd_scene_except_light(home,l3) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l4] ; c cmd_scene_except_light(home,l4) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l5] ; c cmd_scene_except_light(home,l5) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l6] ; c cmd_scene_except_light(home,l6) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l7] ; c cmd_scene_except_light(home,l7) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l8] ; c cmd_scene_except_light(home,l8) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l9] ; c cmd_scene_except_light(home,l9) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l10] ; c cmd_scene_except_light(home,l10) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l11] ; c cmd_scene_except_light(home,l11) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l12] ; c cmd_scene_except_light(home,l12) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l13] ; c cmd_scene_except_light(home,l13) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l14] ; c cmd_scene_except_light(home,l14) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l15] ; c cmd_scene_except_light(home,l15) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=home,L=l16] ; c cmd_scene_except_light(home,l16) 1 ; o refused(scene) 1 ; p mode(home) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l1] ; c cmd_scene_except_light(night,l1) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l2] ; c cmd_scene_except_light(night,l2) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l3] ; c cmd_scene_except_light(night,l3) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l4] ; c cmd_scene_except_light(night,l4) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l5] ; c cmd_scene_except_light(night,l5) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l6] ; c cmd_scene_except_light(night,l6) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l7] ; c cmd_scene_except_light(night,l7) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l8] ; c cmd_scene_except_light(night,l8) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l9] ; c cmd_scene_except_light(night,l9) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l10] ; c cmd_scene_except_light(night,l10) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l11] ; c cmd_scene_except_light(night,l11) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l12] ; c cmd_scene_except_light(night,l12) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l13] ; c cmd_scene_except_light(night,l13) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l14] ; c cmd_scene_except_light(night,l14) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l15] ; c cmd_scene_except_light(night,l15) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=night,L=l16] ; c cmd_scene_except_light(night,l16) 1 ; o refused(scene) 1 ; p mode(night) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l1] ; c cmd_scene_except_light(away,l1) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l2] ; c cmd_scene_except_light(away,l2) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l3] ; c cmd_scene_except_light(away,l3) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l4] ; c cmd_scene_except_light(away,l4) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l5] ; c cmd_scene_except_light(away,l5) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l6] ; c cmd_scene_except_light(away,l6) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l7] ; c cmd_scene_except_light(away,l7) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l8] ; c cmd_scene_except_light(away,l8) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l9] ; c cmd_scene_except_light(away,l9) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l10] ; c cmd_scene_except_light(away,l10) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l11] ; c cmd_scene_except_light(away,l11) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l12] ; c cmd_scene_except_light(away,l12) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l13] ; c cmd_scene_except_light(away,l13) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l14] ; c cmd_scene_except_light(away,l14) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l15] ; c cmd_scene_except_light(away,l15) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 scene_already_except_light[S=away,L=l16] ; c cmd_scene_except_light(away,l16) 1 ; o refused(scene) 1 ; p mode(away) 1
+E 0 -1 1 suggest_away ; c left_home 1 ; o suggest(away) 1 ; p mode(home) 1
+E 0 -1 1 left_settled ; c left_home 1 ; o welcomed 1 ; p mode(away) 1
+E 0 -1 1 suggest_away_night ; c left_home 1 ; o suggest(away) 1 ; p mode(night) 1
+E 0 -1 1 arrive ; c came_home 1 mode(away) 1 ; o mode(home) 1 scene_light_scope(home,rx,lx) 1 welcomed 1
+E 0 -1 1 arrive_home ; c came_home 1 ; o welcomed 1 ; p mode(home) 1
+E 0 -1 1 arrive_night ; c came_home 1 ; o welcomed 1 ; p mode(night) 1
+E 0 -1 1 morning ; c dawn 1 ; o suggest(home) 1 ; p mode(night) 1
+E 0 -1 1 morning_day ; c dawn 1 ; o welcomed 1 ; p mode(home) 1
+E 0 -1 1 morning_away ; c dawn 1 ; o welcomed 1 ; p mode(away) 1
+I mode(home) 1 no_mood 1
+S 4
