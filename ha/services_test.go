@@ -24,3 +24,18 @@ func TestTheShoppingListTakesNoDescription(t *testing.T) {
 		t.Fatalf("%v", got)
 	}
 }
+
+// The process still takes home.overrides as YAML (as Nina gave them before): they reach the discovery as JSON, and
+// JSON comes through the same. CONTROL: what does not read is an error; none is none.
+func TestOverridesFromYAML(t *testing.T) {
+	for in, want := range map[string]string{"words: {kitchen: [galley]}\nexclude: [light.x]\n": `{"words":{"kitchen":["galley"]},"exclude":["light.x"]}`,
+		`{"words": {"kitchen": ["galley"]}}`: `{"words":{"kitchen":["galley"]},"exclude":null}`, "": ""} {
+		got, err := OverridesJSON([]byte(in))
+		if err != nil || string(got) != want {
+			t.Errorf("%q: %s %v, want %s", in, got, err, want)
+		}
+	}
+	if _, err := OverridesJSON([]byte("words: [")); err == nil {
+		t.Error("CONTROL: overrides that do not read")
+	}
+}

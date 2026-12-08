@@ -16,7 +16,7 @@ func TestRunKeepsTheSlotsAndThePersonsWords(t *testing.T) {
 		"thermometers": {"r4": null, "_note": "not wired"}, "radar": {"r4": null}}`)
 	reg := Registries{Areas: []Area{{ID: "hall", Name: "Hall"}, {ID: "kitchen", Name: "Kitchen"}},
 		Entities: []Entity{{ID: "light.hall", Area: "hall"}, {ID: "light.kitchen", Area: "kitchen"}}}
-	r, err := Run(reg, prev, []byte("words: {kitchen: [galley]}\n"))
+	r, err := Run(reg, prev, []byte(`{"words": {"kitchen": ["galley"]}}`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -32,7 +32,31 @@ func TestRunKeepsTheSlotsAndThePersonsWords(t *testing.T) {
 	if json.Unmarshal(r.Report, &rep) != nil || len(rep.Candidates) == 0 || !strings.Contains(r.Summary, "2 rooms, 2 lights") {
 		t.Fatalf("report %s, summary %q", r.Report, r.Summary)
 	}
-	if _, err := Run(reg, nil, []byte("words: [")); err == nil {
+	if _, err := Run(reg, nil, []byte(`{"words": [`)); err == nil {
 		t.Fatal("overrides that do not read")
+	}
+}
+
+// The report is what encoding/json wrote before (MarshalIndent, one space), and the overrides read as JSON.
+func TestTheReportAsBefore(t *testing.T) {
+	reg := apartment(t)
+	r, err := Run(reg, nil, []byte(`{"exclude": ["light.counter_strip"], "words": {"office": ["den"]}}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, rep := Discover(reg, nil, Overrides{Exclude: []string{"light.counter_strip"}, Words: map[string][]string{"office": {"den"}}})
+	want, _ := json.MarshalIndent(rep, "", " ")
+	if string(r.Report) != string(want)+"\n" {
+		t.Fatalf("the report:\n%s\nwant\n%s", r.Report, want)
+	}
+	for _, bad := range []string{`[1]`, `{"words": {"a": "b"}}`, `{"exclude": "x"}`} {
+		if _, err := Run(reg, nil, []byte(bad)); err == nil {
+			t.Errorf("%s read", bad)
+		}
+	}
+	for _, none := range []string{"", " \n", "null", "{}"} {
+		if _, err := Run(reg, nil, []byte(none)); err != nil {
+			t.Errorf("%q: %v", none, err)
+		}
 	}
 }

@@ -2,10 +2,11 @@ package discover
 
 import (
 	"bytes"
-	"encoding/json"
 	"sort"
 	"strconv"
 	"strings"
+
+	"github.com/nina-ai-dev/nina-ha-plugin/internal/jx"
 )
 
 // JSON is the map as world/home.map.json is written: its sections in their order, each section's slots in their
@@ -49,12 +50,75 @@ func (m *Map) JSON(doc string) []byte {
 	return b.Bytes()
 }
 
-func js(v any) string {
-	var b bytes.Buffer
-	e := json.NewEncoder(&b)
-	e.SetEscapeHTML(false)
-	_ = e.Encode(v)
-	return strings.TrimSpace(b.String())
+// js is v as an encoder with SetEscapeHTML(false) writes it (jx: no encoding/json in the module).
+func js(v any) string { return string(jx.Text(v)) }
+
+// The map's entries write themselves as encoding/json writes their structs: their fields in order.
+
+func (r Room) AppendJSON(b []byte, html bool) []byte {
+	b = append(jx.AppendString(append(b, `{"name":`...), r.Name, html), `,"words":`...)
+	b = jx.Strings(b, r.Words, html)
+	if r.Area != "" {
+		b = jx.AppendString(append(b, `,"area":`...), r.Area, html)
+	}
+	return append(b, '}')
+}
+
+func (d Dev) AppendJSON(b []byte, html bool) []byte {
+	b = append(jx.AppendString(append(b, `{"room":`...), d.Room, html), `,"words":`...)
+	b = jx.Strings(b, d.Words, html)
+	return append(jx.Append(append(b, `,"entity":`...), d.Entity, html), '}')
+}
+
+func (u Unit) AppendJSON(b []byte, html bool) []byte {
+	b = append(jx.AppendString(append(b, `{"room":`...), u.Room, html), `,"words":`...)
+	b = jx.Strings(b, u.Words, html)
+	return append(jx.AppendString(append(b, `,"prefix":`...), u.Prefix, html), '}')
+}
+
+func (t Thermo) AppendJSON(b []byte, html bool) []byte {
+	b = jx.AppendString(append(b, `{"temperature":`...), t.Temperature, html)
+	return append(jx.AppendString(append(b, `,"humidity":`...), t.Humidity, html), '}')
+}
+
+func (c Candidate) AppendJSON(b []byte, html bool) []byte {
+	b = jx.AppendString(append(b, `{"entity":`...), c.Entity, html)
+	if c.Device != "" {
+		b = jx.AppendString(append(b, `,"device":`...), c.Device, html)
+	}
+	b = jx.AppendString(append(b, `,"kind":`...), c.Kind, html)
+	for _, f := range [][2]string{{"room", c.Room}, {"name", c.Name}, {"slot", c.Slot}} {
+		if f[1] != "" {
+			b = jx.AppendString(append(append(append(b, `,"`...), f[0]...), `":`...), f[1], html)
+		}
+	}
+	b = jx.AppendString(append(b, `,"status":`...), c.Status, html)
+	if c.Reason != "" {
+		b = jx.AppendString(append(b, `,"reason":`...), c.Reason, html)
+	}
+	return append(b, '}')
+}
+
+func (r Report) AppendJSON(b []byte, html bool) []byte {
+	b = jx.Strings(append(b, `{"bound":`...), r.Bound, html)
+	b = jx.Strings(append(b, `,"skipped":`...), r.Skipped, html)
+	if len(r.Overflow) > 0 {
+		b = jx.Strings(append(b, `,"overflow":`...), r.Overflow, html)
+	}
+	b = append(b, `,"candidates":`...)
+	if r.Candidates == nil {
+		b = append(b, "null"...)
+	} else {
+		b = append(b, '[')
+		for i, c := range r.Candidates {
+			if i > 0 {
+				b = append(b, ',')
+			}
+			b = c.AppendJSON(b, html)
+		}
+		b = append(b, ']')
+	}
+	return append(b, '}')
 }
 
 func keys[V any](m map[string]V) []string {
@@ -68,10 +132,20 @@ func keys[V any](m map[string]V) []string {
 // sortSlots: r2 before r10 (by the number after the letters), then by name.
 func sortSlots(ks []string) {
 	num := func(s string) int { n, _ := strconv.Atoi(strings.TrimLeft(s, "abcdefghijklmnopqrstuvwxyz")); return n }
-	sort.Slice(ks, func(i, j int) bool {
-		if a, b := num(ks[i]), num(ks[j]); a != b {
-			return a < b
-		}
-		return ks[i] < ks[j]
-	})
+	sort.Sort(slotOrder{ks, num})
+}
+
+// slotOrder sorts without sort.Slice's reflection (the module).
+type slotOrder struct {
+	ks  []string
+	num func(string) int
+}
+
+func (o slotOrder) Len() int      { return len(o.ks) }
+func (o slotOrder) Swap(i, j int) { o.ks[i], o.ks[j] = o.ks[j], o.ks[i] }
+func (o slotOrder) Less(i, j int) bool {
+	if a, b := o.num(o.ks[i]), o.num(o.ks[j]); a != b {
+		return a < b
+	}
+	return o.ks[i] < o.ks[j]
 }

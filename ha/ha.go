@@ -14,6 +14,8 @@ import (
 	"strings"
 	"time"
 
+	"gopkg.in/yaml.v3"
+
 	"github.com/nina-ai-dev/nina-ha-plugin/discover"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 )
@@ -77,7 +79,24 @@ func Discover(ctx context.Context, cl *hass.Client, prev, overrides []byte) (*di
 	if err != nil {
 		return nil, fmt.Errorf("Home Assistant's registries: %w", err)
 	}
-	return discover.Run(r, prev, overrides)
+	ov, err := OverridesJSON(overrides)
+	if err != nil {
+		return nil, err
+	}
+	return discover.Run(r, prev, ov)
+}
+
+// OverridesJSON: home.overrides as discover.Run reads them (JSON), from YAML as Nina gave them before (YAML is a
+// superset of JSON: JSON comes back the same). nil: none.
+func OverridesJSON(b []byte) ([]byte, error) {
+	var ov discover.Overrides
+	if err := yaml.Unmarshal(b, &ov); err != nil {
+		return nil, fmt.Errorf("home.overrides: %w", err)
+	}
+	if ov.Words == nil && ov.Exclude == nil {
+		return nil, nil
+	}
+	return json.Marshal(ov)
 }
 
 // Test: her Settings' Test: Home Assistant reached with this token, its home discovered (not applied), what was found

@@ -13,7 +13,6 @@
 package discover
 
 import (
-	"fmt"
 	"sort"
 	"strconv"
 	"strings"
@@ -407,7 +406,7 @@ func Discover(reg Registries, prev *Map, ov Overrides) (*Map, Report) {
 			}
 			r, _ := placed(it)
 			sec.put(s, r, it)
-			rep.Bound = append(rep.Bound, fmt.Sprintf("%s %s (%s)", s, it.key, roomName[it.area]))
+			rep.Bound = append(rep.Bound, s+" "+it.key+" ("+roomName[it.area]+")")
 			rep.Candidates = append(rep.Candidates, candidate(sec.name, it, roomName[it.area], s, "bound", ""))
 		}
 	}
@@ -493,11 +492,12 @@ func bind(section string, items []item, prev map[string]string, rep *Report) map
 			}
 		}
 		if _, ok := out[it.key]; !ok {
-			rep.Overflow = append(rep.Overflow, fmt.Sprintf("%s %s: the rules have %d slots", section, it.key, pool.N))
+			why := "the rules have " + strconv.Itoa(pool.N) + " slots"
+			rep.Overflow = append(rep.Overflow, section+" "+it.key+": "+why)
 			if section != "rooms" {
-				rep.Candidates = append(rep.Candidates, candidate(section, it, "", "", "overflow", fmt.Sprintf("the rules have %d slots", pool.N)))
+				rep.Candidates = append(rep.Candidates, candidate(section, it, "", "", "overflow", why))
 			} else {
-				rep.Candidates = append(rep.Candidates, Candidate{Entity: it.key, Kind: "room", Name: it.name, Status: "overflow", Reason: fmt.Sprintf("the rules have %d slots", pool.N)})
+				rep.Candidates = append(rep.Candidates, Candidate{Entity: it.key, Kind: "room", Name: it.name, Status: "overflow", Reason: why})
 			}
 		}
 	}
