@@ -1,0 +1,41 @@
+# The module as Nina loads it (cmd/nina-ha-module over hamod): the process's packages' tests and the module's without
+# cgo (glow's rig and binding/ link the Metis runtime: certify.yml), its dependencies (no frameworks), built with
+# TinyGo as the release does; its sizes in the log and the run's summary.
+name: module
+on:
+  push:
+    branches: [main, 'ci-*', 'unify/*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  module:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version-file: go.mod}
+      - name: test
+        run: |
+          CGO_ENABLED=0 go vet ./hamod ./internal/jx ./discover ./ha ./hass ./hatools ./cmd/nina-ha
+          GOOS=wasip1 GOARCH=wasm go vet ./cmd/nina-ha-module
+          CGO_ENABLED=0 go test -count=1 ./hamod ./internal/jx ./discover ./ha ./hass ./hatools ./cmd/nina-ha
+          CGO_ENABLED=0 go build ./glow
+      - name: deps (no frameworks in the module)
+        run: |
+          bad=$(GOOS=wasip1 GOARCH=wasm go list -deps ./cmd/nina-ha-module | grep -xE 'fmt|reflect|os|encoding/json|net/http|net/url|encoding/hex|encoding/base64|gopkg.in/yaml.v3|github.com/gorilla/websocket|github.com/nina-ai-dev/nina-live/.*|github.com/metis-lang-dev/.*' || true)
+          [ -z "$bad" ] || { echo "the module links $bad"; exit 1; }
+      - name: tinygo
+        run: | # TinyGo 0.45.0 (its release on GitHub, checked against its digest), as release.yml
+          curl -fsSL -o tinygo.tgz https://github.com/tinygo-org/tinygo/releases/download/v0.45.0/tinygo0.45.0.linux-amd64.tar.gz
+          echo "a8557e525b8b125b02ca52b6ece5ec3bd9bda8e6d9a04321a3b3a9c5c82bc8a8  tinygo.tgz" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/tinygo" && tar -xzf tinygo.tgz -C "$RUNNER_TEMP/tinygo" --strip-components=1 && rm tinygo.tgz
+          echo "$RUNNER_TEMP/tinygo/bin" >> "$GITHUB_PATH"
+      - name: sizes
+        run: |
+          tinygo build -target=wasip1 -buildmode=c-shared -no-debug -opt=z -o nina-ha.wasm ./cmd/nina-ha-module
+          GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -trimpath -ldflags "-s -w" -o nina-ha-go.wasm ./cmd/nina-ha-module
+          ls -l nina-ha.wasm nina-ha-go.wasm
+          echo "### nina-ha.wasm: $(stat -c %s nina-ha.wasm) bytes (TinyGo), $(stat -c %s nina-ha-go.wasm) (Go)" >> "$GITHUB_STEP_SUMMARY"

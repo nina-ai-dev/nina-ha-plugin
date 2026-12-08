@@ -13,6 +13,23 @@ MCP. The architecture: nina-live `docs/design/plugins.md`.
 
 Deployed by nina-ha-integration ("Nina with Home Assistant").
 
+## The module
+
+From 0.5.0 the plugin is a WASM module in Nina's own process (nina-live `wasmplug/ABI.md`; plugin-unification): `nina-ha.wasm`,
+built from `cmd/nina-ha-module` (the edge: her facilities and its exports) over package `hamod` (the plugin: her home's
+`nina_home_*` calls as `cmd/nina-ha` answered them, the following of Home Assistant's changes, the device commands, the
+observed lines, the radar, the glow, her tasks' `ha_*` tools over her MCP client). It links no `fmt`, `reflect`, `os`,
+`net`, JSON or YAML package (`internal/jx` is its JSON); Home Assistant is reached only through her facilities: `http`,
+`http_start` (tick work), a websocket by `sock_open` (pushed: the changes; pulled, `Pull: yes` and `sock_recv`: the
+registries and albums within one call), `mcp`, `taste`, `tell`, `clock`. It needs a Nina with `sock_recv` and `taste`.
+
+    GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o nina-ha.wasm ./cmd/nina-ha-module        # plain Go, to try
+    tinygo build -target=wasip1 -buildmode=c-shared -no-debug -opt=z -o nina-ha.wasm ./cmd/nina-ha-module   # as released
+
+Its tests (`CGO_ENABLED=0 go test ./hamod`) run it over a fake host and a fake Home Assistant (REST and websocket on
+the loopback); the glow's are against the process's own host (`glow.Host`). The process (`cmd/nina-ha`, `ha`, `hass`,
+`hatools`) stays as source, and its tests, until Nina's process path retires.
+
 ## Her hush (other players)
 
 While the person and Nina talk, every sound stops (nina-live `music/hush.go`, fsttm-live's Husher). Her own radio

@@ -3,7 +3,7 @@
 # where it lives.
 name: home-assistant
 kind: full                      # knowledge | endpoints | full
-version: 0.4.1
+version: 0.5.0
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
 domains: [lights, air, media, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
@@ -13,12 +13,61 @@ interface: domains/iface/home.llp   # Household's (nina-household-plugin), linke
 shared: domains/shared              # Household's map and world readings linked in, beside its own again and offers
 world: metis-worlds libs/semantic-world/go/home               # its world extension: the flat's topology and sensors
 scenarios: nina-narratives sitl/real/home                     # its acceptance with real Nina (to move here)
-process:                        # its own process (cmd/nina-ha; the user, 2026-12-04: Home Assistant, this plugin and Nina three
-  exec: nina-ha                 # separate parts): started by Nina from her plugin store before her, her home over its MCP
-  mcp: true                     # (nina_home_*: nina-live app/remotehome.go), her tasks' tools beside them (hatools)
-  home: true                    # its release carries nina-ha-<os>-<arch>
+module:                         # a WASM module in Nina's own process, on her contract (nina-live wasmplug/ABI.md;
+  wasm: nina-ha.wasm            # cmd/nina-ha-module, package hamod): her home over the module's tools (nina_home_*:
+  mcp: true                     # nina-live app/remotehome.go's protocol, never shown to her tasks), her tasks' three
+  home: true                    # beside them (ha_*, over her MCP client: Home Assistant's own MCP server and ha-mcp).
+                                # Home Assistant reached by her facilities: http, http_start, sock_open with Pull
+                                # (sock_recv: the registries' websocket within a call), mcp, taste (the glow), tell,
+                                # clock. Its release carries nina-ha.wasm. Needs a Nina with sock_recv and taste (nina-live
+                                # s-231fe072: plugin-unification.md). The old process (cmd/nina-ha) is kept as source until
+                                # the process path retires; this manifest no longer names it.
+  tools:
+    - name: nina_home_discover
+      description: "Nina's own: the home's map from Home Assistant's registries"
+      input_schema: {"properties": {"overrides": {"description": "home.overrides as JSON", "type": "string"}, "prev": {"description": "the map before, JSON", "type": "string"}}, "type": "object"}
+    - name: nina_home_wire
+      description: "Nina's own: the home wired over its map"
+      input_schema: {"properties": {"map": {"description": "the home's map, JSON", "type": "string"}, "map_path": {"type": "string"}}, "required": ["map"], "type": "object"}
+    - name: nina_home_do
+      description: "Nina's own: a rule's command to a device"
+      input_schema: {"properties": {"kind": {"type": "string"}, "op": {"type": "string"}, "role": {"type": "string"}, "value": {}}, "required": ["kind", "role", "op"], "type": "object"}
+    - name: nina_home_music
+      description: "Nina's own: her player"
+      input_schema: {"properties": {"op": {"enum": ["play", "stop", "volume", "pause", "resume", "state"], "type": "string"}, "url": {"type": "string"}, "volume": {"type": "number"}}, "required": ["op"], "type": "object"}
+    - name: nina_home_hush
+      description: "Nina's own: the other players paused while the person and she talk, and played on"
+      input_schema: {"properties": {"op": {"enum": ["hush", "continue"], "type": "string"}}, "required": ["op"], "type": "object"}
+    - name: nina_home_agenda
+      description: "Nina's own: her calendars and lists in Home Assistant"
+      input_schema: {"properties": {"due": {"type": "string"}, "end": {"type": "string"}, "id": {"type": "string"}, "item": {"type": "string"}, "note": {"type": "string"}, "op": {"enum": ["create_event", "add_item", "remove_item", "items"], "type": "string"}, "start": {"type": "string"}, "summary": {"type": "string"}}, "required": ["op"], "type": "object"}
+    - name: nina_home_read
+      description: "Nina's own: the home's lists, calendars and weather, read"
+      input_schema: {"properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "n": {"type": "number"}, "op": {"enum": ["named", "items", "events", "forecast"], "type": "string"}, "status": {"type": "string"}, "window_s": {"type": "number"}}, "required": ["op"], "type": "object"}
+    - name: nina_home_host
+      description: "Nina's own: a rule package's host here (the glow)"
+      input_schema: {"properties": {"args": {"items": {"type": "string"}, "type": "array"}, "counts": {"type": "object"}, "handle": {"type": "string"}, "mood": {"type": "string"}, "name": {"type": "string"}, "op": {"enum": ["tick", "event", "name", "her_mood", "set_moods"], "type": "string"}, "package": {"type": "string"}, "payload": {"type": "object"}, "tags": {"type": "object"}}, "required": ["package", "op"], "type": "object"}
+    - name: nina_home_publish
+      description: "Nina's own: her persona's state on Home Assistant's sensor"
+      input_schema: {"properties": {"attrs": {"type": "object"}, "state": {"type": "string"}}, "required": ["state"], "type": "object"}
+    - name: nina_home_albums
+      description: "Nina's own: the Google Photos albums Home Assistant can show"
+      input_schema: {"properties": {}, "type": "object"}
+    - name: nina_plugin_test
+      description: "Nina's own: her Settings' Test with the settings as saved now"
+      input_schema: {"properties": {"config": {"type": "object"}}, "type": "object"}
+    - name: ha_find
+      description: "Find what exists in Home Assistant by words: entities (their ids and states), automations, scripts, scenes. Use it to get an exact entity_id before writing an automation."
+      input_schema: {"properties":{"kind":{"description":"only this kind (default: all)","enum":["entity","automation","script","scene"],"type":"string"},"words":{"description":"a name, a room, an entity_id or a word of its configuration","type":"string"}},"required":["words"],"type":"object"}
+    - name: ha_automation
+      description: "Home Assistant's automations, to read: list: by words; get: one's whole configuration; runs: its last runs (did it fire, what happened). Writing one (set, remove) is not hers yet: say so, and that the person can do it in Home Assistant."
+      input_schema: {"properties":{"action":{"enum":["list","get","set","remove","runs"],"type":"string"},"config":{"description":"set: the whole automation (alias, description, triggers, conditions, actions, mode)","type":"object"},"id":{"description":"the automation's entity_id (automation.x); set: omit to create","type":"string"},"words":{"description":"list: what to look for (empty: all)","type":"string"}},"required":["action"],"type":"object"}
+    - name: ha_diagnose
+      description: "Find why something in Home Assistant failed or disagrees. log: the system log's errors and warnings (optionally one integration's); history: how entities changed over the last hours."
+      input_schema: {"properties":{"about":{"description":"log: an integration or logger (hue, automation, alexa_devices); history: entity_ids, comma separated","type":"string"},"hours":{"description":"history: how far back (default 6)","type":"number"},"warnings":{"description":"log: warnings too (default: errors only)","type":"boolean"},"what":{"enum":["log","history"],"type":"string"}},"required":["what"],"type":"object"}
 binding:                        # the connector meeting the interface
   code: [ha/, hass/, discover/, glow/, hatools/]   # Home Assistant's side, no Nina linked (no cgo): what cmd/nina-ha serves
+  module: [hamod/, discover/, internal/jx/]         # the same as the WASM module (cmd/nina-ha-module): no fmt, reflect, os, net, JSON or YAML packages
   go: binding/                  # the same linked into a Nina's own process (registry.Home), for a deployment that still links it
 setup: [home_assistant]         # nina-live setup: its long-lived token
 test: plugin_test               # her Settings' Test: connect with the address and token, discover the home, say what was found

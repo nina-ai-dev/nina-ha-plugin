@@ -1,5 +1,6 @@
-# A tag v*: the plugin's process binaries, attached to the tag's release. Nina's plugin store takes the one for its
-# machine (nina-live market: nina-ha-<os>-<arch>, as plugin.yaml's process.exec). Static (CGO off): it runs beside her,
+# A tag v*: the plugin's WASM module (nina-ha.wasm, plugin.yaml's module.wasm: TinyGo, as nina-tuya-plugin's), attached
+# to the tag's release, and the old process's binaries beside it while a Nina without modules may take them (nina-live
+# market: nina-ha-<os>-<arch>). Static (CGO off): it runs beside her,
 # in her persona's container from the mounted store or on the host, whatever is there. Only Home Assistant's side is
 # built (ha, hass, discover, glow, hatools, cmd/nina-ha): binding/ links a Nina and is not the process's.
 name: release
@@ -17,10 +18,17 @@ jobs:
         with:
           go-version-file: go.mod
       - name: test
-        run: CGO_ENABLED=0 go test ./ha ./hass ./discover ./hatools ./cmd/nina-ha && CGO_ENABLED=0 go build ./glow   # glow's rig test links the Metis runtime (certify.yml runs it)
+        run: CGO_ENABLED=0 go test ./hamod ./internal/jx ./ha ./hass ./discover ./hatools ./cmd/nina-ha && CGO_ENABLED=0 go build ./glow   # glow's rig test links the Metis runtime (certify.yml runs it)
+      - name: tinygo
+        run: | # TinyGo 0.45.0 (its release on GitHub, checked against its digest)
+          curl -fsSL -o tinygo.tgz https://github.com/tinygo-org/tinygo/releases/download/v0.45.0/tinygo0.45.0.linux-amd64.tar.gz
+          echo "a8557e525b8b125b02ca52b6ece5ec3bd9bda8e6d9a04321a3b3a9c5c82bc8a8  tinygo.tgz" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/tinygo" && tar -xzf tinygo.tgz -C "$RUNNER_TEMP/tinygo" --strip-components=1 && rm tinygo.tgz
+          echo "$RUNNER_TEMP/tinygo/bin" >> "$GITHUB_PATH"
       - name: build
         run: |
           mkdir dist
+          tinygo build -target=wasip1 -buildmode=c-shared -no-debug -opt=z -o dist/nina-ha.wasm ./cmd/nina-ha-module
           for arch in amd64 arm64; do
             CGO_ENABLED=0 GOOS=linux GOARCH=$arch go build -trimpath -ldflags "-s -w" -o dist/nina-ha-linux-$arch ./cmd/nina-ha
           done
@@ -29,4 +37,4 @@ jobs:
       - name: release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "nina-ha, the Home Assistant plugin's own process (linux amd64, arm64)" || gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "nina-ha.wasm, the Home Assistant plugin's module (and its old process, linux amd64 and arm64)" || gh release upload "$GITHUB_REF_NAME" dist/* --clobber
