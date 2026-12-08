@@ -63,3 +63,37 @@ func TestStringsAndMaps(t *testing.T) {
 		t.Fatal("nil and empty lists")
 	}
 }
+
+func TestField(t *testing.T) {
+	doc := []byte(`{"type":"event","id":2,"event":{"data":{"old_state":{"x":"}"},"new_state":{"entity_id":"fan.a","state":"on","attributes":{"q":"\"]"}}}}}`)
+	if v, ok := Field(doc, "event", "data", "new_state"); !ok || string(v) != `{"entity_id":"fan.a","state":"on","attributes":{"q":"\"]"}}` {
+		t.Fatalf("%s %v", v, ok)
+	}
+	if v, ok := Field(doc, "id"); !ok || string(v) != "2" {
+		t.Fatalf("%s", v)
+	}
+	if _, ok := Field(doc, "event", "nothing"); ok {
+		t.Fatal("a missing key")
+	}
+	if v, ok := Field([]byte(`{"a" : null }`), "a"); !ok || string(v) != "null" {
+		t.Fatalf("%q", v)
+	}
+}
+
+// Compact is encoding/json's: a RawMessage marshalled.
+func TestCompact(t *testing.T) {
+	for _, doc := range []string{"{\n  \"a\": [1, 2, {\"b\": \"x <y> & \\\"   z\"}],\n  \"c\": null\n}\n", "[ ]", ` "s p" `} {
+		want, err := json.Marshal(json.RawMessage(doc))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := Compact(nil, []byte(doc), true); string(got) != string(want) {
+			t.Errorf("%q: %s, want %s", doc, got, want)
+		}
+		var b bytes.Buffer
+		json.Compact(&b, []byte(doc))
+		if got := Compact(nil, []byte(doc), false); string(got) != b.String() {
+			t.Errorf("%q without html: %s, want %s", doc, got, b.String())
+		}
+	}
+}

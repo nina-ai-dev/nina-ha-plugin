@@ -656,3 +656,142 @@ func StrList(m map[string]any, k string) []string {
 	}
 	return out
 }
+
+// ---- raw values
+
+// Field is the raw JSON of the value at path (each step an object's key) in doc, without decoding the rest: a reading's
+// state passed on as Home Assistant wrote it.
+func Field(doc []byte, path ...string) ([]byte, bool) {
+	b := doc
+	for _, key := range path {
+		i := skipSpace(b, 0)
+		if i >= len(b) || b[i] != '{' {
+			return nil, false
+		}
+		i++
+		found := false
+		for {
+			i = skipSpace(b, i)
+			if i >= len(b) || b[i] != '"' {
+				return nil, false
+			}
+			ks := i
+			ke := skipValue(b, i)
+			if ke < 0 {
+				return nil, false
+			}
+			i = skipSpace(b, ke)
+			if i >= len(b) || b[i] != ':' {
+				return nil, false
+			}
+			i = skipSpace(b, i+1)
+			ve := skipValue(b, i)
+			if ve < 0 {
+				return nil, false
+			}
+			if k, err := (&decoder{b: b[ks:ke]}).str(); err == nil && k == key {
+				b, found = b[i:ve], true
+				break
+			}
+			i = skipSpace(b, ve)
+			if i >= len(b) || b[i] != ',' {
+				return nil, false
+			}
+			i++
+		}
+		if !found {
+			return nil, false
+		}
+	}
+	return b, true
+}
+
+func skipSpace(b []byte, i int) int {
+	for i < len(b) && (b[i] == ' ' || b[i] == '\t' || b[i] == '\n' || b[i] == '\r') {
+		i++
+	}
+	return i
+}
+
+// skipValue is the end of the value starting at i (-1: none there).
+func skipValue(b []byte, i int) int {
+	if i >= len(b) {
+		return -1
+	}
+	switch b[i] {
+	case '"':
+		for i++; i < len(b); i++ {
+			switch b[i] {
+			case '\\':
+				i++
+			case '"':
+				return i + 1
+			}
+		}
+		return -1
+	case '{', '[':
+		depth := 0
+		for ; i < len(b); i++ {
+			switch b[i] {
+			case '"':
+				e := skipValue(b, i)
+				if e < 0 {
+					return -1
+				}
+				i = e - 1
+			case '{', '[':
+				depth++
+			case '}', ']':
+				depth--
+				if depth == 0 {
+					return i + 1
+				}
+			}
+		}
+		return -1
+	}
+	s := i
+	for i < len(b) && b[i] != ',' && b[i] != '}' && b[i] != ']' && b[i] != ' ' && b[i] != '\t' && b[i] != '\n' && b[i] != '\r' {
+		i++
+	}
+	if i == s {
+		return -1
+	}
+	return i
+}
+
+// Compact appends src (valid JSON) without its insignificant spaces, as encoding/json gives a json.RawMessage it
+// marshals: html, <, > and & (and U+2028, U+2029) escaped within its strings.
+func Compact(dst, src []byte, html bool) []byte {
+	inStr := false
+	for i := 0; i < len(src); i++ {
+		c := src[i]
+		if html && (c == '<' || c == '>' || c == '&') {
+			dst = append(dst, '\\', 'u', '0', '0', hexd[c>>4], hexd[c&0xf])
+			continue
+		}
+		if html && c == 0xe2 && i+2 < len(src) && src[i+1] == 0x80 && src[i+2]&^1 == 0xa8 { // U+2028, U+2029
+			dst = append(dst, '\\', 'u', '2', '0', '2', hexd[src[i+2]&0xf])
+			i += 2
+			continue
+		}
+		if inStr {
+			dst = append(dst, c)
+			if c == '\\' && i+1 < len(src) {
+				i++
+				dst = append(dst, src[i])
+			} else if c == '"' {
+				inStr = false
+			}
+			continue
+		}
+		switch c {
+		case ' ', '\t', '\n', '\r':
+			continue
+		case '"':
+			inStr = true
+		}
+		dst = append(dst, c)
+	}
+	return dst
+}
