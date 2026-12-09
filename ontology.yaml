@@ -1,0 +1,19 @@
+# Home Assistant tied to Nina's ontology (nina-narratives methodology/ONTOLOGY-FIRST.md; checked by
+# ontology/providers.py). Its domains' verbs are tied by their own bridges (domains/<pkg>/bridge.yaml), and its
+# automations' operations by ontology/bridge.yaml; this file is for its module's own tools, readings and skill.
+ontology: nina_ontology
+entities:
+  entity: {class: device}
+  automation: {class: automation_definition}
+  scene: {class: scene}
+tools:
+  ha_find: read
+  ha_diagnose: read
+  # list, get, runs: reads (a value not listed is a read). Writing is refused by the tool today; were it allowed,
+  # these are its deeds.
+  ha_automation: {class: automation_definition, by: action, deeds: {set: install, remove: retire}}
+readings:
+  temperature: {quality: temperature, sphere: here}   # as comfort observes them (domains/comfort/bridge.yaml)
+  humidity: {quality: humidity, sphere: here}
+provides:
+  home: [lighting, airing, heating, viewing, scene, mood]   # lights, air, media, scenes, glow
