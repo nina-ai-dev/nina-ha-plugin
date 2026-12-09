@@ -23,7 +23,7 @@ type follow struct {
 
 func (f *follow) open(p *P) {
 	f.on = true
-	id, err := p.H.SockOpen([]byte(wsURL(p.cfg.URL) + "\n\n"))
+	id, err := p.H.SockOpen([]byte(wsURL(p.cfg.URL) + "\n\nText: yes\n")) // text frames only (wire.go's dial)
 	if err != nil {
 		f.down(p, err.Error())
 		return

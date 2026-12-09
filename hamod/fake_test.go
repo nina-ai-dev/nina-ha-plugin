@@ -135,8 +135,20 @@ func (f *fakeHA) socket(w http.ResponseWriter, r *http.Request) {
 	}
 	defer c.Close()
 	c.WriteJSON(map[string]string{"type": "auth_required", "ha_version": "2026.12.1"})
+	// as Home Assistant: text frames only; a binary one, and it closes (1000) without a word (Pascal, 2026-12-09)
+	readJSON := func(v any) error {
+		kind, b, err := c.ReadMessage()
+		if err != nil {
+			return err
+		}
+		if kind != websocket.TextMessage {
+			c.WriteControl(websocket.CloseMessage, websocket.FormatCloseMessage(1000, ""), time.Now().Add(time.Second))
+			return errors.New("a binary frame")
+		}
+		return json.Unmarshal(b, v)
+	}
 	var auth map[string]string
-	if c.ReadJSON(&auth) != nil {
+	if readJSON(&auth) != nil {
 		return
 	}
 	f.mu.Lock()
@@ -149,7 +161,7 @@ func (f *fakeHA) socket(w http.ResponseWriter, r *http.Request) {
 	c.WriteJSON(map[string]string{"type": "auth_ok", "ha_version": "2026.12.1"})
 	for {
 		var q map[string]any
-		if c.ReadJSON(&q) != nil {
+		if readJSON(&q) != nil {
 			return
 		}
 		typ, _ := q["type"].(string)
@@ -190,6 +202,7 @@ type fakeSock struct {
 	c      *websocket.Conn
 	pull   chan event
 	closed bool
+	text   bool // Text: yes (else binary frames, as Nina's sockets send)
 }
 
 type fakeHost struct {
@@ -325,6 +338,7 @@ func (h *fakeHost) SockOpen(spec []byte) (uint32, error) {
 	head, opts, _ := strings.Cut(string(spec), "\n\n")
 	url, _, _ := strings.Cut(head, "\n")
 	pull := strings.Contains(opts, "Pull: yes")
+	text := strings.Contains(opts, "Text: yes")
 	c, _, err := websocket.DefaultDialer.Dial(url, nil)
 	if err != nil {
 		return 0, err
@@ -332,7 +346,7 @@ func (h *fakeHost) SockOpen(spec []byte) (uint32, error) {
 	h.mu.Lock()
 	h.next++
 	id := h.next
-	s := &fakeSock{c: c}
+	s := &fakeSock{c: c, text: text}
 	if pull {
 		s.pull = make(chan event, 64)
 	}
@@ -374,7 +388,10 @@ func (h *fakeHost) SockSend(id uint32, frame []byte) error {
 	if s == nil || s.closed {
 		return errors.New("the socket is closed")
 	}
-	return s.c.WriteMessage(websocket.TextMessage, frame)
+	if s.text {
+		return s.c.WriteMessage(websocket.TextMessage, frame)
+	}
+	return s.c.WriteMessage(websocket.BinaryMessage, frame)
 }
 
 func (h *fakeHost) SockClose(id uint32) {

@@ -103,7 +103,8 @@ type session struct {
 
 // dial opens a session (auth done) that ends by until.
 func (p *P) dial(c Config, d time.Duration) (*session, error) {
-	id, err := p.H.SockOpen([]byte(wsURL(c.URL) + "\n\nPull: yes\n"))
+	// Text: yes: Home Assistant takes text frames only (a binary one, and it closes, 1000, before answering the auth)
+	id, err := p.H.SockOpen([]byte(wsURL(c.URL) + "\n\nPull: yes\nText: yes\n"))
 	if err != nil {
 		return nil, err
 	}
