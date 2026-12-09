@@ -3,7 +3,7 @@
 # where it lives.
 name: home-assistant
 kind: full                      # knowledge | endpoints | full
-version: 0.5.0
+version: 0.5.1
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
 domains: [lights, air, media, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
@@ -19,7 +19,8 @@ module:                         # a WASM module in Nina's own process, on her co
   home: true                    # beside them (ha_*, over her MCP client: Home Assistant's own MCP server and ha-mcp).
                                 # Home Assistant reached by her facilities: http, http_start, sock_open with Pull
                                 # (sock_recv: the registries' websocket within a call), mcp, taste (the glow), tell,
-                                # clock. Its release carries nina-ha.wasm. Needs a Nina with sock_recv and taste (nina-live
+                                # clock. Its release carries nina-ha.wasm. Needs a Nina with sock_recv, taste and sock_open's Text
+                                # option (0.5.1: Home Assistant's websockets in text frames; nina-live 603e900; nina-live
                                 # s-231fe072: plugin-unification.md). The old process (cmd/nina-ha) is kept as source until
                                 # the process path retires; this manifest no longer names it.
   tools:
