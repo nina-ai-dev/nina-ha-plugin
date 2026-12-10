@@ -5,7 +5,7 @@ name: home-assistant
 kind: full                      # knowledge | endpoints | full
 version: 0.5.2
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
-domains: [lights, air, media, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
+domains: [lights, air, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
   - devices                     # the home's composition (image.golden)
   - workspaces/live/domains     # Nina live: the persona, this plugin, nina-google-plugin
@@ -82,7 +82,7 @@ config:                         # her Settings' card for this plugin: where Home
   - {key: config_mcp, label: "ha-mcp's address", kind: url, help: "Home Assistant's configuration for her tasks (http://127.0.0.1:8086/mcp); empty: only its own MCP"}
   - {key: hush_players, label: "Players paused while you talk to her", kind: text, help: "media players (TVs, speakers) paused when her name is heard and played on when she sleeps, if still paused on the same thing: their ids, e.g. media_player.living_room_tv, media_player.kitchen; empty (the default): none. Her own radio is always paused"}
 provides:                       # what it provides of her skills (nina-live app/skills.go; SKILLS-AND-PROVIDERS.md)
-  home: {discover: true, devices: [lights, air, media, comfort, scenes, glow]}   # the Household plugin's home interface
+  home: {discover: true, devices: [lights, air, comfort, scenes, glow]}   # the Household plugin's home interface
                                 # (nina-household-plugin domains/iface, domains/shared: linked here): the map found by
                                 # discovery, the devices carried out (the maintainer, 2026-12-05: HA a provider, not premises)
 skills:                         # its own skills, in her charter's {{skills}} wherever it is installed (any premises)

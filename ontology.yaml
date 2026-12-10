@@ -16,4 +16,4 @@ readings:
   temperature: {quality: temperature, sphere: here}   # as comfort observes them (domains/comfort/bridge.yaml)
   humidity: {quality: humidity, sphere: here}
 provides:
-  home: [lighting, airing, heating, viewing, scene, mood]   # lights, air, media, scenes, glow
+  home: [lighting, airing, heating, scene, mood]   # lights, air, comfort, scenes, glow (no TV: the maintainer, 2026-12-10)
