@@ -167,6 +167,9 @@ func (p *P) rest(c Config, method, path string, body any) ([]byte, error) {
 		req = jx.Append(req, body, true)
 	}
 	status, n, err := p.H.HTTP(req, ansBuf[:])
+	if c.URL == p.cfg.URL && c.Token == p.cfg.Token { // not her Settings' Test of another address or token
+		p.saw(status, err)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -285,12 +288,16 @@ func (p *P) answered(id uint32, kind int, b []byte) bool {
 	if kind == KindAnswer {
 		head, body, _ := strings.Cut(string(b), "\n")
 		status, _ := strconv.Atoi(head)
+		p.saw(status, nil) // every request in the background is Home Assistant's (restStart)
 		if status/100 != 2 {
 			then(status, []byte(body), errors.New("HTTP "+head+": "+cut200(body)))
 		} else {
 			then(status, []byte(body), nil)
 		}
 	} else {
+		if kind == KindFailed {
+			p.saw(0, errors.New(string(b)))
+		}
 		then(0, nil, errors.New(string(b)))
 	}
 	p.next()

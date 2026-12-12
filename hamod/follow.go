@@ -55,6 +55,7 @@ func (f *follow) down(p *P, why string) {
 	if f.stopped {
 		return
 	}
+	p.noAnswer() // its link (health.go)
 	now := p.now()
 	if f.wait == 0 || !f.up.IsZero() && now.Sub(f.up) > time.Minute {
 		f.wait = time.Second
@@ -85,6 +86,7 @@ func (f *follow) recv(p *P, kind int, b []byte) {
 		p.H.SockSend(f.sock, jx.Marshal(obj("type", "auth", "access_token", p.cfg.Token)))
 	case `"auth_ok"`:
 		f.authed = true
+		p.reached() // its link (health.go)
 		ver := ""
 		if v, ok := jx.Field(b, "ha_version"); ok {
 			s, _ := jx.Decode(v)
@@ -100,6 +102,7 @@ func (f *follow) recv(p *P, kind int, b []byte) {
 		}
 		f.stopped = true
 		f.down(p, "")
+		p.refusedToken() // its link (health.go)
 		p.logf("nina-ha: Home Assistant's changes: Home Assistant refused the token: ", msg, ": her world gets no readings")
 	case `"event"`:
 		if st, ok := jx.Field(b, "event", "data", "new_state"); ok && string(st) != "null" {

@@ -89,6 +89,12 @@ type P struct {
 
 	lastObserved     string
 	observedAt, obAt time.Time
+
+	// its own self-check (health.go): its link as Home Assistant's answers say, as Nina was last told, when to ask
+	// her again; since when Home Assistant has not answered; its plain question (under way, next due)
+	link, toldLink                health
+	tellAfter, lostSince, checkAt time.Time
+	checking                      bool
 }
 
 // New is the plugin with its settings read.
@@ -122,9 +128,10 @@ func (p *P) Start() error {
 	return nil
 }
 
-// Tick: each second. Its readings' socket again when it is time, her posts she did not take yet, the observed
+// Tick: each second. Its own self-check (health.go), its readings' socket again when it is time, her posts she did not take yet, the observed
 // entities' lines, the radar, a boost's end, the glow's fade.
 func (p *P) Tick(now time.Time) {
+	p.healthTick(now)
 	p.f.tick(p, now)
 	p.flushPosts(now)
 	if !p.wired {

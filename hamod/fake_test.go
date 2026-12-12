@@ -32,6 +32,8 @@ type fakeHA struct {
 	calls []string // REST: "METHOD path body"
 	ws    []string // websocket requests' types
 	fail  int      // the next service calls answer 500, as the Prana's server does
+	down  int      // not answering: 1 the connection closed without a word (the network), else that status (503: a proxy before it)
+	deny  string   // a path answered 401 though the token is taken (an entity this user may not use)
 
 	states     []map[string]any
 	config     map[string]any
@@ -66,6 +68,21 @@ func (f *fakeHA) write(w http.ResponseWriter, v any) {
 }
 
 func (f *fakeHA) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	f.mu.Lock()
+	down := f.down
+	f.mu.Unlock()
+	if down == 1 {
+		if hj, ok := w.(http.Hijacker); ok {
+			if c, _, err := hj.Hijack(); err == nil {
+				c.Close()
+			}
+		}
+		return
+	}
+	if down != 0 {
+		http.Error(w, "Bad Gateway", down)
+		return
+	}
 	if r.URL.Path == "/api/websocket" {
 		f.socket(w, r)
 		return
@@ -81,7 +98,14 @@ func (f *fakeHA) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if r.URL.RawQuery != "" {
 		path += "?" + r.URL.RawQuery
 	}
+	if f.deny != "" && path == f.deny {
+		http.Error(w, "401: Unauthorized", 401)
+		return
+	}
 	switch {
+	case r.Method == "GET" && path == "/api/": // the API's root: the module's plain question (health.go)
+		f.write(w, map[string]string{"message": "API running."})
+		return
 	case r.Method == "GET" && path == "/api/states":
 		f.write(w, f.states)
 		return
@@ -478,6 +502,9 @@ func (h *fakeHost) Taste(req, out []byte) (int, error) {
 func (h *fakeHost) Tell(action string, arg []byte) error {
 	h.mu.Lock()
 	defer h.mu.Unlock()
+	if h.refuse && action == "plugin_health" { // as nina-live's errNotYet (app/processes.go)
+		return errors.New("plugin_health: she is not taking it yet (she is starting): tell again")
+	}
 	if h.refuse {
 		return errors.New("her home is not taking it yet (she is starting)")
 	}

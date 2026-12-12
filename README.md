@@ -30,6 +30,23 @@ Its tests (`CGO_ENABLED=0 go test ./hamod`) run it over a fake host and a fake H
 the loopback); the glow's are against the process's own host (`glow.Host`). The process (`cmd/nina-ha`, `ha`, `hass`,
 `hatools`) stays as source, and its tests, until Nina's process path retires.
 
+## Its own self-check
+
+The module tells Nina the state of its link to Home Assistant (`tell("plugin_health")`, nina-live `wasmplug/ABI.md`
+and `docs/design/plugin-health.md`; `hamod/health.go`), when it changes and once after its start. Its evidence: its
+readings' websocket (`auth_ok`, `auth_invalid`, a lost connection), each REST call, and a plain question of its own
+(`GET /api/`) at its start, every five minutes, and every minute while not well.
+
+| link | when | what the person can do |
+|---|---|---|
+| `well` | Home Assistant answered and took the token (a 500 from a failing service is an answer too) | |
+| `refused` | Home Assistant refuses the token: the websocket's `auth_invalid`, or 401/403 to the plain question. A 401 to one call alone is checked by the plain question first | a new long-lived access token, given on her Settings, Home Assistant |
+| `unreachable` | no answer (the network, or 502/503/504) for half a minute: the first failure is not said, the question is asked again thirty seconds on | check that Home Assistant runs and is on the network |
+| `unsigned` | its address and token are not set | give them on her Settings, Home Assistant |
+
+When Home Assistant takes the token again, the readings' socket a refused token stopped is opened again. Tests:
+`hamod/health_test.go`, over the fake Home Assistant (no real token).
+
 ## Her hush (other players)
 
 While the person and Nina talk, every sound stops (nina-live `music/hush.go`, fsttm-live's Husher). Her own radio

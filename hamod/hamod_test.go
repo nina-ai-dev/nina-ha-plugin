@@ -167,7 +167,7 @@ func TestFollowFeedsTheWorld(t *testing.T) {
 	*now = now.Add(time.Minute)
 	p.Tick(*now)
 	h.pump(p, 50*time.Millisecond)
-	if len(h.tells()) != 0 {
+	if len(readings(h.tells())) != 0 {
 		t.Fatal("CONTROL: a refused token is not tried again")
 	}
 }
