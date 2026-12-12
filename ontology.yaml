@@ -2,6 +2,14 @@
 # ontology/providers.py). Its domains' verbs are tied by their own bridges (domains/<pkg>/bridge.yaml), and its
 # automations' operations by ontology/bridge.yaml; this file is for its module's own tools, readings and skill.
 ontology: nina_ontology
+# Home Assistant's own kinds of device her ontology has no word for (the user, 2026-12-12: "literally Home Assistant
+# devices", the plugin's domain): each under a class of hers, a deed on it judged as on that class (nina-live
+# app/adapter.go); nina-narratives ontology/providers.py checks each parent is hers.
+classes:
+  humidifying: function     # a humidifier: moisture into the air (dehumidifying is hers)
+  purifying: function       # an air purifier: the room's air filtered, none brought in (airing is hers)
+  scenting: function        # an aroma diffuser: a scent into the air, at an intensity and an interval
+  water_heating: function   # a water heater: the house's hot water (heating is a room's)
 entities:
   entity: {class: device}
   automation: {class: automation_definition}
@@ -13,13 +21,12 @@ tools:
   # these are its deeds.
   ha_automation: {class: automation_definition, by: action, deeds: {set: install, remove: retire}}
   # Home Assistant's devices her own domains do not cover (hamod/devices.go; UNVALIDATED, 2026-12-12, for HomeBench:
-  # not on Pascal, where Home Assistant brings no devices). Each action is a row of ontology/meaning/BRIDGES.md (Matter
-  # clusters and Google Home traits → her deed on her class; the class is the device's function, SAREF's): on/off are
-  # begin/end of the function, a setting is set, a room's target (temperature, humidity) is set of climate, a garage
-  # door opens and shuts as a door. look is a read. The module checks each action's entity is of its own domain and
-  # device class, so the deed named here is the one done. Left out, no class of hers yet (proposed, for approval):
-  # a humidifier on/off and its mode (humidifying), an air purifier's mode (purifying), aromatherapy (scenting), a
-  # water heater (water heating), the trash (no function), media players (no TV here: the maintainer, 2026-12-10).
+  # not on Pascal, where Home Assistant brings no devices). Each action is a deed on a class: on/off are begin/end of
+  # the device's function, a setting is set, a room's target (temperature, humidity) is set of climate, a garage door
+  # opens and shuts as a door (ontology/meaning/BRIDGES.md: Matter's clusters, Google Home's traits); a player's play,
+  # pause, resume, stop and volume are deeds on play. Where her ontology has no word, the class is this plugin's own
+  # (classes: above). look is a read. The module checks each action's entity is of its kind by Home Assistant's own
+  # model (domain, device class, modes, its device's model), so the deed named here is the one done.
   ha_device:
     class: function
     by: action
@@ -37,15 +44,32 @@ tools:
       fan_on: {deed: begin, class: airing}
       fan_off: {deed: end, class: airing}
       fan_set: {deed: set, class: airing}
+      purifier_on: {deed: begin, class: purifying}
+      purifier_off: {deed: end, class: purifying}
+      purifier_set: {deed: set, class: purifying}
       dehumidifier_on: {deed: begin, class: dehumidifying}
       dehumidifier_off: {deed: end, class: dehumidifying}
       dehumidifier_set: {deed: set, class: dehumidifying}
+      humidifier_on: {deed: begin, class: humidifying}
+      humidifier_off: {deed: end, class: humidifying}
+      humidifier_set: {deed: set, class: humidifying}
       humidity_set: {deed: set, class: climate}
       shade_open: {deed: begin, class: shading}
       shade_close: {deed: end, class: shading}
       shade_set: {deed: set, class: shading}
       door_open: {deed: open, class: door}
       door_shut: {deed: shut, class: door}
+      water_on: {deed: begin, class: water_heating}
+      water_off: {deed: end, class: water_heating}
+      water_set: {deed: set, class: water_heating}
+      scent_on: {deed: begin, class: scenting}
+      scent_off: {deed: end, class: scenting}
+      scent_set: {deed: set, class: scenting}
+      media_play: {deed: begin, class: play}
+      media_pause: {deed: pause, class: play}
+      media_resume: {deed: resume, class: play}
+      media_stop: {deed: end, class: play}
+      volume_set: {deed: set, class: play}
 readings:
   temperature: {quality: temperature, sphere: here}   # as comfort observes them (domains/comfort/bridge.yaml)
   humidity: {quality: humidity, sphere: here}

@@ -37,11 +37,16 @@ func TestADeviceActionReachesItsOneEntityOfItsOwnKind(t *testing.T) {
 			"homeassistant__call_action": `{"success": true}`}
 		h.mu.Unlock()
 	}
-	class := func(c string) {
+	// what Home Assistant says the entity is: its device class, its HVAC modes, its device's model (the template's
+	// rendered JSON inside the server's answer)
+	is := func(c string, modes []string, model string) {
+		inner, _ := json.Marshal(map[string]any{"c": c, "h": modes, "m": model})
+		b, _ := json.Marshal(map[string]any{"result": string(inner)})
 		h.mu.Lock()
-		h.mcpBy["homeassistant__render_template"] = `{"result": "` + c + `"}`
+		h.mcpBy["homeassistant__render_template"] = string(b)
 		h.mu.Unlock()
 	}
+	class := func(c string) { is(c, nil, "") }
 	called := func(calls []string) (string, map[string]any) {
 		for _, c := range calls {
 			if tool, body, _ := strings.Cut(c, " "); tool == "homeassistant__call_action" {
@@ -56,7 +61,7 @@ func TestADeviceActionReachesItsOneEntityOfItsOwnKind(t *testing.T) {
 	// a garage door is not a shade: refused, nothing called
 	results(map[string]string{"cover.garage_garage_door": "Garage garage door"})
 	class("garage")
-	if txt, e := tool(p, "ha_device", map[string]any{"action": "shade_open", "name": "Garage garage door"}); !e || !strings.Contains(txt, "class garage") {
+	if txt, e := tool(p, "ha_device", map[string]any{"action": "shade_open", "name": "Garage garage door"}); !e || !strings.Contains(txt, "device class is garage") {
 		t.Fatalf("a garage door opened as a shade: %v %s", e, txt)
 	}
 	if a, _ := called(sent()); a != "" {
@@ -94,13 +99,63 @@ func TestADeviceActionReachesItsOneEntityOfItsOwnKind(t *testing.T) {
 	}
 	// a climate's setting by its argument
 	results(map[string]string{"climate.master_bedroom_air_conditioner": "Master bedroom air conditioner"})
+	is("", []string{"off", "cool", "heat"}, "Air conditioner")
 	if txt, e := tool(p, "ha_device", map[string]any{"action": "cooling_set", "name": "Master bedroom air conditioner", "swing": "vertical"}); e {
 		t.Fatalf("cooling_set: %s", txt)
 	}
 	if a, args := called(sent()); a != "climate.set_swing_mode" || args["data"].(map[string]any)["swing_mode"] != "vertical" {
 		t.Fatalf("cooling_set called %s %v", a, args)
 	}
+	// an air purifier is not a fan, nor a fan a purifier: told by its device's model
+	results(map[string]string{"fan.living_room_air_purifier": "Living room air purifier"})
+	is("", nil, "Air purifier")
+	if txt, e := tool(p, "ha_device", map[string]any{"action": "fan_on", "name": "Living room air purifier"}); !e || !strings.Contains(txt, "Air purifier") {
+		t.Fatalf("a purifier turned on as a fan: %v %s", e, txt)
+	}
+	sent()
+	if txt, e := tool(p, "ha_device", map[string]any{"action": "purifier_set", "name": "Living room air purifier", "mode": "sleep"}); e {
+		t.Fatalf("purifier_set: %s", txt)
+	}
+	if a, args := called(sent()); a != "fan.set_preset_mode" || args["data"].(map[string]any)["preset_mode"] != "sleep" {
+		t.Fatalf("purifier_set called %s %v", a, args)
+	}
+	// a heater cannot cool; an air conditioner, which can, is never "heating"
+	results(map[string]string{"climate.study_heating": "Study heating"})
+	is("", []string{"off", "heat", "fan_only"}, "Heater")
+	if txt, e := tool(p, "ha_device", map[string]any{"action": "cooling_on", "name": "Study heating"}); !e || !strings.Contains(txt, "no cool mode") {
+		t.Fatalf("a heater turned on as cooling: %v %s", e, txt)
+	}
+	sent()
+	if txt, e := tool(p, "ha_device", map[string]any{"action": "heating_on", "name": "Study heating"}); e {
+		t.Fatalf("heating_on: %s", txt)
+	}
+	sent()
+	is("", []string{"off", "cool", "heat"}, "Air conditioner")
+	if txt, e := tool(p, "ha_device", map[string]any{"action": "heating_on", "name": "Study heating"}); !e || !strings.Contains(txt, "cool mode") {
+		t.Fatalf("an air conditioner turned on as heating: %v %s", e, txt)
+	}
+	sent()
+	// a diffuser's setting is its own entity, named after the device
+	results(map[string]string{"number.living_room_aromatherapy_intensity": "Living room aromatherapy Intensity"})
+	is("", nil, "Aroma diffuser")
+	if txt, e := tool(p, "ha_device", map[string]any{"action": "scent_set", "name": "Living room aromatherapy", "intensity": 4.0}); e {
+		t.Fatalf("scent_set: %s", txt)
+	}
+	calls := sent()
+	if a, args := called(calls); a != "number.set_value" || args["data"].(map[string]any)["value"] != 4.0 || !strings.Contains(calls[0], `"Living room aromatherapy intensity"`) {
+		t.Fatalf("scent_set called %s %v (%v)", a, args, calls)
+	}
+	// a player's volume: 0-100 asked, 0-1 to Home Assistant
+	results(map[string]string{"media_player.study_media_player": "Study media player"})
+	if txt, e := tool(p, "ha_device", map[string]any{"action": "volume_set", "name": "Study media player", "volume": 40.0}); e {
+		t.Fatalf("volume_set: %s", txt)
+	}
+	if a, args := called(sent()); a != "media_player.volume_set" || args["data"].(map[string]any)["volume_level"] != 0.4 {
+		t.Fatalf("volume_set called %s %v", a, args)
+	}
 	// Home Assistant refuses the value: in its answer's text, and that is no done
+	results(map[string]string{"climate.master_bedroom_air_conditioner": "Master bedroom air conditioner"})
+	is("", []string{"off", "cool", "heat"}, "Air conditioner")
 	h.mu.Lock()
 	h.mcpBy["homeassistant__call_action"] = `{"error": "Swing mode sideways is not valid. Valid swing modes are: auto, up"}`
 	h.mu.Unlock()

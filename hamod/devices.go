@@ -8,52 +8,96 @@ import (
 )
 
 // ha_device: Home Assistant's devices that her own domains do not cover, for her tasks (UNVALIDATED: written
-// 2026-12-12 for HomeBench, the user: "map generic devices to Home Assistant's MCP and let it do the magic", and
-// "check standard device and sensor ontologies; if one exists, extend it in the plugin"). Her ontology is that
-// standard here: ontology/classes (SAREF's device function) and ontology/meaning/BRIDGES.md (Matter's clusters and
-// Google Home's traits → a deed on a class). Each action is one row of that table: ontology.yaml ties it to its deed
-// and class, so her rules judge it before this runs (nina-live app/adapter.go); a value not here is no deed and is
-// refused here, never called.
+// 2026-12-12 for HomeBench, the user: "map generic devices to Home Assistant's MCP and let it do the magic"; "check
+// standard device and sensor ontologies; if one exists, extend it in the plugin"). Each action is a deed on a class:
+// her ontology's where it has the word (ontology/classes, SAREF's device function; ontology/meaning/BRIDGES.md, Matter's
+// clusters and Google Home's traits → a deed on a class), the plugin's own where it has not (ontology.yaml classes:
+// humidifying, purifying, scenting, water_heating: "literally Home Assistant devices", the user), each under one of
+// hers. ontology.yaml ties every action, so her rules judge it before this runs (nina-live app/adapter.go); a value
+// not here is refused here, never called.
 //
-// What makes it safe to judge by the action's name alone: the entity is found by its name (Home Assistant's
-// search), and an action only ever reaches its own domain, and for covers and humidifiers its own device class (a
-// garage door is never "shading"; a humidifier is never "dehumidifying"). A device that is hers (her map's lights
-// and units) is refused for what her own cards do, so nothing has two names (the user, 2026-12-11: no double
+// What a device is, Home Assistant's own model tells (its developer docs: core/entities, core/integrations/
+// device-registry, architecture/core/registries): the entity's domain, its device class, its modes, and its device's
+// model in the device registry. So an action reaches only its own kind: a garage door is never "shading", a
+// humidifier never "dehumidifying", an air purifier never a fan's "airing", a climate that cannot cool never
+// "cooling", and one that can is the air conditioner, never a "heating". A device that is hers (her map's lights,
+// units and TVs) is refused for what her own cards do, so nothing has two names (the user, 2026-12-11: no double
 // aliasing): her lights card turns a light on and off; its brightness and colour are this tool's.
 //
-// Over Home Assistant's own MCP server (its token): search__search, homeassistant__render_template (a device's
-// class) and homeassistant__call_action (the service on that one entity). Not on Pascal: Home Assistant brings no
-// devices there (home-providers decision, 2026-12-11); this is the HomeBench harness's, until the user says.
+// Over Home Assistant's own MCP server (its token): search__search (the entity by its name),
+// homeassistant__render_template (what it is) and homeassistant__call_action (the service on that one entity). Not on
+// Pascal: Home Assistant brings no devices there (the home-providers decision, 2026-12-11); the HomeBench harness's.
 
-// devAct is one action: the service it calls, the domain and device classes its entity must be of, the data it
-// takes from the arguments, and whether her own cards do it on a device of hers.
-type devAct struct {
-	domain, service string
-	classes         []string // the entity's device_class must be one of these (nil: any)
-	data            func(a map[string]any) (map[string]any, string)
-	hers            bool // her own card does this on her devices: refused there
+// kind is what an action's entity must be, beside its domain: a device class among some, an HVAC mode it has or has
+// not, a word its device's model has or has not.
+type kind struct {
+	classes        []string
+	mode, noMode   string
+	model, noModel []string
 }
 
-func none(map[string]any) (map[string]any, string) { return map[string]any{}, "" }
+// devAct is one action: the domain it acts in, the service and data the arguments make, what the entity must be, the
+// entity's name after the device's (a setting's entity: the diffuser's intensity), and whether her own cards do it
+// on a device of hers.
+type devAct struct {
+	domain string
+	call   func(a map[string]any) (service string, data map[string]any, why string)
+	is     kind
+	part   func(a map[string]any) string
+	hers   bool
+}
 
-// need: the data from one numeric argument, required.
-func need(arg, key string) func(map[string]any) (map[string]any, string) {
-	return func(a map[string]any) (map[string]any, string) {
+// svc: a service with no data.
+func svc(name string) func(map[string]any) (string, map[string]any, string) {
+	return func(map[string]any) (string, map[string]any, string) { return name, map[string]any{}, "" }
+}
+
+// num1: a service with one numeric argument, required (scaled: its value times it).
+func num1(name, arg, key string, scale float64) func(map[string]any) (string, map[string]any, string) {
+	return func(a map[string]any) (string, map[string]any, string) {
 		v, ok := jx.Num(a, arg)
 		if !ok {
-			return nil, arg + ": a number"
+			return "", nil, arg + ": a number"
 		}
-		return obj(key, v), ""
+		return name, obj(key, v*scale), ""
 	}
 }
 
-var shades = []string{"curtain", "blind", "shade", "shutter", "awning"}
-var doors = []string{"garage", "door", "gate"}
+// oneOf: the first of several arguments given picks the service ({arg, service, key}; a numeric argument's key is
+// marked with a leading #).
+func oneOf(choices ...[3]string) func(map[string]any) (string, map[string]any, string) {
+	return func(a map[string]any) (string, map[string]any, string) {
+		var names []string
+		for _, c := range choices {
+			names = append(names, c[0])
+			if key, isNum := strings.CutPrefix(c[2], "#"); isNum {
+				if v, ok := jx.Num(a, c[0]); ok {
+					return c[1], obj(key, v), ""
+				}
+			} else if s := strArg(a, c[0]); s != "" {
+				return c[1], obj(c[2], s), ""
+			}
+		}
+		return "", nil, "one of " + strings.Join(names, ", ")
+	}
+}
+
+var (
+	shades     = kind{classes: []string{"curtain", "blind", "shade", "shutter", "awning"}}
+	doors      = kind{classes: []string{"garage", "door", "gate"}}
+	cools      = kind{mode: "cool"}                  // an air conditioner: it can cool
+	heats      = kind{mode: "heat", noMode: "cool"}  // a heater: it heats, and cannot cool
+	fans       = kind{noModel: []string{"purifier"}} // a fan, not an air purifier
+	purifiers  = kind{model: []string{"purifier"}}   // a fan whose device is an air purifier
+	diffusers  = kind{model: []string{"diffuser", "aroma"}}
+	humidifies = kind{classes: []string{"humidifier"}}
+	dries      = kind{classes: []string{"dehumidifier"}}
+)
 
 var devActs = map[string]devAct{
-	"light_on":  {domain: "light", service: "turn_on", data: none, hers: true},
-	"light_off": {domain: "light", service: "turn_off", data: none, hers: true},
-	"light_set": {domain: "light", service: "turn_on", data: func(a map[string]any) (map[string]any, string) {
+	"light_on":  {domain: "light", call: svc("turn_on"), hers: true},
+	"light_off": {domain: "light", call: svc("turn_off"), hers: true},
+	"light_set": {domain: "light", call: func(a map[string]any) (string, map[string]any, string) {
 		d := map[string]any{}
 		if v, ok := jx.Num(a, "brightness"); ok {
 			d["brightness_pct"] = v
@@ -62,49 +106,67 @@ var devActs = map[string]devAct{
 			d["color_name"] = c
 		}
 		if len(d) == 0 {
-			return nil, "light_set: brightness (0-100) or color"
+			return "", nil, "light_set: brightness (0-100) or color"
 		}
-		return d, ""
+		return "turn_on", d, ""
 	}},
-	"cooling_on":       {domain: "climate", service: "turn_on", data: none},
-	"cooling_off":      {domain: "climate", service: "turn_off", data: none},
-	"heating_on":       {domain: "climate", service: "turn_on", data: none},
-	"heating_off":      {domain: "climate", service: "turn_off", data: none},
-	"temperature_set":  {domain: "climate", service: "set_temperature", data: need("temperature", "temperature")},
-	"cooling_set":      {domain: "climate"}, // its service by the argument (climateSet)
-	"heating_set":      {domain: "climate"},
-	"fan_on":           {domain: "fan", service: "turn_on", data: none, hers: true},
-	"fan_off":          {domain: "fan", service: "turn_off", data: none, hers: true},
-	"fan_set":          {domain: "fan", service: "set_percentage", data: need("speed", "percentage"), hers: true},
-	"dehumidifier_on":  {domain: "humidifier", service: "turn_on", classes: []string{"dehumidifier"}, data: none},
-	"dehumidifier_off": {domain: "humidifier", service: "turn_off", classes: []string{"dehumidifier"}, data: none},
-	"dehumidifier_set": {domain: "humidifier", service: "set_mode", classes: []string{"dehumidifier"},
-		data: func(a map[string]any) (map[string]any, string) {
-			if m := strArg(a, "mode"); m != "" {
-				return obj("mode", m), ""
+	"cooling_on":      {domain: "climate", call: svc("turn_on"), is: cools},
+	"cooling_off":     {domain: "climate", call: svc("turn_off"), is: cools},
+	"cooling_set":     {domain: "climate", call: climateSet, is: cools},
+	"heating_on":      {domain: "climate", call: svc("turn_on"), is: heats},
+	"heating_off":     {domain: "climate", call: svc("turn_off"), is: heats},
+	"heating_set":     {domain: "climate", call: climateSet, is: heats},
+	"temperature_set": {domain: "climate", call: num1("set_temperature", "temperature", "temperature", 1)},
+	"fan_on":          {domain: "fan", call: svc("turn_on"), is: fans, hers: true},
+	"fan_off":         {domain: "fan", call: svc("turn_off"), is: fans, hers: true},
+	"fan_set":         {domain: "fan", call: num1("set_percentage", "speed", "percentage", 1), is: fans, hers: true},
+	"purifier_on":     {domain: "fan", call: svc("turn_on"), is: purifiers},
+	"purifier_off":    {domain: "fan", call: svc("turn_off"), is: purifiers},
+	"purifier_set": {domain: "fan", is: purifiers,
+		call: oneOf([3]string{"speed", "set_percentage", "#percentage"}, [3]string{"mode", "set_preset_mode", "preset_mode"})},
+	"dehumidifier_on":  {domain: "humidifier", call: svc("turn_on"), is: dries},
+	"dehumidifier_off": {domain: "humidifier", call: svc("turn_off"), is: dries},
+	"dehumidifier_set": {domain: "humidifier", call: oneOf([3]string{"mode", "set_mode", "mode"}), is: dries},
+	"humidifier_on":    {domain: "humidifier", call: svc("turn_on"), is: humidifies},
+	"humidifier_off":   {domain: "humidifier", call: svc("turn_off"), is: humidifies},
+	"humidifier_set":   {domain: "humidifier", call: oneOf([3]string{"mode", "set_mode", "mode"}), is: humidifies},
+	"humidity_set":     {domain: "humidifier", call: num1("set_humidity", "humidity", "humidity", 1)},
+	"shade_open":       {domain: "cover", call: svc("open_cover"), is: shades},
+	"shade_close":      {domain: "cover", call: svc("close_cover"), is: shades},
+	"shade_set":        {domain: "cover", call: num1("set_cover_position", "position", "position", 1), is: shades},
+	"door_open":        {domain: "cover", call: svc("open_cover"), is: doors},
+	"door_shut":        {domain: "cover", call: svc("close_cover"), is: doors},
+	"water_on":         {domain: "water_heater", call: svc("turn_on")},
+	"water_off":        {domain: "water_heater", call: svc("turn_off")},
+	"water_set": {domain: "water_heater",
+		call: oneOf([3]string{"temperature", "set_temperature", "#temperature"}, [3]string{"mode", "set_operation_mode", "operation_mode"})},
+	"scent_on":  {domain: "switch", call: svc("turn_on"), is: diffusers},
+	"scent_off": {domain: "switch", call: svc("turn_off"), is: diffusers},
+	"scent_set": {domain: "number", is: diffusers, // a diffuser's setting is its own entity: "<device> Intensity"
+		call: func(a map[string]any) (string, map[string]any, string) {
+			for _, k := range []string{"intensity", "interval"} {
+				if v, ok := jx.Num(a, k); ok {
+					return "set_value", obj("value", v), ""
+				}
 			}
-			return nil, "dehumidifier_set: mode"
+			return "", nil, "scent_set: intensity or interval"
+		},
+		part: func(a map[string]any) string {
+			if _, ok := jx.Num(a, "intensity"); ok {
+				return "intensity"
+			}
+			return "interval"
 		}},
-	"humidity_set": {domain: "humidifier", service: "set_humidity", data: need("humidity", "humidity")},
-	"shade_open":   {domain: "cover", service: "open_cover", classes: shades, data: none},
-	"shade_close":  {domain: "cover", service: "close_cover", classes: shades, data: none},
-	"shade_set":    {domain: "cover", service: "set_cover_position", classes: shades, data: need("position", "position")},
-	"door_open":    {domain: "cover", service: "open_cover", classes: doors, data: none},
-	"door_shut":    {domain: "cover", service: "close_cover", classes: doors, data: none},
+	"media_play":   {domain: "media_player", call: svc("media_play"), hers: true},
+	"media_pause":  {domain: "media_player", call: svc("media_pause"), hers: true},
+	"media_resume": {domain: "media_player", call: svc("media_play"), hers: true},
+	"media_stop":   {domain: "media_player", call: svc("media_stop"), hers: true},
+	"volume_set":   {domain: "media_player", call: num1("volume_set", "volume", "volume_level", 0.01), hers: true},
 }
 
 // climateSet: cooling_set and heating_set, one of mode, fan_speed, swing per call.
-func climateSet(a map[string]any) (service string, data map[string]any, why string) {
-	switch {
-	case strArg(a, "mode") != "":
-		return "set_hvac_mode", obj("hvac_mode", strArg(a, "mode")), ""
-	case strArg(a, "fan_speed") != "":
-		return "set_fan_mode", obj("fan_mode", strArg(a, "fan_speed")), ""
-	case strArg(a, "swing") != "":
-		return "set_swing_mode", obj("swing_mode", strArg(a, "swing")), ""
-	}
-	return "", nil, "one of mode, fan_speed, swing"
-}
+var climateSet = oneOf([3]string{"mode", "set_hvac_mode", "hvac_mode"}, [3]string{"fan_speed", "set_fan_mode", "fan_mode"},
+	[3]string{"swing", "set_swing_mode", "swing_mode"})
 
 // entityID: a well-formed entity id (domain.object_id), safe inside a template.
 func entityID(s string) bool {
@@ -160,30 +222,87 @@ func sliceSet(l []string) map[string]bool {
 	return m
 }
 
-// deviceClass: an entity's device_class ("" none).
-func (p *P) deviceClass(id string) (string, string) {
-	st, text := p.mcpCall("assist", "homeassistant__render_template",
-		obj("template", "{{ state_attr('"+id+"', 'device_class') or '' }}"))
-	if st != "done" {
-		return "", text
-	}
-	if v, err := jx.Decode([]byte(text)); err == nil {
-		if r, ok := jx.Obj(v)["result"]; ok {
-			s, _ := r.(string)
-			return strings.TrimSpace(s), ""
-		}
-	}
-	return strings.TrimSpace(text), ""
+// what: an entity's device class, its HVAC modes and its device's model, as Home Assistant has them.
+type what struct {
+	class string
+	modes []string
+	model string
 }
 
-// hersHas: entity id is one of her map's (a light or a unit her own cards act on).
+func (p *P) whatIs(id string) (what, string) {
+	st, text := p.mcpCall("assist", "homeassistant__render_template", obj("template",
+		"{{ {'c': state_attr('"+id+"', 'device_class') or '', 'h': state_attr('"+id+"', 'hvac_modes') or [], "+
+			"'m': device_attr(device_id('"+id+"'), 'model') or ''} | tojson }}"))
+	if st != "done" {
+		return what{}, text
+	}
+	v, err := jx.Decode([]byte(text))
+	if err != nil {
+		return what{}, "Home Assistant's template: " + err.Error()
+	}
+	inner := jx.Obj(v)
+	if r, ok := inner["result"].(string); ok { // the server's answer wraps the rendered text
+		if w, err := jx.Decode([]byte(r)); err == nil {
+			inner = jx.Obj(w)
+		}
+	}
+	w := what{class: jx.Str(inner, "c"), model: jx.Str(inner, "m")}
+	for _, m := range jx.Arr(inner["h"]) {
+		if s, ok := m.(string); ok {
+			w.modes = append(w.modes, s)
+		}
+	}
+	return w, ""
+}
+
+// fits: whether w is of kind k, and if not, the words why.
+func (k kind) fits(w what) (bool, string) {
+	has := func(l []string, s string) bool {
+		for _, x := range l {
+			if x == s {
+				return true
+			}
+		}
+		return false
+	}
+	words := func(l []string) bool {
+		m := strings.ToLower(w.model)
+		for _, x := range l {
+			if strings.Contains(m, x) {
+				return true
+			}
+		}
+		return false
+	}
+	switch {
+	case k.classes != nil && !has(k.classes, w.class):
+		c := w.class
+		if c == "" {
+			c = "none"
+		}
+		return false, "its device class is " + c + ", not " + strings.Join(k.classes, " or ")
+	case k.mode != "" && !has(w.modes, k.mode):
+		return false, "it has no " + k.mode + " mode"
+	case k.noMode != "" && has(w.modes, k.noMode):
+		return false, "it has a " + k.noMode + " mode: it is the other kind"
+	case k.model != nil && !words(k.model):
+		return false, "its device (" + w.model + ") is not a " + strings.Join(k.model, " or ")
+	case k.noModel != nil && words(k.noModel):
+		return false, "its device is a " + w.model
+	}
+	return true, ""
+}
+
+// hersHas: entity id is one of her map's (a light, a unit or a TV her own cards act on).
 func (p *P) hersHas(id string) bool {
 	if p.dev == nil {
 		return false
 	}
-	for _, e := range p.dev.lights {
-		if e == id {
-			return true
+	for _, m := range []map[string]string{p.dev.lights, p.dev.tvs} {
+		for _, e := range m {
+			if e == id {
+				return true
+			}
 		}
 	}
 	for _, pre := range p.dev.units {
@@ -216,14 +335,12 @@ func (p *P) deviceCall(a map[string]any) (string, string) {
 	if name == "" {
 		return "error", action + ": the device's name, as Home Assistant has it (look lists them)"
 	}
-	service, data, why := act.service, map[string]any(nil), ""
-	if act.data == nil {
-		service, data, why = climateSet(a)
-	} else {
-		data, why = act.data(a)
-	}
+	service, data, why := act.call(a)
 	if why != "" {
-		return "error", why
+		return "error", action + ": " + why
+	}
+	if act.part != nil {
+		name += " " + act.part(a)
 	}
 	id, why := p.findEntity(act.domain, name)
 	if why != "" {
@@ -232,20 +349,13 @@ func (p *P) deviceCall(a map[string]any) (string, string) {
 	if act.hers && p.hersHas(id) {
 		return "error", name + " is one of hers: her own home card does " + action + " on it, not this tool"
 	}
-	if act.classes != nil {
-		c, why := p.deviceClass(id)
+	if act.is.classes != nil || act.is.mode != "" || act.is.noMode != "" || act.is.model != nil || act.is.noModel != nil {
+		w, why := p.whatIs(id)
 		if why != "" {
 			return "error", why
 		}
-		in := false
-		for _, k := range act.classes {
-			in = in || k == c
-		}
-		if !in {
-			if c == "" {
-				c = "none"
-			}
-			return "error", name + " is a " + act.domain + " of class " + c + ", not one " + action + " is for (" + strings.Join(act.classes, ", ") + ")"
+		if ok, why := act.is.fits(w); !ok {
+			return "error", name + " is not one " + action + " is for: " + why
 		}
 	}
 	st, text := p.mcpCall("assist", "homeassistant__call_action",
