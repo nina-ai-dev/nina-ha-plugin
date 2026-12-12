@@ -10,9 +10,81 @@ import (
 	"testing"
 	"time"
 
+	sw "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/semworld"
 	"github.com/nina-ai-dev/nina-ha-plugin/glow"
 	"github.com/nina-ai-dev/nina-live/taste"
 )
+
+// prefs is a taste that also says which items were scored down, in order.
+type prefs struct {
+	taste.Client
+	mu   sync.Mutex
+	down []string
+}
+
+func (p *prefs) Prefer(id string, c sw.Context, delta float64) {
+	if delta < 0 {
+		p.mu.Lock()
+		p.down = append(p.down, id)
+		p.mu.Unlock()
+	}
+	p.Client.Prefer(id, c, delta)
+}
+
+// Two colours left one after the other, the second before the first one's unlearn has fired (her rules fire in any
+// order within a beat: turning the light off and the skip of the colour before it arrive together): each unlearn
+// scores its own colour, in the process's glow and in the module's. CONTROL: with one slot for "the colour just left"
+// the amber's unlearn scored the sunset and the sunset's scored nothing.
+func TestEachSkippedColourIsScoredByItsOwnUnlearn(t *testing.T) {
+	now := time.Date(2026, 12, 8, 20, 0, 0, 0, time.UTC)
+	clock := func() time.Time { return now }
+	rec := &prefs{Client: taste.NewMemory()}
+	old := &glow.Host{Taste: rec, Now: clock, Say: func(context.Context, []string) error { return nil }}
+	h := newHost(t, nil, nil, &now)
+	g := &Glow{T: h, Now: clock, Local: func(t time.Time) time.Time { return t }, Say: func([]string) {}}
+	both := func(name string) { old.OnEvent(name, nil, nil); g.OnEvent(name, nil, nil) }
+	beat := func(want string) {
+		t.Helper()
+		for who, lines := range map[string][]string{"the process's": old.Tick(nil), "the module's": g.Tick()} {
+			if !slicesHas(lines, want) {
+				t.Fatalf("CONTROL: %s glow did not tell %s: %q", who, want, lines)
+			}
+		}
+	}
+	old.Tick(nil)
+	g.Tick()
+	both("glow[O=amber]")
+	now = now.Add(time.Minute)
+	both("something[O=sunset]") // the amber is left within SkipWithin
+	now = now.Add(30 * time.Second)
+	beat("+skipped(amber)") // the beat: the amber's skip is told her rules ...
+	both("off[]")           // ... and in it the light is turned off before that skip's unlearn fires
+	both("unlearn[O=amber]")
+	beat("+skipped(sunset)")
+	both("unlearn[O=sunset]")
+	want := []string{"colour:bedroom:amber", "colour:bedroom:sunset"}
+	if !reflect.DeepEqual(rec.down, want) {
+		t.Fatalf("the process's glow scored down %q, the colours left were %q", rec.down, want)
+	}
+	var ours []string
+	for _, x := range h.tells() {
+		if id, ok := strings.CutPrefix(x, "prefer "); ok {
+			ours = append(ours, strings.TrimSuffix(id, " -1"))
+		}
+	}
+	if !reflect.DeepEqual(ours, want) {
+		t.Fatalf("the module's glow scored down %q, the colours left were %q", ours, want)
+	}
+}
+
+func slicesHas(xs []string, x string) bool {
+	for _, y := range xs {
+		if y == x {
+			return true
+		}
+	}
+	return false
+}
 
 // TestTheGlowAsTheProcesssHost: the module's glow and the process's (glow.Host) given the same events, beats and
 // clock say the same lines and send Alexa the same commands (the rules' scenarios themselves run on her core, in
