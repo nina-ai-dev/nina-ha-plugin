@@ -10,6 +10,6 @@ steps:
   - {say: "only her voice changes when the light is off", beat: true, rule: "her_off[M=calm]", going: {}}
   - {say: "last time's colour", ask: AGAIN, as: owner, answer: go, rule: "again[O=amber]", ends: done, going: {}}
   - {say: "show her mood on a light that follows her", world: ["+follows", "+her_mood(calm)", "+mood_pick(calm,warm)", "+runner_up(white)"]}
-  - {say: "the light follows her mood", beat: true, rule: "her_glow[M=calm,A=amber,O=warm]", going: {}}
-  - {say: "the person asks for another colour", ask: SOMETHING, as: owner, answer: go, rule: "something_else[A=warm,O=white]", ends: done, going: {}}
+  - {say: "the light follows her mood: her_glow names the colour wanted, the amber gives way and the warm takes over", beat: true, rule: "take_over[O=warm]", fired: ["her_glow[M=calm,O=warm]", "give_way[A=amber]", "take_over[O=warm]"], going: {}}
+  - {say: "the person asks for another colour", ask: SOMETHING, as: owner, answer: go, rule: "something_else[O=white]", fired: ["something_else[O=white]", "give_way[A=warm]", "take_over[O=white]"], ends: done, going: {}}
   - {say: "mood expression is a mild deed of its own", tell: ["idea(tune,mood)"], says: ["propose(tune,mood)"], going: {}}

@@ -30,23 +30,23 @@ pred chosen : home.
 
 stage serve {
   %% The bedroom light goes {O}.
-  glow [dyn] : cmd_glow(O) * idle -o active(O) * engage(O) * ok.
+  glow [dyn] : cmd_glow(O) * idle -o active(O) * on * engage(O) * ok.
   %% The bedroom light changes to {O}.
-  reglow [dyn] : cmd_glow(O) * active(A) -o active(O) * engage(O) * ok.
+  reglow [dyn] : cmd_glow(O) * on -o changing * next_on(O) * engage(O) * ok.
   %% For a {M} mood: {O}.
-  mood_glow_on [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * engage(O) * moody(M).
+  mood_glow_on [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * on * engage(O) * moody(M).
   %% The mood turns {M}: {O}.
-  mood_glow_change [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * active(A) * $mood_pick(M, O) -o moodseen(M) * active(O) * engage(O) * moody(M).
+  mood_glow_change [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * on * $mood_pick(M, O) -o moodseen(M) * changing * next_on(O) * engage(O) * moody(M).
   %% My mood turns {M}, and the light with it: {O}.
-  her_glow [dyn] : her_mood(M) * active(A) * $follows * $mood_pick(M, O) -o active(O) * engage(O) * moody(M).
+  her_glow [dyn] : her_mood(M) * on * $follows * $mood_pick(M, O) -o changing * next_on(O) * engage(O) * moody(M).
   %% You chose this light: my mood stays in my voice.
-  her_yours [dyn] : her_mood(M) * $active(A) * $chosen -o ().
+  her_yours [dyn] : her_mood(M) * $active(A) * $on * $chosen -o ().
   %% The light is off: my mood stays in my voice.
   her_off [dyn] : her_mood(M) * $idle -o ().
   %% Brighter.
-  up [dyn] : cmd_brighter * $active(O) -o brighter * ok.
+  up [dyn] : cmd_brighter * $active(O) * $on -o brighter * ok.
   %% Dimmer.
-  down [dyn] : cmd_dimmer * $active(O) -o dimmer * ok.
+  down [dyn] : cmd_dimmer * $active(O) * $on -o dimmer * ok.
   %% The bedroom light is off.
   up_off [dyn] : cmd_brighter * $idle -o no.
   %% The bedroom light is off.
