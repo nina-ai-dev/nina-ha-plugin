@@ -20,6 +20,7 @@ own:
 # What its ports measure. cold and warm are two thresholds on one temperature: when neither is true, that alone is no
 # reading that the room is fair. Its unit_on is no measure of a quality.
 observes:
+  present: {quality: presence, sphere: here, level: high}   # the lights' until step 7 (HOME-MODEL.md §10)
   cold:  {quality: temperature, sphere: here, level: low}
   warm:  {quality: temperature, sphere: here, level: high}
   humid: {quality: humidity, sphere: here, level: high}

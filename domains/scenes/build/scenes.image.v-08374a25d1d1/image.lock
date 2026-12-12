@@ -1,0 +1,41 @@
+{
+  "members": {
+    "scenes": {
+      "bundle": "b282e5624e1b",
+      "source": "31e80c82412f9c936977d78dad4bda9417a533e79709d538e8cee15a69bb1d32",
+      "program": "a9d6ccebc96e1ca2dcdd932b6b41abb8355428e6fa9ac40013da9e89c1d9a10e",
+      "host": "manifest",
+      "dir": {
+        "place": "dir",
+        "path": "/home/axadmin/repo/r4t/s7/nina-live/catalog/domains/scenes"
+      },
+      "served": "/home/axadmin/repo/r4t/s7/nina-live/catalog/domains/scenes/scenes.llp",
+      "includes": [
+        {
+          "name": "../shared/home_world.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/s7/nina-live/catalog/domains/scenes/../shared/home_world.llp",
+          "key": "b5204a03a505f868bab318ede3037f6dd284d2e022d96f2e0e4936a4e8d2697f"
+        },
+        {
+          "name": "home_map.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/s7/nina-live/catalog/domains/scenes/../shared/home_map.llp",
+          "key": "7efbc6460b9b2c66abbcfa29a9bbf45e43d126d46d601599d862e2b9c4e52296"
+        },
+        {
+          "name": "../iface/home.llp",
+          "place": "dir",
+          "path": "/home/axadmin/repo/r4t/s7/nina-live/catalog/domains/scenes/../iface/home.llp",
+          "key": "63e9a9f8b9b58537d75f23b7c5933298ece06e85d12c7a865dd0f490de61a096"
+        }
+      ]
+    }
+  },
+  "places": {
+    "root": "/home/axadmin/repo/r4t/s7/nina-live/catalog/domains/scenes",
+    "std": "/home/axadmin/repo/r4t/metis-lang-abi4/iface",
+    "home": null
+  },
+  "image": "08374a25d1d1bccb277dc35d1a50cb0a820cdc7cc9a2039e74fcb9366723dbc8"
+}

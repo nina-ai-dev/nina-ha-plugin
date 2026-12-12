@@ -44,6 +44,12 @@ pred noted(room) : home.
 pred cold_b(room) : home.
 pred warm_b(room) : home.
 pred humid_b(room) : home.
+% presence as the semantic world believes it (the world's port `present`: sure on a sensor's "someone", then decaying
+% while it says "nobody"): no rule here reads it yet; her host reads it as the ontology's presence (nina-narratives
+% ontology/provides.yaml, carriers), the lights' until they became the home's devices (HOME-MODEL.md §10 step 7)
+pred present_b(room) : home.
+type presence_level {nobody maybe_someone someone}.
+pred presence(presence_level, room) : home.
 type chill_level {not_cold maybe_cold cold}.
 pred chill(chill_level, room) : home.
 type heat_level {not_warm maybe_warm warm}.
