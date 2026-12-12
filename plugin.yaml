@@ -3,6 +3,7 @@
 # where it lives.
 name: home-assistant
 kind: full                      # knowledge | endpoints | full
+category: management/devices
 version: 0.5.3
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
 domains: [lights, air, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
