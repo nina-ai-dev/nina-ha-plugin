@@ -220,6 +220,7 @@ type fakeHost struct {
 	logs    []string
 	mcp     []string // "URL TOOL\nheaders\n\nargs"
 	mcpText string
+	mcpBy   map[string]string // a tool's own answer (by its name), else mcpText
 	taste   *taste.Memory
 }
 
@@ -330,6 +331,10 @@ func (h *fakeHost) MCP(req, out []byte) (int, error) {
 	h.mu.Lock()
 	h.mcp = append(h.mcp, string(req))
 	text := h.mcpText
+	head, _, _ := strings.Cut(string(req), "\n")
+	if _, tool, ok := strings.Cut(head, " "); ok && h.mcpBy[tool] != "" {
+		text = h.mcpBy[tool]
+	}
 	h.mu.Unlock()
 	return copy(out, text), nil
 }

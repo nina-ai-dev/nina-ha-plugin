@@ -13,6 +13,8 @@ import (
 //	ha_find        what exists: entities, automations, scripts, scenes, by words
 //	ha_automation  routines: list, get an automation, and its last runs; writing one is refused until a rule gates it
 //	ha_diagnose    diagnostics: the system log, an entity's history
+//	ha_device      Home Assistant's devices her own domains do not cover, each change judged by her rules
+//	               (devices.go; UNVALIDATED, 2026-12-12, for HomeBench)
 //
 // Their backends: Home Assistant's own MCP server (assist: assist_mcp, default <url>/api/mcp, with its token) and
 // ha-mcp (config: config_mcp, no token; none: ha_find and ha_automation say so).
@@ -120,6 +122,8 @@ func (p *P) taskCall(name string, a map[string]any) (string, string) {
 			return p.mcpCall("assist", "history__get_history", obj("entity_ids", ids, "start_time", start))
 		}
 		return "error", "what: log or history"
+	case "ha_device":
+		return p.deviceCall(a)
 	}
 	return "error", "no tool " + name
 }

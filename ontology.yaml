@@ -12,6 +12,40 @@ tools:
   # list, get, runs: reads (a value not listed is a read). Writing is refused by the tool today; were it allowed,
   # these are its deeds.
   ha_automation: {class: automation_definition, by: action, deeds: {set: install, remove: retire}}
+  # Home Assistant's devices her own domains do not cover (hamod/devices.go; UNVALIDATED, 2026-12-12, for HomeBench:
+  # not on Pascal, where Home Assistant brings no devices). Each action is a row of ontology/meaning/BRIDGES.md (Matter
+  # clusters and Google Home traits → her deed on her class; the class is the device's function, SAREF's): on/off are
+  # begin/end of the function, a setting is set, a room's target (temperature, humidity) is set of climate, a garage
+  # door opens and shuts as a door. look is a read. The module checks each action's entity is of its own domain and
+  # device class, so the deed named here is the one done. Left out, no class of hers yet (proposed, for approval):
+  # a humidifier on/off and its mode (humidifying), an air purifier's mode (purifying), aromatherapy (scenting), a
+  # water heater (water heating), the trash (no function), media players (no TV here: the maintainer, 2026-12-10).
+  ha_device:
+    class: function
+    by: action
+    deeds:
+      light_on: {deed: begin, class: lighting}
+      light_off: {deed: end, class: lighting}
+      light_set: {deed: set, class: lighting}
+      cooling_on: {deed: begin, class: cooling}
+      cooling_off: {deed: end, class: cooling}
+      cooling_set: {deed: set, class: cooling}
+      heating_on: {deed: begin, class: heating}
+      heating_off: {deed: end, class: heating}
+      heating_set: {deed: set, class: heating}
+      temperature_set: {deed: set, class: climate}
+      fan_on: {deed: begin, class: airing}
+      fan_off: {deed: end, class: airing}
+      fan_set: {deed: set, class: airing}
+      dehumidifier_on: {deed: begin, class: dehumidifying}
+      dehumidifier_off: {deed: end, class: dehumidifying}
+      dehumidifier_set: {deed: set, class: dehumidifying}
+      humidity_set: {deed: set, class: climate}
+      shade_open: {deed: begin, class: shading}
+      shade_close: {deed: end, class: shading}
+      shade_set: {deed: set, class: shading}
+      door_open: {deed: open, class: door}
+      door_shut: {deed: shut, class: door}
 readings:
   temperature: {quality: temperature, sphere: here}   # as comfort observes them (domains/comfort/bridge.yaml)
   humidity: {quality: humidity, sphere: here}
