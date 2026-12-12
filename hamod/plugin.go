@@ -93,6 +93,7 @@ type P struct {
 	// its own self-check (health.go): its link as Home Assistant's answers say, as Nina was last told, when to ask
 	// her again; since when Home Assistant has not answered; its plain question (under way, next due)
 	link, toldLink                health
+	unsetRefused                  bool // she refused the link value unset (an older Nina): not told again (health.go)
 	tellAfter, lostSince, checkAt time.Time
 	checking                      bool
 }

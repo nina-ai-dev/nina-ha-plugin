@@ -20,10 +20,13 @@ import (
 //     failure is not said, the question is asked again thirty seconds on, and only a failure then is. A restart of
 //     Home Assistant that is back within half a minute is not news to the person. A 500 is Home Assistant answering
 //     (a service that failed): reached;
-//   - unsigned: its address and token are not set on her Settings.
+//   - unset: its token is not set on her Settings: not set up. Nothing failed: no news to the person, its devices
+//     away, her world's line "not set up yet" (nina-controller, 2026-12-12: "a plugin never set up is not 'no longer
+//     signed in'"; nina-live core/pluginhealth.go). It has no unsigned: a token is given, not signed in with, and
+//     one Home Assistant no longer takes is refused.
 //
 // Nina is told when it changes, and once after its start when it is known. Her world then puts its devices down and
-// says why, her rules get plugin(home-assistant, K), the person is told once each way.
+// says why, her rules get plugin(home-assistant, K), the person is told once each way (of unset, nothing).
 type health struct{ link, why, fix string }
 
 const (
@@ -107,7 +110,7 @@ func (p *P) check() {
 func (p *P) healthTick(now time.Time) {
 	if p.cfg.Token == "" {
 		if p.link.link == "" {
-			p.link = health{"unsigned", "Home Assistant's address and token are not set", fixSet}
+			p.link = health{"unset", "Home Assistant's address and token are not set", fixSet}
 		}
 	} else if !p.checking && !now.Before(p.checkAt) {
 		p.check()
@@ -117,14 +120,23 @@ func (p *P) healthTick(now time.Time) {
 
 // tellHealth tells Nina its link when it is not what she was last told. A call before she runs (her home's plugin is
 // started before her) is refused with "tell again": asked at the next tick. Any other refusal (a Nina from before
-// plugin_health) is logged once and asked again a minute on.
+// plugin_health) is logged once and asked again a minute on; of unset, not asked again at all (unsetRefused).
 func (p *P) tellHealth() {
 	now := p.now()
-	if p.link.link == "" || p.link == p.toldLink || now.Before(p.tellAfter) {
+	if p.link.link == "" || p.link == p.toldLink || now.Before(p.tellAfter) || p.link.link == "unset" && p.unsetRefused {
 		return
 	}
 	if err := p.H.Tell("plugin_health", jx.Marshal(obj("link", p.link.link, "why", p.link.why, "fix", p.link.fix))); err != nil {
 		if strings.Contains(err.Error(), "tell again") {
+			return
+		}
+		if p.link.link == "unset" {
+			// a Nina from before the value (she answers: link "unset": well, unsigned, unreachable or refused), or
+			// from before plugin_health: she is told nothing of it, as before this plugin told its state, and never
+			// "unsigned" in its place (nothing was refused, nothing ended: she would tell the person it is "no
+			// longer signed in"). She is the same Nina until this module starts again with her: not asked again.
+			p.unsetRefused = true
+			p.logf("nina-ha: not set up, and she does not take that word yet (an older Nina): not told (", err.Error(), ")")
 			return
 		}
 		if p.tellAfter.IsZero() {

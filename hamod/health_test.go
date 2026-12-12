@@ -192,10 +192,9 @@ func TestASocketDroppedAndBackAtOnceIsNoNews(t *testing.T) {
 	wantHealth(t, h, "a socket dropped and back", "well")
 }
 
-// Its address and token not set on her Settings is unsigned, with where to give them. A Nina who is starting refuses
-// its word ("tell again"): told at its next ticks until she takes it, once. CONTROL: a Nina from before plugin_health
-// (another refusal) is asked again a minute on, not every second, and her log gets one line.
-func TestNotSetIsToldUnsignedAndAgainUntilSheTakesIt(t *testing.T) {
+// Its token not set on her Settings is unset (not set up: no news to the person), with where to give it. A Nina who
+// is starting refuses its word ("tell again"): told at its next ticks until she takes it, once.
+func TestNotSetIsToldUnsetAndAgainUntilSheTakesIt(t *testing.T) {
 	now := clock()
 	h := newHost(t, nil, map[string]any{"url": "http://ha:8123"}, now)
 	h.refuse = true
@@ -207,38 +206,93 @@ func TestNotSetIsToldUnsignedAndAgainUntilSheTakesIt(t *testing.T) {
 	h.refuse = false
 	later(p, h, now, time.Second)
 	later(p, h, now, time.Second)
-	hs := wantHealth(t, h, "its address and token not set", "unsigned")
+	hs := wantHealth(t, h, "its address and token not set", "unset")
 	if hs[0].Why != "Home Assistant's address and token are not set" || hs[0].Fix != fixSet {
 		t.Errorf("its words: %+v", hs[0])
 	}
-
-	old := &olderNina{fakeHost: newHost(t, nil, map[string]any{"url": "http://ha:8123"}, now)}
-	q := New(old)
-	q.Now = func() time.Time { return *now }
-	for i := 0; i < 50; i++ {
-		*now = now.Add(time.Second)
-		q.Tick(*now)
-	}
-	if old.asked != 1 || len(old.logs) != 1 {
-		t.Errorf("CONTROL: an older Nina asked %d times in 50 s, logged %q", old.asked, old.logs)
-	}
-	*now = now.Add(15 * time.Second)
-	q.Tick(*now)
-	if old.asked != 2 || len(old.logs) != 1 {
-		t.Errorf("CONTROL: a minute on asked %d times, logged %q", old.asked, old.logs)
-	}
+	later(p, h, now, 10*time.Minute)
+	wantHealth(t, h, "CONTROL: unset told again")
 }
 
-// olderNina has no plugin_health among her actions.
+// A Nina from before the link value unset refuses it (400), and one from before plugin_health refuses the action:
+// she is told nothing of a plugin not set up, asked once and not again, her log gets one line, and "unsigned" is
+// never told in its place (she would tell the person the plugin is no longer signed in, of one never set up).
+// CONTROLS: a refusal of another value (a token Home Assistant refuses, to a Nina from before plugin_health) is
+// asked again a minute on, not every second, with one line in her log; a Nina from before the value takes the others.
+func TestAnOlderNinaIsNotToldUnsetAndNeverUnsignedInItsPlace(t *testing.T) {
+	now := clock()
+	for _, beforeHealth := range []bool{false, true} {
+		old := &olderNina{fakeHost: newHost(t, nil, map[string]any{"url": "http://ha:8123"}, now), unsetOnly: !beforeHealth}
+		q := New(old)
+		q.Now = func() time.Time { return *now }
+		for i := 0; i < 600; i++ { // ten minutes of her ticks
+			*now = now.Add(time.Second)
+			q.Tick(*now)
+		}
+		if strings.Join(old.links, ",") != "unset" || len(old.logs) != 1 {
+			t.Errorf("an older Nina (before plugin_health: %v) was asked %v in ten minutes, her log %q", beforeHealth, old.links, old.logs)
+		}
+		if hs := healthTold(old.fakeHost); len(hs) != 0 {
+			t.Errorf("an older Nina took %+v", hs)
+		}
+	}
+
+	f := newFakeHA(t)
+	old := &olderNina{fakeHost: newHost(t, f, nil, now)}
+	f.set(func(f *fakeHA) { f.token = "another" }) // a token Home Assistant refuses
+	q := New(old)
+	q.Now = func() time.Time { return *now }
+	tick := func(d time.Duration) {
+		*now = now.Add(d)
+		q.Tick(*now)
+		old.drain(q)
+	}
+	for i := 0; i < 50; i++ {
+		tick(time.Second)
+	}
+	notTold := 0
+	for _, l := range old.logs {
+		if strings.Contains(l, "its state not told") {
+			notTold++
+		}
+	}
+	if strings.Join(old.links, ",") != "refused" || notTold != 1 {
+		t.Fatalf("CONTROL: a Nina from before plugin_health was asked %v in 50 s, her log %q", old.links, old.logs)
+	}
+	tick(15 * time.Second)
+	if strings.Join(old.links, ",") != "refused,refused" {
+		t.Errorf("CONTROL: a minute on she was asked %v", old.links)
+	}
+
+	g := newFakeHA(t)
+	mid := &olderNina{fakeHost: newHost(t, g, nil, now), unsetOnly: true}
+	r := New(mid)
+	r.Now = func() time.Time { return *now }
+	*now = now.Add(time.Second)
+	r.Tick(*now)
+	mid.drain(r)
+	wantHealth(t, mid.fakeHost, "CONTROL: a Nina from before the value unset takes well", "well")
+}
+
+// olderNina has no plugin_health among her actions; with unsetOnly she has it but not its link value unset (her
+// main's words at 44a9279).
 type olderNina struct {
 	*fakeHost
-	asked int
+	unsetOnly bool
+	links     []string // the link of every plugin_health she was asked to take
 }
 
 func (o *olderNina) Tell(action string, arg []byte) error {
 	if action == "plugin_health" {
-		o.asked++
-		return errNoAction
+		var a said
+		json.Unmarshal(arg, &a)
+		o.links = append(o.links, a.Link)
+		if !o.unsetOnly {
+			return errNoAction
+		}
+		if a.Link == "unset" {
+			return errors.New(`plugin_health: link "unset": well, unsigned, unreachable or refused`)
+		}
 	}
 	return o.fakeHost.Tell(action, arg)
 }

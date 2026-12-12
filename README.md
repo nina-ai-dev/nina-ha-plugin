@@ -42,10 +42,11 @@ readings' websocket (`auth_ok`, `auth_invalid`, a lost connection), each REST ca
 | `well` | Home Assistant answered and took the token (a 500 from a failing service is an answer too) | |
 | `refused` | Home Assistant refuses the token: the websocket's `auth_invalid`, or 401/403 to the plain question. A 401 to one call alone is checked by the plain question first | a new long-lived access token, given on her Settings, Home Assistant |
 | `unreachable` | no answer (the network, or 502/503/504) for half a minute: the first failure is not said, the question is asked again thirty seconds on | check that Home Assistant runs and is on the network |
-| `unsigned` | its address and token are not set | give them on her Settings, Home Assistant |
+| `unset` | its token is not set: not set up. Nothing failed: the person is told nothing, its devices are away, its card says "not set up yet" | give its address and a token on her Settings, Home Assistant |
 
-When Home Assistant takes the token again, the readings' socket a refused token stopped is opened again. Tests:
-`hamod/health_test.go`, over the fake Home Assistant (no real token).
+When Home Assistant takes the token again, the readings' socket a refused token stopped is opened again. A Nina from
+before the value `unset` (she refuses it) is told nothing of a plugin not set up, asked once, and never `unsigned`
+in its place. Tests: `hamod/health_test.go`, over the fake Home Assistant (no real token).
 
 ## Her hush (other players)
 

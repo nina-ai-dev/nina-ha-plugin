@@ -126,6 +126,10 @@ class NinaHomeControlCard extends HTMLElement {
       const f = Object.fromEntries((set.fields || []).map((x) => [x.key, x]));
       q(".url").value = f.url?.value || ""; q(".url").placeholder = f.url?.default || "http://homeassistant.local:8123";
       q(".tset").textContent = f.token?.set ? "set" : "not set";
+      // no token yet: the plugin is not set up (its link unset: no fault, no news to the person), said here in its words
+      const unset = "not set up yet: give Home Assistant's address and a long-lived access token here, then Save and Test";
+      if (!f.token?.set && !q(".msg").textContent) q(".msg").textContent = unset;
+      else if (f.token?.set && q(".msg").textContent === unset) q(".msg").textContent = "";
       q(".token").placeholder = f.token?.set ? "kept: type to replace" : "paste it here (made in Home Assistant: your profile, Security)";
     }
     const home = market?.home;
