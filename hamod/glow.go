@@ -31,7 +31,8 @@ type Glow struct {
 	asserted   map[string]bool
 	fav, alt   string
 	last       map[string]string
-	cur, left  *current
+	cur        *current
+	left       []*current // the colours left within SkipWithin, each until its own unlearn (takeLeft)
 	pend       []string
 	led        bool // the light on follows a mood (hers, or the home's), not the person's own choice
 	bright     int
@@ -324,11 +325,23 @@ func (h *Glow) OnEvent(name string, args []string, payload map[string]any) {
 			h.prefer(h.cur.p.id(), h.Mood, 1)
 		}
 	case "unlearn":
-		if h.left != nil {
-			h.prefer(h.left.p.id(), h.Mood, -1)
-			h.left = nil
+		if x := h.takeLeft(o); x != nil {
+			h.prefer(x.p.id(), h.Mood, -1)
 		}
 	}
+}
+
+// takeLeft: the colour left that this unlearn is about, the oldest of its offer. Not simply the last one left: her rules
+// fire in any order within a beat, so the next colour may be left before the unlearn of the one before has fired,
+// and that unlearn would have scored the wrong colour and left the other unscored (the enumeration audit, 2026-12-12).
+func (h *Glow) takeLeft(offer string) *current {
+	for i, x := range h.left {
+		if offer == "" || x.p.Offer == offer {
+			h.left = append(h.left[:i:i], h.left[i+1:]...)
+			return x
+		}
+	}
+	return nil
 }
 
 // show: the light in the offer's colour.
@@ -351,7 +364,9 @@ func (h *Glow) leaving() {
 		skip = 2 * time.Minute
 	}
 	if h.cur != nil && h.now().Sub(h.cur.at) < skip {
-		h.left = h.cur
+		if h.left = append(h.left, h.cur); len(h.left) > 8 { // each goes with its unlearn; with no rules running few are kept
+			h.left = h.left[1:]
+		}
 		h.pend = append(h.pend, "+skipped("+h.cur.p.Offer+")")
 	}
 }

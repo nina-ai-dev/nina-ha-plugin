@@ -3,7 +3,7 @@
 # where it lives.
 name: home-assistant
 kind: full                      # knowledge | endpoints | full
-version: 0.5.3
+version: 0.5.4
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
 domains: [lights, air, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
