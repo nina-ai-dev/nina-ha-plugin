@@ -20,6 +20,7 @@ import (
 
 // Registries is what Home Assistant's websocket lists (config/{area,device,entity}_registry/list, get_states).
 type Registries struct {
+	Floors   []Floor // config/floor_registry/list (none from a Home Assistant before 2024.4)
 	Areas    []Area
 	Devices  []Device
 	Entities []Entity
@@ -30,6 +31,7 @@ type Area struct {
 	ID      string   `json:"area_id"`
 	Name    string   `json:"name"`
 	Aliases []string `json:"aliases"`
+	Floor   string   `json:"floor_id"`
 }
 
 type Device struct {
@@ -50,6 +52,10 @@ type Entity struct {
 	Disabled string `json:"disabled_by"`
 	Hidden   string `json:"hidden_by"`
 	Category string `json:"entity_category"`
+	// UID: its registry entry's id (stays when the entity is renamed); HasEntityName: its name is its device's and
+	// its own (the world's discovery)
+	UID           string `json:"id"`
+	HasEntityName bool   `json:"has_entity_name"`
 }
 
 type State struct {

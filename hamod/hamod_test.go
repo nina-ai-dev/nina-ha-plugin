@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -151,8 +152,13 @@ func TestFollowFeedsTheWorld(t *testing.T) {
 	*now = now.Add(time.Second)
 	p.Tick(*now)
 	h.pump(p, 200*time.Millisecond)
-	if got := readings(h.tells()); len(got) != 3 || got[2] != "ha_state location.home=Home" {
+	tl := h.tells()
+	if got := readings(tl); len(got) != 3 || got[2] != "ha_state location.home=Home" {
 		t.Fatalf("again: %q", got)
+	}
+	// back after a loss (Home Assistant restarted): she is asked to discover the home again, once
+	if n := len(slices.DeleteFunc(tl, func(s string) bool { return !strings.HasPrefix(s, "home_rediscover ") })); n != 1 {
+		t.Fatalf("a rediscovery asked %d times when it was back", n)
 	}
 	// the raw state passed on as Home Assistant wrote it
 	f.mu.Lock()

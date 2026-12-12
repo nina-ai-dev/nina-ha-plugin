@@ -209,13 +209,25 @@ func (p *P) registries(c Config) (discover.Registries, error) {
 	}
 	res, err := s.ask([]any{"type", "config/area_registry/list"}, []any{"type", "config/device_registry/list"},
 		[]any{"type", "config/entity_registry/list"})
+	var fl []any
+	if err == nil { // floors: none from a Home Assistant before 2024.4 (its refusal is no floors, not a failed discovery)
+		if f, ferr := s.ask([]any{"type", "config/floor_registry/list"}); ferr == nil {
+			fl = f
+		}
+	}
 	s.close()
 	if err != nil {
 		return reg, err
 	}
+	if len(fl) == 1 {
+		for _, x := range jx.Arr(fl[0]) {
+			f := jx.Obj(x)
+			reg.Floors = append(reg.Floors, discover.Floor{ID: str(f, "floor_id"), Name: str(f, "name"), Aliases: jx.StrList(f, "aliases")})
+		}
+	}
 	for _, x := range jx.Arr(res[0]) {
 		a := jx.Obj(x)
-		reg.Areas = append(reg.Areas, discover.Area{ID: str(a, "area_id"), Name: str(a, "name"), Aliases: jx.StrList(a, "aliases")})
+		reg.Areas = append(reg.Areas, discover.Area{ID: str(a, "area_id"), Name: str(a, "name"), Aliases: jx.StrList(a, "aliases"), Floor: str(a, "floor_id")})
 	}
 	for _, x := range jx.Arr(res[1]) {
 		d := jx.Obj(x)
@@ -226,7 +238,7 @@ func (p *P) registries(c Config) (discover.Registries, error) {
 		e := jx.Obj(x)
 		reg.Entities = append(reg.Entities, discover.Entity{ID: str(e, "entity_id"), Device: str(e, "device_id"), Area: str(e, "area_id"),
 			Name: str(e, "name"), Original: str(e, "original_name"), Platform: str(e, "platform"), Disabled: str(e, "disabled_by"),
-			Hidden: str(e, "hidden_by"), Category: str(e, "entity_category")})
+			Hidden: str(e, "hidden_by"), Category: str(e, "entity_category"), UID: str(e, "id"), HasEntityName: hasName(e)})
 	}
 	b, err := p.rest(c, "GET", "/api/states", nil)
 	if err != nil {

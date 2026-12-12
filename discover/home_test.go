@@ -1,0 +1,117 @@
+package discover
+
+import (
+	"encoding/json"
+	"os"
+	"reflect"
+	"testing"
+)
+
+// The reference houses (made up: nina-narratives sitl/homeloop/homes/{house,flat}.yaml, through its fake Home
+// Assistant): what this plugin tells the world is what the closed loop's stand-in (sitl/homeloop/discover.py) tells.
+func TestTheHomeIsTheReferenceDiscoverys(t *testing.T) {
+	for _, h := range []string{"house", "flat"} {
+		t.Run(h, func(t *testing.T) {
+			var raw struct {
+				Floors   []Floor
+				Areas    []Area
+				Devices  []Device
+				Entities []Entity
+				States   []State
+			}
+			b, err := os.ReadFile("testdata/world/" + h + ".registries.json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := json.Unmarshal(b, &raw); err != nil {
+				t.Fatal(err)
+			}
+			got := HomeOf(Registries{Floors: raw.Floors, Areas: raw.Areas, Devices: raw.Devices, Entities: raw.Entities, States: raw.States})
+			var want struct {
+				Home       map[string]any
+				Unmodelled []map[string]string
+				Reads      []string
+			}
+			b, _ = os.ReadFile("testdata/world/" + h + ".home.json")
+			if err := json.Unmarshal(b, &want); err != nil {
+				t.Fatal(err)
+			}
+			delete(want.Home, "source") // hers to give: the provider's name in her configuration
+			norm := func(v any) any {
+				var out any
+				b, _ := json.Marshal(v)
+				json.Unmarshal(b, &out)
+				return out
+			}
+			gh, wh := norm(got.Home).(map[string]any), norm(want.Home).(map[string]any)
+			for _, k := range []string{"floors", "rooms"} {
+				if !reflect.DeepEqual(gh[k], wh[k]) {
+					t.Errorf("%s:\n got %v\nwant %v", k, gh[k], wh[k])
+				}
+			}
+			gd, wd := gh["devices"].([]any), wh["devices"].([]any)
+			if len(gd) != len(wd) {
+				t.Fatalf("%d devices, want %d", len(gd), len(wd))
+			}
+			for i := range wd {
+				if !reflect.DeepEqual(gd[i], wd[i]) {
+					t.Errorf("device %d:\n got %v\nwant %v", i, gd[i], wd[i])
+				}
+			}
+			gu := []map[string]string{}
+			for _, u := range got.Unmodelled {
+				gu = append(gu, map[string]string{"entity": u.Entity, "why": u.Why})
+			}
+			if want.Unmodelled == nil {
+				want.Unmodelled = []map[string]string{}
+			}
+			if !reflect.DeepEqual(gu, want.Unmodelled) {
+				t.Errorf("unmodelled %v, want %v", gu, want.Unmodelled)
+			}
+			if r := got.Reads(); !reflect.DeepEqual(r, want.Reads) {
+				t.Errorf("reads %v, want %v", r, want.Reads)
+			}
+		})
+	}
+}
+
+// An order carried as Home Assistant's action, each checked against the entity's own bounds and options.
+func TestAnOrderIsCarriedByTheEntitysOwnService(t *testing.T) {
+	lo, hi := 7.0, 35.0
+	th := Thing{Domain: "climate", Kind: "climate", Levels: map[string]Level{"temperature": {Service: "climate.set_temperature", Field: "temperature", Min: &lo, Max: &hi}},
+		Modes: map[string]Mode{"hvac_mode": {Service: "climate.set_hvac_mode", Field: "hvac_mode", Options: []string{"off", "heat"}}}}
+	for _, c := range []struct {
+		t                     Thing
+		act, e, what, value   string
+		attrs                 map[string]any
+		service, field, error string
+	}{
+		{Thing{}, "turn_on", "light.k", "", "", nil, "light.turn_on", "", ""},
+		{Thing{}, "stop", "cover.k", "", "", nil, "cover.stop_cover", "", ""},
+		{Thing{}, "stop", "media_player.tv", "", "", nil, "media_player.media_stop", "", ""},
+		{Thing{}, "stop", "light.k", "", "", nil, "", "", "stop is not light's"},
+		{Thing{}, "shut", "cover.garage", "", "", nil, "cover.close_cover", "", ""},
+		{th, "set", "climate.hall", "temperature", "21.5", nil, "climate.set_temperature", "temperature", ""},
+		{th, "set", "climate.hall", "temperature", "40", nil, "", "", "temperature is between 7 and 35"},
+		{th, "set", "climate.hall", "hvac_mode", "cool", nil, "", "", "hvac_mode is one of off, heat"},
+		{th, "set", "climate.hall", "swing", "on", nil, "", "", "climate.hall has no swing"},
+		{Thing{Kind: "setting"}, "set", "number.fan_speed", "value", "3", map[string]any{"min": 1.0, "max": 5.0}, "number.set_value", "value", ""},
+		{Thing{Kind: "setting"}, "set", "select.mode", "value", "eco", map[string]any{"options": []any{"eco", "boost"}}, "select.select_option", "option", ""},
+	} {
+		s, data, why := Carry(c.t, c.act, c.e, c.what, c.value, c.attrs)
+		if s != c.service || why != c.error || (c.field != "" && data[c.field] == nil) {
+			t.Errorf("%s %s %s=%s: %q %v %q", c.act, c.e, c.what, c.value, s, data, why)
+		}
+	}
+}
+
+// A light's state goes to the world with its brightness as the level's own unit, a percentage.
+func TestALightsBrightnessIsToldAsAPercentage(t *testing.T) {
+	st := Told(map[string]any{"entity_id": "light.k", "state": "on", "attributes": map[string]any{"brightness": 128.0, "friendly_name": "K"}})
+	if a := st["attributes"].(map[string]any); a["brightness_pct"] != 50.0 || a["brightness"] != 128.0 {
+		t.Fatalf("%v", st)
+	}
+	if Told(map[string]any{"entity_id": "switch.k", "state": "on", "attributes": map[string]any{"friendly_name": "K"}}) != nil {
+		t.Fatal("a state with nothing to tell otherwise is told as it is")
+	}
+}

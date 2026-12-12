@@ -1,0 +1,118 @@
+{
+ "areas": [
+  {
+   "aliases": [],
+   "area_id": "area0001",
+   "floor_id": null,
+   "name": "Living room"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0002",
+   "floor_id": null,
+   "name": "Bedroom"
+  }
+ ],
+ "devices": [
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0003",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Living room light",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0002",
+   "disabled_by": null,
+   "id": "dev0005",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom light",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0002",
+   "disabled_by": null,
+   "id": "dev0007",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom fan",
+   "name_by_user": null
+  }
+ ],
+ "entities": [
+  {
+   "area_id": null,
+   "device_id": "dev0003",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.living_room_light",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0004",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0005",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.bedroom_light",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0006",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0007",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "fan.bedroom_fan",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0008",
+   "name": null,
+   "original_name": null
+  }
+ ],
+ "floors": [],
+ "states": [
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Living room light",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   },
+   "entity_id": "light.living_room_light",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Bedroom light",
+    "supported_color_modes": [
+     "onoff"
+    ]
+   },
+   "entity_id": "light.bedroom_light",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Bedroom fan",
+    "percentage": 0,
+    "percentage_step": 33.333333333333336,
+    "supported_features": 49
+   },
+   "entity_id": "fan.bedroom_fan",
+   "state": "off"
+  }
+ ]
+}

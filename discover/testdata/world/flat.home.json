@@ -1,0 +1,112 @@
+{
+ "home": {
+  "devices": [
+   {
+    "can": [
+     "power",
+     "level"
+    ],
+    "entity": "light.living_room_light",
+    "kind": "light",
+    "levels": {
+     "brightness": {
+      "from": "brightness_pct",
+      "max": 100,
+      "min": 0
+     }
+    },
+    "modes": {},
+    "name": "Living room light",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "area0001",
+    "settings": [],
+    "uid": "ent0004",
+    "words": [
+     "Living room light"
+    ]
+   },
+   {
+    "can": [
+     "power"
+    ],
+    "entity": "light.bedroom_light",
+    "kind": "light",
+    "levels": {},
+    "modes": {},
+    "name": "Bedroom light",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "area0002",
+    "settings": [],
+    "uid": "ent0006",
+    "words": [
+     "Bedroom light"
+    ]
+   },
+   {
+    "can": [
+     "power",
+     "level"
+    ],
+    "entity": "fan.bedroom_fan",
+    "kind": "fan",
+    "levels": {
+     "percentage": {
+      "from": "percentage",
+      "max": 100,
+      "min": 0,
+      "takes": [
+       0,
+       33,
+       66,
+       100
+      ]
+     }
+    },
+    "modes": {},
+    "name": "Bedroom fan",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "area0002",
+    "settings": [],
+    "uid": "ent0008",
+    "words": [
+     "Bedroom fan"
+    ]
+   }
+  ],
+  "floors": [],
+  "rooms": [
+   {
+    "name": "Living room",
+    "uid": "area0001",
+    "words": []
+   },
+   {
+    "name": "Bedroom",
+    "uid": "area0002",
+    "words": []
+   }
+  ],
+  "source": "ha"
+ },
+ "reads": [
+  "fan.bedroom_fan",
+  "light.bedroom_light",
+  "light.living_room_light"
+ ],
+ "unmodelled": []
+}

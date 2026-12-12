@@ -2,8 +2,10 @@ package hamod
 
 import (
 	"strconv"
+	"strings"
 	"time"
 
+	"github.com/nina-ai-dev/nina-ha-plugin/discover"
 	"github.com/nina-ai-dev/nina-ha-plugin/internal/jx"
 )
 
@@ -16,6 +18,7 @@ type follow struct {
 	on      bool // wired: it should be connected
 	stopped bool // the token refused
 	authed  bool
+	lost    bool      // it was connected and lost the connection: a rediscovery is asked when it is back
 	up      time.Time // connected since
 	wait    time.Duration
 	next    time.Time // when to connect again
@@ -51,6 +54,7 @@ func (f *follow) down(p *P, why string) {
 		p.H.SockClose(f.sock)
 	}
 	f.sock = 0
+	f.lost = f.lost || f.authed
 	p.reading("feed_down", nil)
 	if f.stopped {
 		return
@@ -86,6 +90,10 @@ func (f *follow) recv(p *P, kind int, b []byte) {
 		p.H.SockSend(f.sock, jx.Marshal(obj("type", "auth", "access_token", p.cfg.Token)))
 	case `"auth_ok"`:
 		f.authed = true
+		if f.lost { // back after a loss (Home Assistant restarted, as a rule): its devices may have changed
+			f.lost = false
+			p.tell("home_rediscover", obj("why", "Home Assistant is back"))
+		}
 		p.reached() // its link (health.go)
 		ver := ""
 		if v, ok := jx.Field(b, "ha_version"); ok {
@@ -126,6 +134,9 @@ func (p *P) states() {
 	for _, x := range jx.Arr(v) {
 		st := jx.Obj(x)
 		p.observe(st)
+		if t := discover.Told(st); t != nil && (strings.HasPrefix(str(st, "entity_id"), "light.") || strings.HasPrefix(str(st, "entity_id"), "fan.")) {
+			st = t
+		}
 		p.reading("ha_state", st)
 	}
 	if loc, err := p.location(); err == nil {
@@ -149,6 +160,9 @@ func (p *P) stateChanged(raw []byte) {
 				}
 			}
 		}
+	}
+	if t := toldState(raw); t != nil {
+		raw = t
 	}
 	p.tell("home_event", obj("event", obj("at", p.at(), "kind", "ha_state", "ha", jx.Raw(append([]byte(nil), raw...)))))
 }

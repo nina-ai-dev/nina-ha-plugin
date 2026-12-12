@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/nina-ai-dev/nina-ha-plugin/discover"
 	"github.com/nina-ai-dev/nina-ha-plugin/internal/jx"
 )
 
@@ -83,9 +84,11 @@ type P struct {
 	glow  *Glow
 	hush  *players
 	f     follow
-	radar radar
-	posts []post // her posts not taken yet (she is starting)
-	gen   int    // the wiring's generation: answers of an older one are dropped
+	// things: what carrying an order of the world's needs, each entity's (its last discovery's: discover.HomeOf)
+	things map[string]discover.Thing
+	radar  radar
+	posts  []post // her posts not taken yet (she is starting)
+	gen    int    // the wiring's generation: answers of an older one are dropped
 
 	lastObserved     string
 	observedAt, obAt time.Time

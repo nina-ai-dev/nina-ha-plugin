@@ -1,0 +1,923 @@
+{
+ "areas": [
+  {
+   "aliases": [
+    "the lounge"
+   ],
+   "area_id": "area0001",
+   "floor_id": "ground",
+   "name": "Living room"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0002",
+   "floor_id": "ground",
+   "name": "Kitchen"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0003",
+   "floor_id": "ground",
+   "name": "Garage"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0004",
+   "floor_id": "ground",
+   "name": "Hall"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0005",
+   "floor_id": "upper",
+   "name": "Bedroom"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0006",
+   "floor_id": "upper",
+   "name": "2nd bedroom"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0007",
+   "floor_id": null,
+   "name": "Buc\u0103t\u0103rie de var\u0103"
+  }
+ ],
+ "devices": [
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0008",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Living room light",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0010",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Living room air conditioner",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0012",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Living room heater",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0014",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Living room curtain",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0016",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Living room media player",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0018",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Living room diffuser",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0023",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Ceiling fan",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0002",
+   "disabled_by": null,
+   "id": "dev0026",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Kitchen ceiling light",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0002",
+   "disabled_by": null,
+   "id": "dev0028",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Kitchen counter light",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0002",
+   "disabled_by": null,
+   "id": "dev0030",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Kitchen water heater",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0003",
+   "disabled_by": null,
+   "id": "dev0032",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Garage",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0005",
+   "disabled_by": null,
+   "id": "dev0034",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom lamp",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0005",
+   "disabled_by": null,
+   "id": "dev0036",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom lamp",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0005",
+   "disabled_by": null,
+   "id": "dev0038",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom humidifier",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0005",
+   "disabled_by": null,
+   "id": "dev0040",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom dehumidifier",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0005",
+   "disabled_by": null,
+   "id": "dev0042",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom blinds",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0006",
+   "disabled_by": null,
+   "id": "dev0044",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Lamp\u0103",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0007",
+   "disabled_by": null,
+   "id": "dev0046",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Cuptor light",
+   "name_by_user": null
+  },
+  {
+   "area_id": null,
+   "disabled_by": null,
+   "id": "dev0048",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Light",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0004",
+   "disabled_by": null,
+   "id": "dev0050",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Hall thermometer",
+   "name_by_user": null
+  }
+ ],
+ "entities": [
+  {
+   "area_id": null,
+   "device_id": "dev0008",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.living_room_light",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0009",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0010",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "climate.living_room_air_conditioner",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0011",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0012",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "climate.living_room_heater",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0013",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0014",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "cover.living_room_curtain",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0015",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0016",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "media_player.living_room_media_player",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0017",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0018",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "switch.living_room_diffuser",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0019",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0018",
+   "disabled_by": null,
+   "entity_category": "config",
+   "entity_id": "number.living_room_diffuser_intensity",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0020",
+   "name": null,
+   "original_name": "Intensity"
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0018",
+   "disabled_by": null,
+   "entity_category": "config",
+   "entity_id": "select.living_room_diffuser_scent",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0021",
+   "name": null,
+   "original_name": "Scent"
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0018",
+   "disabled_by": null,
+   "entity_category": "diagnostic",
+   "entity_id": "sensor.living_room_diffuser_oil_left",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0022",
+   "name": null,
+   "original_name": "Oil left"
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0023",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "fan.ceiling_fan",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0024",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0023",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.ceiling_fan_light",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0025",
+   "name": null,
+   "original_name": "Light"
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0026",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.kitchen_ceiling_light",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0027",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0028",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.kitchen_counter_light",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0029",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0030",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "water_heater.kitchen_water_heater",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0031",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0032",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "cover.garage",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0033",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0034",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.bedroom_lamp",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0035",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0036",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.bedroom_lamp_2",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0037",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0038",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "humidifier.bedroom_humidifier",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0039",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0040",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "humidifier.bedroom_dehumidifier",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0041",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0042",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "cover.bedroom_blinds",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0043",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0044",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.lampa",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0045",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0046",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.cuptor_light",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0047",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0048",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "light.light",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0049",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0050",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "sensor.hall_thermometer",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0051",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0050",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "sensor.hall_thermometer_humidity",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0052",
+   "name": null,
+   "original_name": "Humidity"
+  },
+  {
+   "area_id": "area0004",
+   "device_id": null,
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "switch.porch_socket",
+   "has_entity_name": false,
+   "hidden_by": null,
+   "id": "ent0053",
+   "name": null,
+   "original_name": "Porch socket"
+  },
+  {
+   "area_id": "area0001",
+   "device_id": null,
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "binary_sensor.living_room_presence",
+   "has_entity_name": false,
+   "hidden_by": null,
+   "id": "ent0054",
+   "name": null,
+   "original_name": "Living room presence"
+  },
+  {
+   "area_id": "area0002",
+   "device_id": null,
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "binary_sensor.kitchen_presence",
+   "has_entity_name": false,
+   "hidden_by": null,
+   "id": "ent0055",
+   "name": null,
+   "original_name": "Kitchen presence"
+  },
+  {
+   "area_id": "area0005",
+   "device_id": null,
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "binary_sensor.bedroom_presence",
+   "has_entity_name": false,
+   "hidden_by": null,
+   "id": "ent0056",
+   "name": null,
+   "original_name": "Bedroom presence"
+  }
+ ],
+ "floors": [
+  {
+   "aliases": [],
+   "floor_id": "ground",
+   "level": 0,
+   "name": "Ground"
+  },
+  {
+   "aliases": [],
+   "floor_id": "upper",
+   "level": 1,
+   "name": "Upper"
+  }
+ ],
+ "states": [
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Living room light",
+    "rgb_color": null,
+    "supported_color_modes": [
+     "rgb"
+    ]
+   },
+   "entity_id": "light.living_room_light",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "fan_mode": "low",
+    "fan_modes": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "friendly_name": "Living room air conditioner",
+    "hvac_modes": [
+     "off",
+     "cool",
+     "heat",
+     "dry"
+    ],
+    "max_temp": 30,
+    "min_temp": 16,
+    "supported_features": 425,
+    "swing_mode": "off",
+    "swing_modes": [
+     "off",
+     "vertical"
+    ],
+    "temperature": 16
+   },
+   "entity_id": "climate.living_room_air_conditioner",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Living room heater",
+    "hvac_modes": [
+     "off",
+     "heat",
+     "auto"
+    ],
+    "max_temp": 30,
+    "min_temp": 5,
+    "supported_features": 385,
+    "temperature": 5
+   },
+   "entity_id": "climate.living_room_heater",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "current_position": 0,
+    "device_class": "curtain",
+    "friendly_name": "Living room curtain",
+    "supported_features": 15
+   },
+   "entity_id": "cover.living_room_curtain",
+   "state": "closed"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Living room media player",
+    "source": "radio",
+    "source_list": [
+     "radio",
+     "tv"
+    ],
+    "supported_features": 22917,
+    "volume_level": 0.2
+   },
+   "entity_id": "media_player.living_room_media_player",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Living room diffuser"
+   },
+   "entity_id": "switch.living_room_diffuser",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Living room diffuser Intensity",
+    "max": 5,
+    "min": 1,
+    "step": 1
+   },
+   "entity_id": "number.living_room_diffuser_intensity",
+   "state": "3"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Living room diffuser Scent",
+    "options": [
+     "lavender",
+     "citrus"
+    ]
+   },
+   "entity_id": "select.living_room_diffuser_scent",
+   "state": "lavender"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Living room diffuser Oil left"
+   },
+   "entity_id": "sensor.living_room_diffuser_oil_left",
+   "state": "70"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Ceiling fan",
+    "oscillating": false,
+    "percentage": 0,
+    "preset_mode": null,
+    "preset_modes": [
+     "sleep",
+     "auto"
+    ],
+    "supported_features": 59
+   },
+   "entity_id": "fan.ceiling_fan",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Ceiling fan Light",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   },
+   "entity_id": "light.ceiling_fan_light",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Kitchen ceiling light",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   },
+   "entity_id": "light.kitchen_ceiling_light",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Kitchen counter light",
+    "supported_color_modes": [
+     "onoff"
+    ]
+   },
+   "entity_id": "light.kitchen_counter_light",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Kitchen water heater",
+    "max_temp": 75,
+    "min_temp": 30,
+    "operation_list": [
+     "eco",
+     "performance",
+     "off"
+    ],
+    "supported_features": 11,
+    "temperature": 30
+   },
+   "entity_id": "water_heater.kitchen_water_heater",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "garage",
+    "friendly_name": "Garage",
+    "supported_features": 3
+   },
+   "entity_id": "cover.garage",
+   "state": "closed"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Bedroom lamp",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   },
+   "entity_id": "light.bedroom_lamp",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Bedroom lamp",
+    "supported_color_modes": [
+     "brightness"
+    ]
+   },
+   "entity_id": "light.bedroom_lamp_2",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "available_modes": [
+     "normal",
+     "sleep"
+    ],
+    "device_class": "humidifier",
+    "friendly_name": "Bedroom humidifier",
+    "humidity": 40,
+    "max_humidity": 100,
+    "min_humidity": 0,
+    "mode": "normal",
+    "supported_features": 1
+   },
+   "entity_id": "humidifier.bedroom_humidifier",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "dehumidifier",
+    "friendly_name": "Bedroom dehumidifier",
+    "humidity": 40,
+    "max_humidity": 100,
+    "min_humidity": 0
+   },
+   "entity_id": "humidifier.bedroom_dehumidifier",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "blind",
+    "friendly_name": "Bedroom blinds",
+    "supported_features": 3
+   },
+   "entity_id": "cover.bedroom_blinds",
+   "state": "closed"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Lamp\u0103",
+    "supported_color_modes": [
+     "onoff"
+    ]
+   },
+   "entity_id": "light.lampa",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Cuptor light",
+    "supported_color_modes": [
+     "onoff"
+    ]
+   },
+   "entity_id": "light.cuptor_light",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "brightness": null,
+    "friendly_name": "Light",
+    "supported_color_modes": [
+     "onoff"
+    ]
+   },
+   "entity_id": "light.light",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Hall thermometer"
+   },
+   "entity_id": "sensor.hall_thermometer",
+   "state": "21"
+  },
+  {
+   "attributes": {
+    "device_class": "humidity",
+    "friendly_name": "Hall thermometer Humidity"
+   },
+   "entity_id": "sensor.hall_thermometer_humidity",
+   "state": "45"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Porch socket"
+   },
+   "entity_id": "switch.porch_socket",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "occupancy",
+    "friendly_name": "Living room presence"
+   },
+   "entity_id": "binary_sensor.living_room_presence",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "occupancy",
+    "friendly_name": "Kitchen presence"
+   },
+   "entity_id": "binary_sensor.kitchen_presence",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "occupancy",
+    "friendly_name": "Bedroom presence"
+   },
+   "entity_id": "binary_sensor.bedroom_presence",
+   "state": "off"
+  }
+ ]
+}

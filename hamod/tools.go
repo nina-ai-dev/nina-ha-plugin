@@ -38,6 +38,14 @@ func (p *P) homeTool(name string, a map[string]any) (any, error) {
 		if err != nil {
 			return nil, err
 		}
+		// the home as the semantic world takes it (HOME-MODEL.md step 6): her `discovered` event, its source hers to
+		// give; what her model has no kind for, said; what carrying its orders needs, kept
+		h := discover.HomeOf(reg)
+		p.things = h.Things
+		left := []any{}
+		for _, u := range h.Unmodelled {
+			left = append(left, obj("entity", u.Entity, "why", u.Why))
+		}
 		// compacted, as the process's json.RawMessage was
 		report := jx.Raw("null")
 		if len(d.Report) > 0 {
@@ -47,10 +55,14 @@ func (p *P) homeTool(name string, a map[string]any) (any, error) {
 		if d.Notes != nil {
 			notes = d.Notes
 		}
-		return obj("map", jx.Raw(jx.Compact(nil, d.Map, true)), "report", report, "summary", d.Summary, "notes", notes), nil
+		return obj("map", jx.Raw(jx.Compact(nil, d.Map, true)), "report", report, "summary", d.Summary, "notes", notes,
+			"home", h.Home, "unmodelled", left), nil
 	case "nina_home_wire":
 		return p.wire(a)
 	case "nina_home_do":
+		if act := str(a, "act"); act != "" { // an order of the world's (her subject packages): by act, on its entity
+			return p.carry(act, str(a, "entity"), str(a, "what"), str(a, "value"))
+		}
 		if p.dev == nil {
 			return nil, errNotWired
 		}

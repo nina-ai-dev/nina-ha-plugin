@@ -26,14 +26,14 @@ module:                         # a WASM module in Nina's own process, on her co
                                 # the process path retires; this manifest no longer names it.
   tools:
     - name: nina_home_discover
-      description: "Nina's own: the home's map from Home Assistant's registries"
+      description: "Nina's own: the home from Home Assistant's registries: the slot model's map, and the home as the semantic world's discovered event takes it (home, unmodelled)"
       input_schema: {"properties": {"overrides": {"description": "home.overrides as JSON", "type": "string"}, "prev": {"description": "the map before, JSON", "type": "string"}}, "type": "object"}
     - name: nina_home_wire
       description: "Nina's own: the home wired over its map"
       input_schema: {"properties": {"map": {"description": "the home's map, JSON", "type": "string"}, "map_path": {"type": "string"}}, "required": ["map"], "type": "object"}
     - name: nina_home_do
-      description: "Nina's own: a rule's command to a device"
-      input_schema: {"properties": {"kind": {"type": "string"}, "op": {"type": "string"}, "role": {"type": "string"}, "value": {}}, "required": ["kind", "role", "op"], "type": "object"}
+      description: "Nina's own: a rule's command to a device (kind, role, op: the slot model), or an order of the world's (act on entity; set: what, value)"
+      input_schema: {"properties": {"act": {"type": "string"}, "entity": {"type": "string"}, "kind": {"type": "string"}, "op": {"type": "string"}, "role": {"type": "string"}, "value": {}, "what": {"type": "string"}}, "type": "object"}
     - name: nina_home_music
       description: "Nina's own: her player"
       input_schema: {"properties": {"op": {"enum": ["play", "stop", "volume", "pause", "resume", "state"], "type": "string"}, "url": {"type": "string"}, "volume": {"type": "number"}}, "required": ["op"], "type": "object"}
