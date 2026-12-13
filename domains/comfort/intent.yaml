@@ -9,7 +9,7 @@ verbs:
 slots:
   room: string
   value: number
-  quality: string
+  quality: {enum: [temperature, humidity]}
 guidance: |
   `room` is the room in the person's words.
   AIM: `value` is the number the person said (degrees, or percent for humidity); `quality` is "temperature", or "humidity" when they
