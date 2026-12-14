@@ -103,6 +103,9 @@ type session struct {
 
 // dial opens a session (auth done) that ends by until.
 func (p *P) dial(c Config, d time.Duration) (*session, error) {
+	if c.URL == "" || c.Token == "" { // not set up: nothing is dialled (her start waited here on the default address)
+		return nil, errNotSet
+	}
 	// Text: yes: Home Assistant takes text frames only (a binary one, and it closes, 1000, before answering the auth)
 	id, err := p.H.SockOpen([]byte(wsURL(c.URL) + "\n\nPull: yes\nText: yes\n"))
 	if err != nil {

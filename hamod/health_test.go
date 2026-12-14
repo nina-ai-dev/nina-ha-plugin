@@ -298,3 +298,29 @@ func (o *olderNina) Tell(action string, arg []byte) error {
 }
 
 var errNoAction = errors.New("no action plugin_health") // a refusal that does not say "tell again"
+
+// With no token nothing is dialled, not even the default address: her start asks for the home at once after it loads,
+// and waited there for an answer of a Home Assistant nobody set up.
+func TestNotSetDialsNothing(t *testing.T) {
+	now := clock()
+	h := &countingDials{fakeHost: newHost(t, nil, map[string]any{"url": "http://homeassistant.local:8123"}, now)}
+	p := New(h)
+	for _, tool := range []string{"nina_home_discover", "nina_home_wire", "nina_home_albums"} {
+		if _, err := p.Tool(tool, []byte(`{"map": "{}"}`)); err == nil || !strings.Contains(err.Error(), "not set") {
+			t.Errorf("%s with no token: %v", tool, err)
+		}
+	}
+	if h.dials != 0 {
+		t.Fatalf("%d sockets opened with no token", h.dials)
+	}
+}
+
+type countingDials struct {
+	*fakeHost
+	dials int
+}
+
+func (c *countingDials) SockOpen(req []byte) (uint32, error) {
+	c.dials++
+	return 0, errors.New("no socket here")
+}
