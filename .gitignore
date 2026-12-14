@@ -1,2 +1,4 @@
 # the metis loops' own state; a package's build/ (its image) is tracked, as in nina-narratives
 .metis/
+# image.lock names the folders the image was built in, on the machine that built it: the runtime reads none of it
+image.lock
