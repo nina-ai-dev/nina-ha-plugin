@@ -424,6 +424,16 @@ func (p *Plugin) host(a map[string]any) (any, error) {
 			}
 		}
 		pl, _ := a["payload"].(map[string]any)
+		if l, told := a["effects"]; told { // what the rule concluded (nina-live 2026-12-15 on)
+			var effects []string
+			xs, _ := l.([]any)
+			for _, x := range xs {
+				s, _ := x.(string)
+				effects = append(effects, s)
+			}
+			h.OnConcluded(str(a, "name"), effects, pl)
+			return nil, nil
+		}
 		h.OnEvent(str(a, "name"), args, pl)
 		return nil, nil
 	case "name":

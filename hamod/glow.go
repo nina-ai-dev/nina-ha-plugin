@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/nina-ai-dev/nina-ha-plugin/internal/concl"
 	"github.com/nina-ai-dev/nina-ha-plugin/internal/jx"
 )
 
@@ -257,78 +258,80 @@ func (h *Glow) Tick() []string {
 	return out
 }
 
-func arg(rest, key string) string {
-	for _, kv := range strings.Split(strings.TrimSuffix(rest, "]"), ",") {
-		if k, v, ok := strings.Cut(kv, "="); ok && strings.TrimSpace(k) == key {
-			return strings.TrimSpace(v)
-		}
-	}
-	return ""
+// OnEvent: a Nina that tells only the rule's name (concl.Was).
+func (h *Glow) OnEvent(name string, args []string, payload map[string]any) {
+	h.OnConcluded(name, concl.Was(name), payload)
 }
 
-// OnEvent: one of the glow's rules engaged (name: rule[O=…,M=…]).
-func (h *Glow) OnEvent(name string, args []string, payload map[string]any) {
-	rule, rest, _ := strings.Cut(name, "[")
-	o := arg(rest, "O")
+// OnConcluded: what one of the glow's rules concluded (glow.llp, taste_domain.llp): engage(O, W) a colour begins, and
+// why it is this one (moody(M) beside it: for that mood); release the light goes off; brighter, dimmer; learned(O),
+// forgot(O) evidence for and against a colour.
+func (h *Glow) OnConcluded(_ string, effects []string, payload map[string]any) {
 	h.init()
-	switch rule { // a change of the light ends a fade under way
-	case "glow", "reglow", "something", "something_new", "something_else", "something_new_one", "again", "off", "mood_glow_on", "mood_glow_change", "her_glow":
-		h.fade++
+	if e, ok := concl.Of(effects, "engage"); ok && len(e) == 2 {
+		h.fade++ // a change of the light ends a fade under way
 		h.fading = nil
-	}
-	switch rule { // who the light follows now
-	case "mood_glow_on", "mood_glow_change", "her_glow":
-		h.led = true
-	case "glow", "reglow", "something", "something_new", "something_else", "something_new_one", "again", "off":
-		h.led = false
-	}
-	switch rule {
-	case "mood_glow_on", "mood_glow_change", "her_glow":
-		m := arg(rest, "M")
-		h.Mood = m
-		if m == "sleep" { // the home's sunset: warm, then orange, then ember, a stage at a time
-			h.leaving()
-			p, _ := preset("ember")
-			h.cur = &current{p: p, at: h.now()}
-			h.last[h.part()] = "ember"
-			h.fading = &fade{gen: h.fade, at: h.now()}
-			h.fadeStep()
+		h.led = e[1] == "of_mood"
+		if h.led {
+			h.Mood, _ = concl.First(effects, "moody")
+			if h.Mood == "sleep" { // the home's sunset: warm, then orange, then ember, a stage at a time
+				h.leaving()
+				p, _ := preset("ember")
+				h.cur = &current{p: p, at: h.now()}
+				h.last[h.part()] = "ember"
+				h.fading = &fade{gen: h.fade, at: h.now()}
+				h.fadeStep()
+				return
+			}
+			h.show(e[0])
 			return
 		}
-		h.show(o)
-	case "glow", "reglow", "something", "something_new", "something_else", "something_new_one", "again":
-		if o == "gx_colour" { // the person's own words: the taste's select over the colours' tags
-			words, _ := payload["words"].(string)
-			if words == "" {
-				words, _ = payload["colour"].(string)
-			}
-			if c, ok := h.sel([]string{words}, h.Mood, nil); ok {
-				o = offerOf(c.ID)
-			} else if c, ok := h.sel(nil, h.Mood, nil); ok { // words it can't place: its own choice for now
-				o = offerOf(c.ID)
-			}
-		}
-		h.show(o)
-	case "off":
+		h.show(h.placed(e[0], payload))
+		return
+	}
+	if _, ok := concl.Of(effects, "release"); ok {
+		h.fade++
+		h.fading = nil
+		h.led = false
 		h.leaving()
 		h.cur = nil
 		h.say("turn off " + h.light())
-	case "up", "down":
-		if rule == "up" {
-			h.bright = min(100, h.bright+20)
-		} else {
-			h.bright = max(5, h.bright-20)
-		}
+	}
+	if _, ok := concl.Of(effects, "brighter"); ok {
+		h.bright = min(100, h.bright+20)
 		h.say("set " + h.light() + " to " + strconv.Itoa(h.bright) + " percent")
-	case "learn":
-		if h.cur != nil {
-			h.prefer(h.cur.p.id(), h.Mood, 1)
-		}
-	case "unlearn":
+	}
+	if _, ok := concl.Of(effects, "dimmer"); ok {
+		h.bright = max(5, h.bright-20)
+		h.say("set " + h.light() + " to " + strconv.Itoa(h.bright) + " percent")
+	}
+	if _, ok := concl.Of(effects, "learned"); ok && h.cur != nil {
+		h.prefer(h.cur.p.id(), h.Mood, 1)
+	}
+	if o, ok := concl.First(effects, "forgot"); ok {
 		if x := h.takeLeft(o); x != nil {
 			h.prefer(x.p.id(), h.Mood, -1)
 		}
 	}
+}
+
+// placed: the colour an offer stands for; gx_colour is the person's own words: the taste's select over the colours'
+// tags, its own choice for now when it cannot place them.
+func (h *Glow) placed(o string, payload map[string]any) string {
+	if o != "gx_colour" {
+		return o
+	}
+	words, _ := payload["words"].(string)
+	if words == "" {
+		words, _ = payload["colour"].(string)
+	}
+	if c, ok := h.sel([]string{words}, h.Mood, nil); ok {
+		return offerOf(c.ID)
+	}
+	if c, ok := h.sel(nil, h.Mood, nil); ok {
+		return offerOf(c.ID)
+	}
+	return o
 }
 
 // takeLeft: the colour left that this unlearn is about, the oldest of its offer. Not simply the last one left: her rules

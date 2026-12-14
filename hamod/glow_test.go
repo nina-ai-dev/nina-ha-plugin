@@ -192,6 +192,22 @@ func TestTheSunsetFadesOnHerTicks(t *testing.T) {
 	}
 }
 
+// TestTheGlowActsOnWhatTheRuleConcluded: over nina_home_host, with a rule's name neither glow knows: its conclusions are
+// what counts. CONTROL: the same name without them moves nothing.
+func TestTheGlowActsOnWhatTheRuleConcluded(t *testing.T) {
+	now := time.Date(2026, 12, 8, 20, 0, 0, 0, time.UTC)
+	var said []string
+	p := &P{glow: &Glow{T: newHost(t, nil, nil, &now), Now: func() time.Time { return now }, Say: func(c []string) { said = append(said, c...) }}}
+	ev := map[string]any{"package": "glow", "op": "event", "name": "a_new_rule[O=amber]"}
+	if _, err := p.host(ev); err != nil || len(said) != 0 {
+		t.Fatalf("CONTROL: %v %q", err, said)
+	}
+	ev["effects"] = []any{"engage(amber,asked)", "ok"}
+	if _, err := p.host(ev); err != nil || len(said) != 3 || said[1] != "set LED Geiling lights to amber" {
+		t.Fatalf("%v %q", err, said)
+	}
+}
+
 // TestTheTasksToolsReachTheirBackends (hatools): writes refused (nothing sent); the others reach ha-mcp or Home
 // Assistant's own server, the latter with its token; no ha-mcp set: said so; an answer cut at 6000 characters.
 func TestTheTasksToolsReachTheirBackends(t *testing.T) {

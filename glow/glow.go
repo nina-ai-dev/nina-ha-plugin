@@ -21,6 +21,7 @@ import (
 	"time"
 
 	sw "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/semworld"
+	"github.com/nina-ai-dev/nina-ha-plugin/internal/concl"
 	"github.com/nina-ai-dev/nina-live/taste"
 )
 
@@ -202,98 +203,95 @@ func (h *Host) Tick(map[string]int) []string {
 	return out
 }
 
+// OnEvent: a Nina that tells only the rule's name (concl.Was).
 func (h *Host) OnEvent(name string, args []string, payload map[string]any) {
-	rule, rest, _ := strings.Cut(name, "[")
-	o := ""
-	for _, kv := range strings.Split(strings.TrimSuffix(rest, "]"), ",") {
-		if k, v, ok := strings.Cut(kv, "="); ok && strings.TrimSpace(k) == "O" {
-			o = strings.TrimSpace(v)
-		}
-	}
+	h.OnConcluded(name, concl.Was(name), payload)
+}
+
+// OnConcluded: what one of the glow's rules concluded (glow.llp, taste_domain.llp): engage(O, W) a colour begins, and
+// why it is this one (moody(M) beside it: for that mood); release the light goes off; brighter, dimmer; learned(O),
+// forgot(O) evidence for and against a colour.
+func (h *Host) OnConcluded(_ string, effects []string, payload map[string]any) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if h.asserted == nil {
 		h.asserted, h.last = map[string]bool{}, map[string]string{}
 	}
-	switch rule { // a change of the light ends a fade under way
-	case "glow", "reglow", "something", "something_new", "something_else", "something_new_one", "again", "off", "mood_glow_on", "mood_glow_change", "her_glow":
+	if e, ok := concl.Of(effects, "engage"); ok && len(e) == 2 {
+		h.fade++ // a change of the light ends a fade under way
+		h.led = e[1] == "of_mood"
+		if h.led {
+			h.Mood, _ = concl.First(effects, "moody")
+			if h.Mood == "sleep" { // the home's sunset: warm, then orange, then ember, a stage at a time
+				h.leaving()
+				p, _ := preset("ember")
+				h.cur = &current{p: p, at: h.now()}
+				h.last[taste.Part(h.now())] = "ember"
+				go h.sunset(h.fade)
+				return
+			}
+			h.show(e[0])
+			return
+		}
+		h.show(h.placed(e[0], payload))
+		return
+	}
+	if _, ok := concl.Of(effects, "release"); ok {
 		h.fade++
-	}
-	switch rule { // who the light follows now
-	case "mood_glow_on", "mood_glow_change", "her_glow":
-		h.led = true
-	case "glow", "reglow", "something", "something_new", "something_else", "something_new_one", "again", "off":
 		h.led = false
-	}
-	switch rule {
-	case "mood_glow_on", "mood_glow_change", "her_glow":
-		m := ""
-		for _, kv := range strings.Split(strings.TrimSuffix(rest, "]"), ",") {
-			if k, v, ok := strings.Cut(kv, "="); ok && strings.TrimSpace(k) == "M" {
-				m = strings.TrimSpace(v)
-			}
-		}
-		h.Mood = m
-		if m == "sleep" { // the home's sunset: warm, then orange, then ember, a stage at a time
-			h.leaving()
-			p, _ := preset("ember")
-			h.cur = &current{p: p, at: h.now()}
-			h.last[taste.Part(h.now())] = "ember"
-			go h.sunset(h.fade)
-			return
-		}
-		p, ok := preset(o)
-		if !ok {
-			return
-		}
-		h.leaving()
-		h.cur = &current{p: p, at: h.now()}
-		h.last[taste.Part(h.now())] = p.Offer
-		h.bright = p.Brightness
-		h.say(fmt.Sprintf("turn on %s", h.light()), fmt.Sprintf("set %s to %s", h.light(), p.Colour),
-			fmt.Sprintf("set %s to %d percent", h.light(), p.Brightness))
-	case "glow", "reglow", "something", "something_new", "something_else", "something_new_one", "again":
-		if o == "gx_colour" { // the person's own words: the taste's select over the colours' tags
-			words, _ := payload["words"].(string)
-			if words == "" {
-				words, _ = payload["colour"].(string)
-			}
-			if c, ok := h.taste().Select("colour", []string{words}, h.context(), nil); ok {
-				o = offerOf(c.ID)
-			} else if c, ok := h.taste().Select("colour", nil, h.context(), nil); ok { // words it can't place: its own choice for now
-				o = offerOf(c.ID)
-			}
-		}
-		p, ok := preset(o)
-		if !ok {
-			return
-		}
-		h.leaving()
-		h.cur = &current{p: p, at: h.now()}
-		h.last[taste.Part(h.now())] = p.Offer
-		h.bright = p.Brightness
-		h.say(fmt.Sprintf("turn on %s", h.light()), fmt.Sprintf("set %s to %s", h.light(), p.Colour),
-			fmt.Sprintf("set %s to %d percent", h.light(), p.Brightness))
-	case "off":
 		h.leaving()
 		h.cur = nil
 		h.say(fmt.Sprintf("turn off %s", h.light()))
-	case "up", "down":
-		if rule == "up" {
-			h.bright = min(100, h.bright+20)
-		} else {
-			h.bright = max(5, h.bright-20)
-		}
+	}
+	if _, ok := concl.Of(effects, "brighter"); ok {
+		h.bright = min(100, h.bright+20)
 		h.say(fmt.Sprintf("set %s to %d percent", h.light(), h.bright))
-	case "learn":
-		if h.cur != nil {
-			h.taste().Prefer(h.cur.p.id(), h.context(), 1)
-		}
-	case "unlearn":
+	}
+	if _, ok := concl.Of(effects, "dimmer"); ok {
+		h.bright = max(5, h.bright-20)
+		h.say(fmt.Sprintf("set %s to %d percent", h.light(), h.bright))
+	}
+	if _, ok := concl.Of(effects, "learned"); ok && h.cur != nil {
+		h.taste().Prefer(h.cur.p.id(), h.context(), 1)
+	}
+	if o, ok := concl.First(effects, "forgot"); ok {
 		if x := h.takeLeft(o); x != nil {
 			h.taste().Prefer(x.p.id(), h.context(), -1)
 		}
 	}
+}
+
+// placed: the colour an offer stands for; gx_colour is the person's own words: the taste's select over the colours'
+// tags, its own choice for now when it cannot place them. Holds h.mu.
+func (h *Host) placed(o string, payload map[string]any) string {
+	if o != "gx_colour" {
+		return o
+	}
+	words, _ := payload["words"].(string)
+	if words == "" {
+		words, _ = payload["colour"].(string)
+	}
+	if c, ok := h.taste().Select("colour", []string{words}, h.context(), nil); ok {
+		return offerOf(c.ID)
+	}
+	if c, ok := h.taste().Select("colour", nil, h.context(), nil); ok {
+		return offerOf(c.ID)
+	}
+	return o
+}
+
+// show: the light on in that colour (none of hers: nothing). Holds h.mu.
+func (h *Host) show(offer string) {
+	p, ok := preset(offer)
+	if !ok {
+		return
+	}
+	h.leaving()
+	h.cur = &current{p: p, at: h.now()}
+	h.last[taste.Part(h.now())] = p.Offer
+	h.bright = p.Brightness
+	h.say(fmt.Sprintf("turn on %s", h.light()), fmt.Sprintf("set %s to %s", h.light(), p.Colour),
+		fmt.Sprintf("set %s to %d percent", h.light(), p.Brightness))
 }
 
 // takeLeft: the colour left that this unlearn is about, the oldest of its offer. Not simply the last one left: her rules

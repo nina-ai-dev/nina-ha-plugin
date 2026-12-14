@@ -70,6 +70,15 @@ func (p *P) host(a map[string]any) (any, error) {
 			s, _ := x.(string)
 			args = append(args, s)
 		}
+		if l, told := a["effects"]; told { // what the rule concluded (nina-live 2026-12-15 on)
+			var effects []string
+			for _, x := range jx.Arr(l) {
+				s, _ := x.(string)
+				effects = append(effects, s)
+			}
+			h.OnConcluded(str(a, "name"), effects, jx.Obj(a["payload"]))
+			return nil, nil
+		}
 		h.OnEvent(str(a, "name"), args, jx.Obj(a["payload"]))
 		return nil, nil
 	case "name":
