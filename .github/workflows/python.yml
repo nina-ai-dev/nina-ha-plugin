@@ -1,0 +1,51 @@
+# The plugin's Python tests (test_service_ontology.py: its services and automations against her ontology, each
+# domain's port against its rows, card and rules) on every push and pull request. certify.yml runs only when domains/
+# changes, and never ran them: test_automation_configuration_deeds failed on main unseen (KeyError 'within', her
+# class tree renamed above on 2026-12-14). Against nina-narratives main, as certify.yml, with its pinned metisc.
+name: python
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIN_METIS_LANG: b78280308dc0b3e31192f88f6b3eb7e8ade957f8   # as certify.yml: a bump goes in both
+
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: nina-ha-plugin}
+      - uses: actions/checkout@v4
+        with: {repository: nina-ai-dev/nina-narratives, ref: main, path: nina-narratives}
+      - uses: actions/checkout@v4
+        with: {repository: metis-lang-dev/metis-lang, ref: '${{ env.PIN_METIS_LANG }}', path: perotheia-packages/metis-lang}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: metisc, kept between runs (by the pinned metis-lang; the same key as certify.yml)
+        id: metisc
+        uses: actions/cache@v4
+        with: {path: perotheia-packages/metis-lang/src/metisc, key: "metisc-ubuntu-24.04-${{ env.PIN_METIS_LANG }}"}
+      - name: metisc (OCaml, stdlib only)
+        if: steps.metisc.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ocaml-nox
+          make -s -C perotheia-packages/metis-lang/src metisc
+      - name: pytest
+        env:
+          METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc
+          NINA_NARRATIVES: ${{ github.workspace }}/nina-narratives
+        run: |
+          python -m pip install -q PyYAML==6.0.3 pytest==9.1.1
+          export PATH="$(dirname "$METISC"):$PATH"   # ports.py calls metisc by name
+          cd nina-ha-plugin && python -m pytest -q

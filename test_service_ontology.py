@@ -25,17 +25,25 @@ def test_automation_configuration_deeds(tmp_path):
     assert writes == deeds["operations"].keys()
     catalog = shutil.copytree(NINA, tmp_path / "ontology", symlinks=True)
     bwd, _ = check.schema(catalog)
-    tables, errors = check.extents(catalog, ["classes", "activity", "qualities", "evidence"], ["applying", "within", "milding", "lastingly"], bwd)
+    tables, errors = check.extents(catalog, ["classes", "activity", "qualities", "evidence"], ["applying", "above", "milding", "lastingly"], bwd)
     assert not errors
     for entity in entities.values():
         if "class" in entity:
-            assert (entity["class"], "thing") in tables["within"]
+            assert (entity["class"], "thing") in tables["above"]  # her class tree: within was named above (nina-narratives 2c97de3)
     for name, binding in deeds["operations"].items():
         entity = services["operations"][name]["entity"]
         assert binding["class"] == deeds["concepts"][entity]["class"]
         pair = binding["deed"], binding["class"]
         assert pair in tables["applying"]
-        assert pair not in tables["milding"] | tables["lastingly"]
+        marks = {m for m in ("milding", "lastingly") if pair in tables[m]}
+        assert marks == POLICY[name], (name, pair, marks)
+
+
+# What she may do to an automation on her own: her routines' consent policy (the maintainer, 2026-12-06,
+# nina-narratives 7f7f20e: keeping, turning off and running one are mild; forgetting one is lasting, on the person's
+# consent), which an HA automation shares as an automation_definition. Making or rewriting one is never hers. A change
+# to her marks for these deeds fails here, and is a decision, not an update of this table.
+POLICY = {"create": set(), "update": set(), "enable": {"milding"}, "disable": {"milding"}, "delete": {"lastingly"}}
 
 
 def test_each_domains_port():
