@@ -541,6 +541,9 @@ func HomeOf(reg Registries) Home {
 		if fn, _ := attrs(e)["friendly_name"].(string); fn != "" {
 			d["words"] = []any{fn}
 		}
+		if c := class(e); c != "" { // its device class: with its domain, the label of its kind in her ontology (ha.llp known_as)
+			d["device_class"] = c
+		}
 		if rooms[area] != nil {
 			d["room"] = area
 		}

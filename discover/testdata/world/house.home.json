@@ -136,6 +136,7 @@
      "motion",
      "halt"
     ],
+    "device_class": "curtain",
     "entity": "cover.living_room_curtain",
     "kind": "shade",
     "levels": {
@@ -421,6 +422,7 @@
     "can": [
      "motion"
     ],
+    "device_class": "garage",
     "entity": "cover.garage",
     "kind": "door",
     "levels": {},
@@ -504,6 +506,7 @@
      "level",
      "mode"
     ],
+    "device_class": "humidifier",
     "entity": "humidifier.bedroom_humidifier",
     "kind": "humidifier",
     "levels": {
@@ -541,6 +544,7 @@
      "power",
      "level"
     ],
+    "device_class": "dehumidifier",
     "entity": "humidifier.bedroom_dehumidifier",
     "kind": "dehumidifier",
     "levels": {
@@ -569,6 +573,7 @@
     "can": [
      "motion"
     ],
+    "device_class": "blind",
     "entity": "cover.bedroom_blinds",
     "kind": "shade",
     "levels": {},
