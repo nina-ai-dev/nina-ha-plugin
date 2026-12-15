@@ -43,6 +43,9 @@ T ha_cover_gate ha_cover open
 T ha_cover_window ha_cover open
 T ha_cover_damper ha_cover open
 T ha_lock ha_entity open
+T ha_valve ha_entity base
+T ha_valve_water ha_valve open
+T ha_valve_gas ha_valve open
 T ha_switch ha_entity base
 T ha_switch_outlet ha_switch open
 T ha_switch_switch ha_switch open
@@ -127,6 +130,8 @@ h *ha_switch_unclassed function
 h *ha_timer timer
 h *ha_todo record
 h *ha_vacuum cleaning
+h *ha_valve_gas closure
+h *ha_valve_water closure
 h *ha_weather weather
 h *ha_zone place
 H measures
