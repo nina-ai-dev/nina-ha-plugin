@@ -4,8 +4,11 @@
 catalog air_port 1.
 include "ontology/port/ha.llp".   % Home Assistant's tree (her terms come with it)
 
-% what its units are to her: a recuperator is HA's fans (fan.<unit>_supply_fan, _extract_fan), and so airs; its heater is
-% an HA switch (switch.<unit>_heater) that this plugin knows heats (switch_as_x): its own type under ha_switch
+% what its units are to her: a recuperator is HA's fans (fan.<unit>_supply_fan, _extract_fan), and so airs. This plugin
+% knows which fans are a recuperator's, with its presets: its own type under ha_fan (any fan is turned on and off; only a
+% recuperator has night, boost, normal and winter). Its heater is an HA switch (switch.<unit>_heater) it knows heats
+% (switch_as_x): its own type under ha_switch
+type ha_recuperator < ha_fan open.
 type ha_heater < ha_switch open.
 is_a(X, heating) :- X : ha_heater.
 
@@ -15,11 +18,11 @@ is_a(X, heating) :- X : ha_heater.
 type air_verb < offered {on off night boost normal winter_on winter_off heat_on heat_off}.
 does(on, begin, X) :- X : ha_fan.
 does(off, end, X) :- X : ha_fan.
-does(night, set, X) :- X : ha_fan.
-does(boost, set, X) :- X : ha_fan.
-does(normal, set, X) :- X : ha_fan.
-does(winter_on, set, X) :- X : ha_fan.
-does(winter_off, set, X) :- X : ha_fan.
+does(night, set, X) :- X : ha_recuperator.
+does(boost, set, X) :- X : ha_recuperator.
+does(normal, set, X) :- X : ha_recuperator.
+does(winter_on, set, X) :- X : ha_recuperator.
+does(winter_off, set, X) :- X : ha_recuperator.
 does(heat_on, begin, X) :- X : ha_heater.
 does(heat_off, end, X) :- X : ha_heater.
 % its own: no deed of hers

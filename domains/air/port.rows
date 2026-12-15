@@ -63,6 +63,7 @@ T ha_person ha_entity open
 T ha_zone ha_entity open
 T ha_weather ha_entity open
 T ha_todo ha_entity open
+T ha_recuperator ha_fan open
 T ha_heater ha_switch open
 T air_verb offered closed on off night boost normal winter_on winter_off heat_on heat_off
 T air_own own closed query
@@ -71,15 +72,17 @@ T air_sensor sensor closed out_cold
 H approved_for
 H by
 H does
-h boost set *ha_fan
+h boost set *ha_recuperator
 h heat_off end *ha_heater
 h heat_on begin *ha_heater
-h night set *ha_fan
-h normal set *ha_fan
+h night set *ha_recuperator
+h normal set *ha_recuperator
 h off end *ha_fan
+h off end *ha_recuperator
 h on begin *ha_fan
-h winter_off set *ha_fan
-h winter_on set *ha_fan
+h on begin *ha_recuperator
+h winter_off set *ha_recuperator
+h winter_on set *ha_recuperator
 H drafts
 H filled
 H fired_by
@@ -126,6 +129,7 @@ h *ha_media_player_speaker music
 h *ha_media_player_tv viewing
 h *ha_media_player_unclassed play
 h *ha_person person
+h *ha_recuperator airing
 h *ha_scene scene
 h *ha_schedule automation_definition
 h *ha_script automation_definition
