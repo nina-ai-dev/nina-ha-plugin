@@ -283,6 +283,11 @@ func TestHerMoodMovesTheLightItFollows(t *testing.T) {
 		}
 	}
 
+	// CONTROL: before the home has a mood no light follows one, and her own mood moves nothing: the rig tells a light
+	// that moved from one that did not
+	rigGlow.HerMood("lively")
+	still("her mood before any light follows one", 0)
+
 	homeCall(t, r.k, "home_scenes", map[string]any{"intent": "MOOD", "mood": "calm"}) // the home's mood: the light follows it
 	wait("a calm colour", func() bool { return n() > 0 })
 	before := n()
