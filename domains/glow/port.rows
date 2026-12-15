@@ -31,6 +31,7 @@ T ha_climate_heat_cool ha_climate open
 T ha_climate_auto ha_climate open
 T ha_humidifier ha_entity base
 T ha_humidifier_dehumidifier ha_humidifier open
+T ha_humidifier_humidifier ha_humidifier open
 T ha_cover ha_entity base
 T ha_cover_awning ha_cover open
 T ha_cover_blind ha_cover open
@@ -113,6 +114,7 @@ h *ha_cover_shutter shading
 h *ha_cover_window window
 h *ha_fan airing
 h *ha_humidifier_dehumidifier dehumidifying
+h *ha_humidifier_humidifier humidifying
 h *ha_light lighting
 h *ha_lock lock
 h *ha_media_player_projector viewing
