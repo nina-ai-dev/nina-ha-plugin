@@ -58,6 +58,8 @@ T ha_media_player_projector ha_media_player open
 T ha_media_player_speaker ha_media_player open
 T ha_media_player_receiver ha_media_player open
 T ha_media_player_unclassed ha_media_player open
+T ha_siren ha_entity open
+T ha_alarm_control_panel ha_entity open
 T ha_scene ha_entity open
 T ha_script ha_entity open
 T ha_automation ha_entity open
@@ -105,6 +107,7 @@ H gives
 H happened
 H hosted
 H is_a
+h *ha_alarm_control_panel guarding
 h *ha_automation automation_definition
 h *ha_calendar calendar
 h *ha_climate_auto climate
@@ -139,6 +142,7 @@ h *ha_recuperator airing
 h *ha_scene scene
 h *ha_schedule automation_definition
 h *ha_script automation_definition
+h *ha_siren alarming
 h *ha_switch_outlet function
 h *ha_switch_switch function
 h *ha_switch_unclassed function
