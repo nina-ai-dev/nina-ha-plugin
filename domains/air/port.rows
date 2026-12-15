@@ -18,6 +18,8 @@ T notion - base
 T report - open
 T sensor - base
 T skill - base
+T ha_recuperator individual open
+T ha_heater individual open
 T air_verb offered closed on off night boost normal winter_on winter_off heat_on heat_off
 T air_own own closed query
 T air_notion notion closed ventilation heater
@@ -25,15 +27,15 @@ T air_sensor sensor closed out_cold
 H approved_for
 H by
 H does
-h boost set airing
-h heat_off end heating
-h heat_on begin heating
-h night set airing
-h normal set airing
-h off end airing
-h on begin airing
-h winter_off set airing
-h winter_on set airing
+h boost set *ha_recuperator
+h heat_off end *ha_heater
+h heat_on begin *ha_heater
+h night set *ha_recuperator
+h normal set *ha_recuperator
+h off end *ha_recuperator
+h on begin *ha_recuperator
+h winter_off set *ha_recuperator
+h winter_on set *ha_recuperator
 H drafts
 H filled
 H fired_by
@@ -51,6 +53,8 @@ H gives
 H happened
 H hosted
 H is_a
+h *ha_heater heating
+h *ha_recuperator airing
 H measures
 h out_cold temperature outside low
 H notes

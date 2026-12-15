@@ -5,13 +5,17 @@ catalog glow_port 1.
 include "ontology/port/terms.llp".
 
 % its verbs that are deeds of hers
+% what its lamps are to her: each one lights
+type ha_light < individual open.
+is_a(X, lighting) :- X : ha_light.
+
 type glow_verb < offered {colour something again off brighter dimmer}.
-does(colour, set, lighting).
-does(something, begin, lighting).
-does(again, begin, lighting).
-does(off, end, lighting).
-does(brighter, raise, lighting).
-does(dimmer, lower, lighting).
+does(colour, set, X) :- X : ha_light.
+does(something, begin, X) :- X : ha_light.
+does(again, begin, X) :- X : ha_light.
+does(off, end, X) :- X : ha_light.
+does(brighter, raise, X) :- X : ha_light.
+does(dimmer, lower, X) :- X : ha_light.
 type glow_slot < slot {repeat}.
 type glow_setting < setting {last}.
 type glow_report < report {her_glow}.
@@ -26,5 +30,5 @@ persons(dimmer).
 happened(her_glow, tune, mood).
 % its notions, each tied to one class of hers
 type glow_notion < notion {bedroom_light expression}.
-stands_for(bedroom_light, broad, lighting).
+stands_for(bedroom_light, broad, X) :- X : ha_light.
 stands_for(expression, broad, mood).

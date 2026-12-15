@@ -4,19 +4,25 @@
 catalog air_port 1.
 include "ontology/port/terms.llp".
 
+% what its units are to her: every one of them airs (a recuperator), and its heater heats
+type ha_recuperator < individual open.
+is_a(X, airing) :- X : ha_recuperator.
+type ha_heater < individual open.
+is_a(X, heating) :- X : ha_heater.
+
 % its verbs that are deeds of hers
 % A person names the verb. where is for her own proposal to set the airing: it must say which of the five it means, or
 % it is ambiguous, and nothing is done.
 type air_verb < offered {on off night boost normal winter_on winter_off heat_on heat_off}.
-does(on, begin, airing).
-does(off, end, airing).
-does(night, set, airing).
-does(boost, set, airing).
-does(normal, set, airing).
-does(winter_on, set, airing).
-does(winter_off, set, airing).
-does(heat_on, begin, heating).
-does(heat_off, end, heating).
+does(on, begin, X) :- X : ha_recuperator.
+does(off, end, X) :- X : ha_recuperator.
+does(night, set, X) :- X : ha_recuperator.
+does(boost, set, X) :- X : ha_recuperator.
+does(normal, set, X) :- X : ha_recuperator.
+does(winter_on, set, X) :- X : ha_recuperator.
+does(winter_off, set, X) :- X : ha_recuperator.
+does(heat_on, begin, X) :- X : ha_heater.
+does(heat_off, end, X) :- X : ha_heater.
 % its own: no deed of hers
 type air_own < own {query}.
 type air_slot < slot {speed winter}.

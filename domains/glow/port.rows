@@ -18,18 +18,19 @@ T notion - base
 T report - open
 T sensor - base
 T skill - base
+T ha_light individual open
 T glow_verb offered closed colour something again off brighter dimmer
 T glow_report report closed her_glow
 T glow_notion notion closed bedroom_light expression
 H approved_for
 H by
 H does
-h again begin lighting
-h brighter raise lighting
-h colour set lighting
-h dimmer lower lighting
-h off end lighting
-h something begin lighting
+h again begin *ha_light
+h brighter raise *ha_light
+h colour set *ha_light
+h dimmer lower *ha_light
+h off end *ha_light
+h something begin *ha_light
 H drafts
 H filled
 H fired_by
@@ -45,6 +46,7 @@ H happened
 h her_glow tune mood
 H hosted
 H is_a
+h *ha_light lighting
 H measures
 H notes
 H opens_wait
@@ -72,7 +74,7 @@ H runs
 H shows
 H signs
 H stands_for
-h bedroom_light broad lighting
+h bedroom_light broad *ha_light
 h expression broad mood
 H tells
 H told_by
