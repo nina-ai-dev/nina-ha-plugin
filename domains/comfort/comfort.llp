@@ -131,10 +131,9 @@ stage serve {
   humid_unsure [dyn] : got_humid(R) * $damp(maybe_humid, R) -o noted(R).
 }
 
-#init stopped(u1) 1
-#init stopped(u2) 1
-#init power(off, u1) 1
-#init power(off, u2) 1
-#init heater_off(u1) 1
-#init heater_off(u2) 1
+#member room r1 r4
+#member ventilator u1 u2
+#init stopped(U) 1
+#init power(off, U) 1
+#init heater_off(U) 1
 #steps 4

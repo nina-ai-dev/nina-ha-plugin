@@ -102,9 +102,6 @@ func (c Candidate) AppendJSON(b []byte, html bool) []byte {
 func (r Report) AppendJSON(b []byte, html bool) []byte {
 	b = jx.Strings(append(b, `{"bound":`...), r.Bound, html)
 	b = jx.Strings(append(b, `,"skipped":`...), r.Skipped, html)
-	if len(r.Overflow) > 0 {
-		b = jx.Strings(append(b, `,"overflow":`...), r.Overflow, html)
-	}
 	b = append(b, `,"candidates":`...)
 	if r.Candidates == nil {
 		b = append(b, "null"...)

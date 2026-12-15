@@ -8,7 +8,7 @@ import (
 )
 
 // Result is one discovery as her persona keeps it: the map's JSON (world/home.map.json's form), its report's JSON
-// (home.discovery.json: her settings show its candidates), a line for her log and what did not fit.
+// (home.discovery.json: her settings show its candidates), a line for her log.
 type Result struct {
 	Map, Report []byte
 	Summary     string
@@ -28,11 +28,7 @@ func Run(reg Registries, prev, overrides []byte) (*Result, error) {
 	doc := "Discovered from Home Assistant's registries (nina-ha-plugin discover/): do not edit, correct it in home.overrides."
 	r := &Result{Map: m.JSON(doc), Report: append(jx.Indent(nil, jx.Marshal(rep), "", " "), '\n'),
 		Summary: strconv.Itoa(len(m.Rooms)) + " rooms, " + strconv.Itoa(len(m.Lights)) + " lights, " + strconv.Itoa(len(m.Units)) +
-			" ventilation units, " + strconv.Itoa(len(m.TVs)) + " TVs; " + strconv.Itoa(len(rep.Skipped)) + " left out, " +
-			strconv.Itoa(len(rep.Overflow)) + " did not fit"}
-	for _, o := range rep.Overflow {
-		r.Notes = append(r.Notes, "no slot: "+o)
-	}
+			" ventilation units, " + strconv.Itoa(len(m.TVs)) + " TVs; " + strconv.Itoa(len(rep.Skipped)) + " left out"}
 	return r, nil
 }
 

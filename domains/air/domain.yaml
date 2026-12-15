@@ -1,8 +1,9 @@
-# The two recuperators over roles u1, u2; world/home.map.json binds them to Home Assistant.
+# The ventilation units of the home, as many as it has; world/home.map.json binds them to Home Assistant.
 display: the ventilation
 line: "the ventilation: read whether a recuperator is running and its current speed mode (QUERY), change settings, or get advice when it turns cold outside"
 voice: own
 program: air.llp
+carried: rules   # its units arrive with the home (metis-lang spec/21 §5)
 host: nina_world.host:air   # the runtime's world host (interfaces/README.md): SITL sitl/nina_world, nina-live its own
 intent: {spec: intent.yaml}
 clock: {beats: 1, period: 1}

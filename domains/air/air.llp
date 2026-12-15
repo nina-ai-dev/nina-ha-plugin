@@ -25,20 +25,20 @@ include "air_fan.llp".                  % a scene's wish, per unit the map place
 
 type air_act {on off night boost normal heat winter scene query}.
 
-pred normal_mode(unit) : home.
-pred night_mode(unit) : home.
-pred boost_mode(unit) : home.
-pred winter_on(unit) : home.
-pred winter_off(unit) : home.
-pred cold_out(unit) : home.
-pred mild_out(unit) : home.
-pred out_unknown(unit) : home.
-pred chilled(unit) : home.            % event: the outside air became cold
+pred normal_mode(ventilator) : home.
+pred night_mode(ventilator) : home.
+pred boost_mode(ventilator) : home.
+pred winter_on(ventilator) : home.
+pred winter_off(ventilator) : home.
+pred cold_out(ventilator) : home.
+pred mild_out(ventilator) : home.
+pred out_unknown(ventilator) : home.
+pred chilled(ventilator) : home.            % event: the outside air became cold
 
 % the outside air as the world believes it (port out_cold): P(outside <= outside_cold_c)
-pred out_cold_b(unit) : home.
+pred out_cold_b(ventilator) : home.
 type outside_level {mild_out cold_out}.
-pred outside(outside_level, unit) : home.
+pred outside(outside_level, ventilator) : home.
 
 pred cmd_air_query(unit) : home.
 pred cmd_air_on(unit) : home.
@@ -50,16 +50,16 @@ pred cmd_heater_on(unit) : home.
 pred cmd_heater_off(unit) : home.
 pred cmd_winter_on(unit) : home.
 pred cmd_winter_off(unit) : home.
-pred sweep_air_off(unit) : home.      % the away scene's wish
-pred sweep_air_night(unit) : home.    % the night scene's wish
+pred sweep_air_off(ventilator) : home.      % the away scene's wish
+pred sweep_air_night(ventilator) : home.    % the night scene's wish
 
 pred done(air_act) : home.
 pred refused(air_act) : home.
-pred switched(unit) : home.
-pred kept(unit) : home.
-pred missed(unit) : home.
-pred advise_winter(unit) : home.
-pred noted(unit) : home.
+pred switched(ventilator) : home.
+pred kept(ventilator) : home.
+pred missed(ventilator) : home.
+pred advise_winter(ventilator) : home.
+pred noted(ventilator) : home.
 
 stage serve {
   %% {U} is stopped.
@@ -231,26 +231,14 @@ stage serve {
   cold_unconfirmed [dyn] : chilled(U) * $outside(cold_out, U) * $power(unconfirmed, U) -o noted(U).
 }
 
-#init stopped(u1) 1
-#init stopped(u2) 1
-#init power(off, u1) 1
-#init power(off, u2) 1
-#init normal_mode(u1) 1
-#init normal_mode(u2) 1
-#init heater_off(u1) 1
-#init heater_off(u2) 1
-#init winter_off(u1) 1
-#init winter_off(u2) 1
-#init unit_ok(u1) 1
-#init unit_ok(u2) 1
+#member ventilator u1 u2
+#init stopped(U) 1
+#init power(off, U) 1
+#init normal_mode(U) 1
+#init heater_off(U) 1
+#init winter_off(U) 1
+#init unit_ok(U) 1
 #query done(on)
 #steps 4
 % the latches of air_fan.llp: every slot at home at the start
-#init unit_swept(u1, home) 1
-#init unit_swept(u2, home) 1
-#init unit_swept(u3, home) 1
-#init unit_swept(u4, home) 1
-#init unit_swept(u5, home) 1
-#init unit_swept(u6, home) 1
-#init unit_swept(u7, home) 1
-#init unit_swept(u8, home) 1
+#init unit_swept(U, home) 1

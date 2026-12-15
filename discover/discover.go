@@ -1,15 +1,14 @@
-// Package discover (moved from nina-live discover/, 2026-12-03: Home Assistant's, the plugin's) maps a home from Home Assistant's registries onto the rules' fixed slots (the user, 2026-11-29:
+// Package discover (moved from nina-live discover/, 2026-12-03: Home Assistant's, the plugin's) maps a home from Home Assistant's registries for the rules (the user, 2026-11-29:
 // "discover apartment topology and devices connected … enumerate the data in the Home Assistant … and mapping in the
 // semantic world"). Home Assistant keeps the home: its areas (rooms, with aliases), its devices (each in an area),
 // their entities (an entity's own area over its device's). This turns them into the home's map
-// (world/home.map.json's form): each room, light, ventilation unit and TV bound to a slot of the rules
-// (nina-narratives shared/home_map.llp: r1..r8, l1..l16, u1..u8, t1..t4), with the words a person says for it, and
-// the sensors each room has. Live state is not here: the world follows Home Assistant's states as before.
+// (world/home.map.json's form): each room, light, ventilation unit and TV under its name for the rules (r1, l7, u2,
+// t1), with the words a person says for it, and the sensors each room has. The rules' types are open
+// (nina-household-plugin shared/home_map.llp), so a home may have any number of each. Live state is not here: the world follows Home Assistant's states as before.
 //
-// A slot, once given, stays: the previous map (the last discovery's, or the hand-written one) binds its Home
-// Assistant ids to their slots, and only what is new takes a free slot. The overrides (a file the person or the
-// installer writes) add words and leave things out. What does not fit (more lights than slots) is reported, never
-// silently dropped.
+// A name, once given, stays: the previous map (the last discovery's, or the hand-written one) binds its Home
+// Assistant ids to their names, and only what is new takes a free one. The overrides (a file the person or the
+// installer writes) add words and leave things out.
 package discover
 
 import (
@@ -71,11 +70,8 @@ type Overrides struct {
 	Exclude []string            `yaml:"exclude" json:"exclude"`
 }
 
-// Slots are the rules' fixed pools (shared/home_map.llp): a section's prefix and size.
-var Slots = map[string]struct {
-	Prefix string
-	N      int
-}{"rooms": {"r", 8}, "lights": {"l", 16}, "units": {"u", 8}, "tvs": {"t", 4}}
+// prefixes: how a section's names begin.
+var prefixes = map[string]string{"rooms": "r", "lights": "l", "units": "u", "tvs": "t"}
 
 // Map is the home's map, in world/home.map.json's form.
 type Map struct {
@@ -114,11 +110,10 @@ type Thermo struct {
 	Humidity    string `json:"humidity"`
 }
 
-// Report is what the discovery did: what it bound, what it left out and why, what did not fit.
+// Report is what the discovery did: what it bound, what it left out and why.
 type Report struct {
 	Bound    []string `json:"bound"`   // "l3 light.bedroom_ceiling (bedroom)"
 	Skipped  []string `json:"skipped"` // "light.old_lamp: disabled"
-	Overflow []string `json:"overflow,omitempty"`
 	// Candidates is every room and device discovery saw, bound or not, for her settings' "what she controls" (read
 	// only: Home Assistant's token decides what she may reach; the deployment's own home.overrides exclude stays)
 	Candidates []Candidate `json:"candidates"`
@@ -131,8 +126,8 @@ type Candidate struct {
 	Kind   string `json:"kind"`             // room, light, ventilation, tv, media, sensor, heating, switch, cover, …
 	Room   string `json:"room,omitempty"`   // its room's name
 	Name   string `json:"name,omitempty"`   // her name for it
-	Slot   string `json:"slot,omitempty"`   // the rules' slot it is bound to (bound)
-	Status string `json:"status"`           // bound | excluded | skipped | overflow | unsupported (no rules for its kind yet)
+	Slot   string `json:"slot,omitempty"`   // its name for the rules (bound)
+	Status string `json:"status"`           // bound | excluded | skipped | unsupported (no rules for its kind yet)
 	Reason string `json:"reason,omitempty"` // why not bound
 }
 
@@ -380,21 +375,19 @@ func Discover(reg Registries, prev *Map, ov Overrides) (*Map, Report) {
 		tvs = append(tvs, item{key: e.ID, area: e.area, words: uniq(append(w, ov.Words[e.ID]...)), device: e.Device})
 	}
 
-	// the slots: prev's bindings kept, the new in order to the lowest free one
+	// the names: prev's bindings kept, the new in order to the lowest free one
 	m := &Map{Rooms: map[string]Room{}, Lights: map[string]Dev{}, Units: map[string]Unit{}, TVs: map[string]Dev{},
 		IR: map[string]any{}, Unnamed: unnamed, Radar: map[string]string{}, Thermometers: map[string]Thermo{},
 		Thresholds: thresholds}
 	if prev != nil && prev.Thresholds != nil {
 		m.Thresholds = prev.Thresholds
 	}
-	roomSlot := bind("rooms", rooms, prevKeys(prev, "rooms"), &rep)
+	roomSlot := bind("rooms", rooms, prevKeys(prev, "rooms"))
 	for _, r := range rooms {
-		if s, ok := roomSlot[r.key]; ok {
-			m.Rooms[s] = Room{Name: r.name, Words: r.words, Area: r.key}
-			rep.Candidates = append(rep.Candidates, Candidate{Entity: r.key, Kind: "room", Name: r.name, Slot: s, Status: "bound"})
-		}
+		s := roomSlot[r.key]
+		m.Rooms[s] = Room{Name: r.name, Words: r.words, Area: r.key}
+		rep.Candidates = append(rep.Candidates, Candidate{Entity: r.key, Kind: "room", Name: r.name, Slot: s, Status: "bound"})
 	}
-	placed := func(it item) (string, bool) { s, ok := roomSlot[it.area]; return s, ok }
 	for _, sec := range []struct {
 		name  string
 		items []item
@@ -404,13 +397,10 @@ func Discover(reg Registries, prev *Map, ov Overrides) (*Map, Report) {
 		{"units", units, func(s, r string, it item) { m.Units[s] = Unit{Room: r, Words: it.words, Prefix: it.key} }},
 		{"tvs", tvs, func(s, r string, it item) { e := it.key; m.TVs[s] = Dev{Room: r, Words: it.words, Entity: &e} }},
 	} {
-		slots := bind(sec.name, sec.items, prevKeys(prev, sec.name), &rep)
+		slots := bind(sec.name, sec.items, prevKeys(prev, sec.name))
 		for _, it := range sec.items {
-			s, ok := slots[it.key]
-			if !ok {
-				continue
-			}
-			r, _ := placed(it)
+			s := slots[it.key]
+			r := roomSlot[it.area]
 			sec.put(s, r, it)
 			rep.Bound = append(rep.Bound, s+" "+it.key+" ("+roomName[it.area]+")")
 			rep.Candidates = append(rep.Candidates, candidate(sec.name, it, roomName[it.area], s, "bound", ""))
@@ -475,35 +465,21 @@ func Discover(reg Registries, prev *Map, ov Overrides) (*Map, Report) {
 	return m, rep
 }
 
-// bind gives each item a slot of the section: its previous one when it had one (and it is free), else the lowest
-// free one, in the items' order; what finds none is reported.
-func bind(section string, items []item, prev map[string]string, rep *Report) map[string]string {
-	pool := Slots[section]
+// bind gives each item a name of the section: its previous one when it had one (and it is free), else the lowest
+// free one, in the items' order.
+func bind(section string, items []item, prev map[string]string) map[string]string {
+	prefix := prefixes[section]
 	used := map[string]bool{}
 	out := map[string]string{}
 	for _, it := range items {
-		if s, ok := prev[it.key]; ok && !used[s] && slotN(s, pool.Prefix) >= 1 && slotN(s, pool.Prefix) <= pool.N {
+		if s, ok := prev[it.key]; ok && !used[s] && slotN(s, prefix) >= 1 {
 			out[it.key], used[s] = s, true
 		}
 	}
 	for _, it := range items {
-		if _, ok := out[it.key]; ok {
-			continue
-		}
-		for i := 1; i <= pool.N; i++ {
-			s := pool.Prefix + strconv.Itoa(i)
-			if !used[s] {
+		for i := 1; out[it.key] == ""; i++ {
+			if s := prefix + strconv.Itoa(i); !used[s] {
 				out[it.key], used[s] = s, true
-				break
-			}
-		}
-		if _, ok := out[it.key]; !ok {
-			why := "the rules have " + strconv.Itoa(pool.N) + " slots"
-			rep.Overflow = append(rep.Overflow, section+" "+it.key+": "+why)
-			if section != "rooms" {
-				rep.Candidates = append(rep.Candidates, candidate(section, it, "", "", "overflow", why))
-			} else {
-				rep.Candidates = append(rep.Candidates, Candidate{Entity: it.key, Kind: "room", Name: it.name, Status: "overflow", Reason: why})
 			}
 		}
 	}

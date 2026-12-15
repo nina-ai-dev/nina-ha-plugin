@@ -148,7 +148,7 @@ class NinaHomeControlCard extends HTMLElement {
           : `<span class="muted" title="${esc(d.reason || "")}">${esc(d.name)} (seen, no rules for it yet)</span>`).join(", ") + `</div>`;
     }
     q(".list").innerHTML = h || '<div class="empty">Nothing in the home she could control.</div>';
-    const sk = cands.filter((c) => c.status === "skipped" || c.status === "overflow");
+    const sk = cands.filter((c) => c.status === "skipped");
     const det = q(".skipped"); det.hidden = !sk.length;
     det.querySelector("summary").textContent = `${sk.length} more Home Assistant has, left out (disabled, hidden, diagnostic, no room)`;
     det.querySelector("div").innerHTML = sk.map((c) => `${esc(c.name || c.entity)} <span class="muted">${esc(c.reason || c.status)}</span>`).join("<br>");

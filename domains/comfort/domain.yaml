@@ -3,6 +3,7 @@ display: the comfort advice
 line: "comfort: a room turning cold, warm or humid, and what would help; AIM keeps a room to a temperature or humidity the person names (a goal: nothing is switched), UNAIM takes it back"
 voice: third
 program: comfort.llp
+carried: rules   # its rooms and units arrive with the home (metis-lang spec/21 §5)
 host: nina_world.host:comfort   # the runtime's world host (interfaces/README.md): SITL sitl/nina_world, nina-live its own
 intent: {spec: intent.yaml}
 clock: {beats: 1, period: 1}

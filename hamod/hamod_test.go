@@ -221,7 +221,7 @@ func TestTheRegistriesAreListed(t *testing.T) {
 	}
 	rooms, _ := d.Map["rooms"].(map[string]any)
 	r1, _ := rooms["r1"].(map[string]any)
-	if d.Summary != "1 rooms, 1 lights, 0 ventilation units, 0 TVs; 0 left out, 0 did not fit" || r1["area"] != "hall" ||
+	if d.Summary != "1 rooms, 1 lights, 0 ventilation units, 0 TVs; 0 left out" || r1["area"] != "hall" ||
 		!strings.Contains(txt, `"foyer"`) || len(d.Report.Bound) != 1 {
 		t.Fatalf("%s", txt)
 	}

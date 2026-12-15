@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"flag"
 	"os"
-	"strings"
 	"testing"
 )
 
@@ -49,8 +48,8 @@ func TestTheApartmentIsDiscoveredFromItsRegistries(t *testing.T) {
 			t.Errorf("skipped lacks %q: %v", s, rep.Skipped)
 		}
 	}
-	if len(m.Rooms) != 8 || len(m.Lights) != 13 || len(m.Units) != 2 || len(m.TVs) != 2 || len(rep.Overflow) != 0 {
-		t.Errorf("rooms %d lights %d units %d tvs %d overflow %v", len(m.Rooms), len(m.Lights), len(m.Units), len(m.TVs), rep.Overflow)
+	if len(m.Rooms) != 8 || len(m.Lights) != 13 || len(m.Units) != 2 || len(m.TVs) != 2 {
+		t.Errorf("rooms %d lights %d units %d tvs %d", len(m.Rooms), len(m.Lights), len(m.Units), len(m.TVs))
 	}
 	if e := m.Lights["l10"]; e.Room != "r8" || *e.Entity != "light.kitchen_ceiling_2" {
 		t.Errorf("an entity's own area over its device's: %+v", e)
@@ -94,15 +93,15 @@ func TestTheSlotsStayAcrossDiscoveries(t *testing.T) {
 	}
 }
 
-// What does not fit is reported, never silently dropped.
-func TestWhatDoesNotFitIsReported(t *testing.T) {
+// A home has as many lights as it has: none is left out (there were 16 slots, the user: "our repetitive headache").
+func TestAHomeOfAnySize(t *testing.T) {
 	reg := Registries{Areas: []Area{{ID: "big", Name: "Hall"}}}
 	for i := 0; i < 18; i++ {
 		reg.Entities = append(reg.Entities, Entity{ID: "light.spot_" + string(rune('a'+i)), Area: "big", Platform: "x"})
 	}
 	m, rep := Discover(reg, nil, Overrides{})
-	if len(m.Lights) != 16 || len(rep.Overflow) != 2 || !strings.Contains(rep.Overflow[0], "16 slots") {
-		t.Errorf("lights %d overflow %v", len(m.Lights), rep.Overflow)
+	if len(m.Lights) != 18 || len(rep.Bound) != 18 || m.Lights["l18"].Entity == nil {
+		t.Errorf("lights %d bound %v", len(m.Lights), rep.Bound)
 	}
 }
 
