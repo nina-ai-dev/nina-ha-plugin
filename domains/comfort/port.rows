@@ -1,13 +1,14 @@
 # metis rows — catalog comfort_port v1; GENERATED, do not edit.
 W 1
 E individuals individual is_a
-E offering offered does fits told_by usual persons filled runs fired_by approved_for
-E owning own passes drafts runs
+E offering offered does fits told_by usual persons filled runs fired_by approved_for by reaches
+E owning own passes drafts runs reads hosted
 E replaying replayed replays
 E naming notion stands_for
 E reporting report reports gives raises shows proposes happened opens_wait
 E noting command notes
-E observing sensor measures
+E observing sensor tells measures reads_as signs
+E providing skill provides
 T individual class base
 T offered verb base
 T own verb open
@@ -16,11 +17,13 @@ T command - open
 T notion - base
 T report - open
 T sensor - base
+T skill - base
 T comfort_verb offered closed aim unaim
 T comfort_own own closed query
 T comfort_notion notion closed room_goal
 T comfort_sensor sensor closed present cold warm humid
 H approved_for
+H by
 H does
 h aim set climate
 h unaim set climate
@@ -32,6 +35,7 @@ h aim
 h unaim
 H gives
 H happened
+H hosted
 H is_a
 H measures
 h cold temperature here low
@@ -46,14 +50,24 @@ h query
 H persons
 h unaim
 H proposes
+H provides
 H raises
+H reaches
+H reads
+H reads_as
 H replays
 h *replayed
 H reports
 h *report
 H runs
 H shows
+H signs
 H stands_for
 h room_goal broad climate
+H tells
+h cold
+h humid
+h present
+h warm
 H told_by
 H usual
