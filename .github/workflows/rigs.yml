@@ -1,0 +1,64 @@
+# The plugin's rigs: its packages' rules run by nina-live's core on the home's built composition (glow's rig_test.go,
+# internal/concl's drift against the image). Under CI a rig runs or fails (internal/rigenv), so this job gives them
+# what they need, as on a machine: nina-live beside (its catalog/domains links ../../nina-narratives/devices, which
+# links this plugin's, the household's and Google's packages), metis-lang's metisc and libmetis_rt, the image built.
+name: rigs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rigs-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIN_METIS_LANG: 6190a0d9f7f28bbb98f9aeeec5a2db21f6e3d08e   # as certify.yml and python.yml: a bump goes in all three
+
+jobs:
+  rigs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: nina-ha-plugin}
+      - uses: actions/checkout@v4
+        with: {repository: nina-ai-dev/nina-live, ref: main, path: nina-live}
+      - uses: actions/checkout@v4
+        with: {repository: nina-ai-dev/nina-narratives, ref: main, path: nina-narratives}
+      - uses: actions/checkout@v4
+        with: {repository: nina-ai-dev/nina-household-plugin, ref: main, path: nina-household-plugin}
+      - uses: actions/checkout@v4
+        with: {repository: nina-ai-dev/nina-google-plugin, ref: main, path: nina-google-plugin}
+      - uses: actions/checkout@v4
+        with: {repository: metis-lang-dev/metis-lang, ref: '${{ env.PIN_METIS_LANG }}', path: perotheia-packages/metis-lang}
+      - uses: actions/setup-go@v5
+        with: {go-version-file: nina-ha-plugin/go.mod, cache-dependency-path: nina-ha-plugin/go.sum}
+      - name: metisc, kept between runs (by the pinned metis-lang; the same key as python.yml)
+        id: metisc
+        uses: actions/cache@v4
+        with: {path: perotheia-packages/metis-lang/src/metisc, key: "metisc-ubuntu-24.04-${{ env.PIN_METIS_LANG }}"}
+      - name: metisc (OCaml, stdlib only)
+        if: steps.metisc.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ocaml-nox
+          make -s -C perotheia-packages/metis-lang/src metisc
+      - name: libmetis_rt (cmake)
+        run: |
+          cmake -S perotheia-packages/metis-lang/runtime -B perotheia-packages/metis-lang/runtime/build > /dev/null
+          cmake --build perotheia-packages/metis-lang/runtime/build --target metis_rt -j4 > /dev/null
+      - name: the home's image (nina-live catalog/domains)
+        working-directory: nina-live/catalog/domains
+        run: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc build .
+      - name: rigs
+        working-directory: nina-ha-plugin
+        env:
+          GOWORK: 'off'
+          METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc
+          CGO_CFLAGS: -I${{ github.workspace }}/perotheia-packages/metis-lang/runtime/c
+          CGO_LDFLAGS: -L${{ github.workspace }}/perotheia-packages/metis-lang/runtime/build -Wl,-rpath,${{ github.workspace }}/perotheia-packages/metis-lang/runtime/build
+        run: go test -count=1 ./glow ./internal/concl ./internal/rigenv

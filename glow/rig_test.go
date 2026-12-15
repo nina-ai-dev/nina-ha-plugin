@@ -6,6 +6,7 @@ package glow
 
 import (
 	"context"
+	"github.com/nina-ai-dev/nina-ha-plugin/internal/rigenv"
 	"os"
 	"path/filepath"
 	"strings"
@@ -59,15 +60,13 @@ type rig struct {
 }
 
 func newRig(t *testing.T) *rig {
-	if os.Getenv("METISC") == "" {
-		t.Skip("METISC: metis-lang's metisc")
-	}
+	rigenv.Metisc(t)
 	root := os.Getenv("NINA_ROOT")
 	if root == "" {
 		root, _ = filepath.Abs("../../nina-live/catalog")
 	}
 	if _, err := os.Stat(filepath.Join(root, "domains", "build")); err != nil {
-		t.Skip("nina-live's composition image is not built (its ./build.sh)")
+		rigenv.Missing(t, "nina-live's composition image is not built (its ./build.sh; NINA_ROOT)")
 	}
 	t.Setenv("METIS_HOME_HA", "")
 	L, err := log.Open(filepath.Join(t.TempDir(), "nina.db"))

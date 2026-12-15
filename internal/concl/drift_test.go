@@ -2,6 +2,7 @@ package concl
 
 import (
 	"bufio"
+	"github.com/nina-ai-dev/nina-ha-plugin/internal/rigenv"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -37,7 +38,7 @@ func imageGround(t *testing.T) string {
 func TestWasIsWhatTheImageConcludes(t *testing.T) {
 	g := imageGround(t)
 	if g == "" {
-		t.Skip("no built image of her catalog (NINA_ROOT, or ../nina-live with ./build.sh run)")
+		rigenv.Missing(t, "no built image of her catalog (NINA_ROOT, or ../nina-live with ./build.sh run)")
 	}
 	f, err := os.Open(g)
 	if err != nil {
