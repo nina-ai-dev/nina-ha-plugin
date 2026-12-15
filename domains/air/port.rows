@@ -32,6 +32,7 @@ T ha_climate_auto ha_climate open
 T ha_humidifier ha_entity base
 T ha_humidifier_dehumidifier ha_humidifier open
 T ha_humidifier_humidifier ha_humidifier open
+T ha_water_heater ha_entity open
 T ha_cover ha_entity base
 T ha_cover_awning ha_cover open
 T ha_cover_blind ha_cover open
@@ -146,6 +147,7 @@ h *ha_todo record
 h *ha_vacuum cleaning
 h *ha_valve_gas closure
 h *ha_valve_water closure
+h *ha_water_heater water_heating
 h *ha_weather weather
 h *ha_zone place
 H known_as
