@@ -9,7 +9,7 @@ verbs:
   - {verb: MOOD, meaning: "the home's mood, light and music together (mood)"}
 slots:
   mood: string
-  except: string
+  except: {calls: home, many: true, verbs: [NIGHT, AWAY], ask: "Which room or light should I leave as it is when I apply the scene?"}
 guidance: |
   One of the three modes, from what the person says they are doing; or a mood (`mood`: calm, cozy,
   focus, lively, sleep, wake, or the person's word for it) for the light and the music together.
