@@ -10,6 +10,9 @@ include "ontology/port/ha.llp".   % Home Assistant's tree (her terms come with i
 % (switch_as_x): its own type under ha_switch
 type ha_recuperator < ha_fan open.
 type ha_heater < ha_switch open.
+% a home map's ventilation unit is a recuperator: its own label (her host declares the unit by it, never a guess)
+type air_label < label {unit}.
+known_as(X, unit) :- X : ha_recuperator.
 is_a(X, heating) :- X : ha_heater.
 
 % its verbs that are deeds of hers
@@ -41,5 +44,7 @@ stands_for(heater, broad, heating).
 % what its sensors measure
 % What its ports measure. out_cold is each unit's own outdoor sensor, and true means LOW. The rooms' temperature and
 % humidity are the comfort domain's ports. A unit that runs (unit_on) is what airs a room, not a measure of its air.
-type air_sensor < sensor {out_cold}.
+type air_sensor < sensor {out_cold heater}.
+% the unit's heater reads on: heating goes on where the unit is (her family going_on | still; s-bc9a6dee)
+signs(heater, heating).
 measures(out_cold, temperature, outside, low).

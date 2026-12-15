@@ -77,7 +77,7 @@ T ha_heater ha_switch open
 T air_verb offered closed on off night boost normal winter_on winter_off heat_on heat_off
 T air_own own closed query
 T air_notion notion closed ventilation heater
-T air_sensor sensor closed out_cold
+T air_sensor sensor closed out_cold heater
 H approved_for
 H by
 H does
@@ -183,6 +183,7 @@ h *ha_media_player_tv media_player_tv
 h *ha_media_player_unclassed media_player
 h *ha_person person
 h *ha_recuperator fan
+h *ha_recuperator unit
 h *ha_scene scene
 h *ha_schedule schedule
 h *ha_script script
@@ -217,10 +218,12 @@ h *report
 H runs
 H shows
 H signs
+h heater heating
 H stands_for
 h heater broad heating
 h ventilation broad airing
 H tells
+h heater
 h out_cold
 H told_by
 h boost speed boost
