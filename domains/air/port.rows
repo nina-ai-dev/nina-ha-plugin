@@ -149,6 +149,43 @@ h *ha_valve_water closure
 h *ha_weather weather
 h *ha_zone place
 H known_as
+h *ha_automation automation
+h *ha_calendar calendar
+h *ha_cover_awning cover_awning
+h *ha_cover_blind cover_blind
+h *ha_cover_curtain cover_curtain
+h *ha_cover_damper cover_damper
+h *ha_cover_door cover_door
+h *ha_cover_garage cover_garage
+h *ha_cover_gate cover_gate
+h *ha_cover_shade cover_shade
+h *ha_cover_shutter cover_shutter
+h *ha_cover_window cover_window
+h *ha_fan fan
+h *ha_humidifier_dehumidifier humidifier_dehumidifier
+h *ha_humidifier_humidifier humidifier_humidifier
+h *ha_light light
+h *ha_lock lock
+h *ha_media_player_projector media_player_projector
+h *ha_media_player_receiver media_player_receiver
+h *ha_media_player_speaker media_player_speaker
+h *ha_media_player_tv media_player_tv
+h *ha_media_player_unclassed media_player
+h *ha_person person
+h *ha_recuperator fan
+h *ha_scene scene
+h *ha_schedule schedule
+h *ha_script script
+h *ha_switch_outlet switch_outlet
+h *ha_switch_switch switch_switch
+h *ha_switch_unclassed switch
+h *ha_timer timer
+h *ha_todo todo
+h *ha_vacuum vacuum
+h *ha_valve_gas valve_gas
+h *ha_valve_water valve_water
+h *ha_weather weather
+h *ha_zone zone
 H measures
 h out_cold temperature outside low
 H notes
