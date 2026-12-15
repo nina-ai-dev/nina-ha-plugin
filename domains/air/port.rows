@@ -18,8 +18,52 @@ T notion - base
 T report - open
 T sensor - base
 T skill - base
-T ha_recuperator individual open
-T ha_heater individual open
+T ha_entity individual base
+T ha_light ha_entity open
+T ha_fan ha_entity open
+T ha_vacuum ha_entity open
+T ha_climate ha_entity base
+T ha_climate_heat ha_climate open
+T ha_climate_cool ha_climate open
+T ha_climate_dry ha_climate open
+T ha_climate_fan_only ha_climate open
+T ha_climate_heat_cool ha_climate open
+T ha_climate_auto ha_climate open
+T ha_humidifier ha_entity base
+T ha_humidifier_dehumidifier ha_humidifier open
+T ha_cover ha_entity base
+T ha_cover_awning ha_cover open
+T ha_cover_blind ha_cover open
+T ha_cover_curtain ha_cover open
+T ha_cover_shade ha_cover open
+T ha_cover_shutter ha_cover open
+T ha_cover_door ha_cover open
+T ha_cover_garage ha_cover open
+T ha_cover_gate ha_cover open
+T ha_cover_window ha_cover open
+T ha_cover_damper ha_cover open
+T ha_lock ha_entity open
+T ha_switch ha_entity base
+T ha_switch_outlet ha_switch open
+T ha_switch_switch ha_switch open
+T ha_switch_unclassed ha_switch open
+T ha_media_player ha_entity base
+T ha_media_player_tv ha_media_player open
+T ha_media_player_projector ha_media_player open
+T ha_media_player_speaker ha_media_player open
+T ha_media_player_receiver ha_media_player open
+T ha_media_player_unclassed ha_media_player open
+T ha_scene ha_entity open
+T ha_script ha_entity open
+T ha_automation ha_entity open
+T ha_schedule ha_entity open
+T ha_timer ha_entity open
+T ha_calendar ha_entity open
+T ha_person ha_entity open
+T ha_zone ha_entity open
+T ha_weather ha_entity open
+T ha_todo ha_entity open
+T ha_heater ha_switch open
 T air_verb offered closed on off night boost normal winter_on winter_off heat_on heat_off
 T air_own own closed query
 T air_notion notion closed ventilation heater
@@ -27,15 +71,15 @@ T air_sensor sensor closed out_cold
 H approved_for
 H by
 H does
-h boost set *ha_recuperator
+h boost set *ha_fan
 h heat_off end *ha_heater
 h heat_on begin *ha_heater
-h night set *ha_recuperator
-h normal set *ha_recuperator
-h off end *ha_recuperator
-h on begin *ha_recuperator
-h winter_off set *ha_recuperator
-h winter_on set *ha_recuperator
+h night set *ha_fan
+h normal set *ha_fan
+h off end *ha_fan
+h on begin *ha_fan
+h winter_off set *ha_fan
+h winter_on set *ha_fan
 H drafts
 H filled
 H fired_by
@@ -53,8 +97,46 @@ H gives
 H happened
 H hosted
 H is_a
+h *ha_automation automation_definition
+h *ha_calendar calendar
+h *ha_climate_auto climate
+h *ha_climate_cool cooling
+h *ha_climate_dry dehumidifying
+h *ha_climate_fan_only airing
+h *ha_climate_heat heating
+h *ha_climate_heat_cool climate
+h *ha_cover_awning shading
+h *ha_cover_blind shading
+h *ha_cover_curtain shading
+h *ha_cover_damper airing
+h *ha_cover_door door
+h *ha_cover_garage door
+h *ha_cover_gate door
+h *ha_cover_shade shading
+h *ha_cover_shutter shading
+h *ha_cover_window window
+h *ha_fan airing
 h *ha_heater heating
-h *ha_recuperator airing
+h *ha_humidifier_dehumidifier dehumidifying
+h *ha_light lighting
+h *ha_lock lock
+h *ha_media_player_projector viewing
+h *ha_media_player_receiver music
+h *ha_media_player_speaker music
+h *ha_media_player_tv viewing
+h *ha_media_player_unclassed play
+h *ha_person person
+h *ha_scene scene
+h *ha_schedule automation_definition
+h *ha_script automation_definition
+h *ha_switch_outlet function
+h *ha_switch_switch function
+h *ha_switch_unclassed function
+h *ha_timer timer
+h *ha_todo record
+h *ha_vacuum cleaning
+h *ha_weather weather
+h *ha_zone place
 H measures
 h out_cold temperature outside low
 H notes

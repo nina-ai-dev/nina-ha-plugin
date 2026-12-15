@@ -2,25 +2,24 @@
 % Not here yet: confirms (see the lights' bridge): a done verb is "sent", and nothing is noted of it. And reports:
 % what the units do with no request (a scene's sweep) is the world's register's to tell (RUNTIME step 2).
 catalog air_port 1.
-include "ontology/port/terms.llp".
+include "ontology/port/ha.llp".   % Home Assistant's tree (her terms come with it)
 
-% what its units are to her: every one of them airs (a recuperator), and its heater heats
-type ha_recuperator < individual open.
-is_a(X, airing) :- X : ha_recuperator.
-type ha_heater < individual open.
+% what its units are to her: a recuperator is HA's fans (fan.<unit>_supply_fan, _extract_fan), and so airs; its heater is
+% an HA switch (switch.<unit>_heater) that this plugin knows heats (switch_as_x): its own type under ha_switch
+type ha_heater < ha_switch open.
 is_a(X, heating) :- X : ha_heater.
 
 % its verbs that are deeds of hers
 % A person names the verb. where is for her own proposal to set the airing: it must say which of the five it means, or
 % it is ambiguous, and nothing is done.
 type air_verb < offered {on off night boost normal winter_on winter_off heat_on heat_off}.
-does(on, begin, X) :- X : ha_recuperator.
-does(off, end, X) :- X : ha_recuperator.
-does(night, set, X) :- X : ha_recuperator.
-does(boost, set, X) :- X : ha_recuperator.
-does(normal, set, X) :- X : ha_recuperator.
-does(winter_on, set, X) :- X : ha_recuperator.
-does(winter_off, set, X) :- X : ha_recuperator.
+does(on, begin, X) :- X : ha_fan.
+does(off, end, X) :- X : ha_fan.
+does(night, set, X) :- X : ha_fan.
+does(boost, set, X) :- X : ha_fan.
+does(normal, set, X) :- X : ha_fan.
+does(winter_on, set, X) :- X : ha_fan.
+does(winter_off, set, X) :- X : ha_fan.
 does(heat_on, begin, X) :- X : ha_heater.
 does(heat_off, end, X) :- X : ha_heater.
 % its own: no deed of hers

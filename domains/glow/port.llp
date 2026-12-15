@@ -2,13 +2,10 @@
 % The person's bedroom-light commands are lighting. Nina's her_glow rule expresses her existing mood. No intent verb
 % addresses her_glow. It still runs on the host's her_mood input and respects a chosen colour.
 catalog glow_port 1.
-include "ontology/port/terms.llp".
+include "ontology/port/ha.llp".   % Home Assistant's tree (her terms come with it)
 
 % its verbs that are deeds of hers
-% what its lamps are to her: each one lights
-type ha_light < individual open.
-is_a(X, lighting) :- X : ha_light.
-
+% its lamps are HA's lights (ha_light, in ha.llp): each one lights
 type glow_verb < offered {colour something again off brighter dimmer}.
 does(colour, set, X) :- X : ha_light.
 does(something, begin, X) :- X : ha_light.
