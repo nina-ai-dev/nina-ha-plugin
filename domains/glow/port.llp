@@ -1,0 +1,30 @@
+% glow: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% The person's bedroom-light commands are lighting. Nina's her_glow rule expresses her existing mood. No intent verb
+% addresses her_glow. It still runs on the host's her_mood input and respects a chosen colour.
+catalog glow_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+type glow_verb < offered {colour something again off brighter dimmer}.
+does(colour, set, lighting).
+does(something, begin, lighting).
+does(again, begin, lighting).
+does(off, end, lighting).
+does(brighter, raise, lighting).
+does(dimmer, lower, lighting).
+type glow_slot < slot {repeat}.
+type glow_setting < setting {last}.
+type glow_report < report {her_glow}.
+% A host that confirms the change caused by her_glow can report the expression on this port.
+persons(colour).
+persons(something).
+told_by(again, repeat, last).
+persons(again).
+persons(off).
+persons(brighter).
+persons(dimmer).
+happened(her_glow, tune, mood).
+% its notions, each tied to one class of hers
+type glow_notion < notion {bedroom_light expression}.
+stands_for(bedroom_light, broad, lighting).
+stands_for(expression, broad, mood).

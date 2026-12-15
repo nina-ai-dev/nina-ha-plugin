@@ -1,0 +1,26 @@
+% comfort: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% It answers a question, gives advice, and keeps a person's goal for a room (the world's: the degree is not a rule's).
+% It switches nothing. The rooms' sensors are its ports.
+catalog comfort_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+% a goal for a room's air: stated, and taken back. Both set it: who may not state it may not take it back either (a
+% guest may end things, and not this). She never takes a person's goal back herself
+type comfort_verb < offered {aim unaim}.
+does(aim, set, climate).
+does(unaim, set, climate).
+% its own: no deed of hers
+type comfort_own < own {query}.
+persons(unaim).
+% its notions, each tied to one class of hers
+type comfort_notion < notion {room_goal}.
+stands_for(room_goal, broad, climate).
+% what its sensors measure
+% What its ports measure. cold and warm are two thresholds on one temperature: when neither is true, that alone is no
+% reading that the room is fair. Its unit_on is no measure of a quality.
+type comfort_sensor < sensor {present cold warm humid}.
+measures(present, presence, here, high).
+measures(cold, temperature, here, low).
+measures(warm, temperature, here, high).
+measures(humid, humidity, here, high).

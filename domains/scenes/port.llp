@@ -1,0 +1,25 @@
+% scenes: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% A set is nothing that goes on, so nothing is noted or confirmed. What night or away changes for her (part, the rest
+% that is assumed) is the world's register's to tell from the mode, also when the home changes it with no request
+% (arrive). Not here yet: that report (RUNTIME 1.3).
+catalog scenes_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+% The mode is set, and where tells its three verbs apart. The mood is another deed (tune) on another class: a guest
+% may change the mood and not the mode (the user, 2026-12-01). A proposal of hers must say which mood.
+type scenes_verb < offered {night away home mood}.
+does(night, set, scene).
+does(away, set, scene).
+does(home, set, scene).
+does(mood, tune, mood).
+type scenes_slot < slot {mode mood}.
+type scenes_setting < setting {night away home}.
+told_by(night, mode, night).
+told_by(away, mode, away).
+told_by(home, mode, home).
+told_by(mood, mood, any).
+% its notions, each tied to one class of hers
+type scenes_notion < notion {mode mood}.
+stands_for(mode, broad, scene).
+stands_for(mood, exact, mood).

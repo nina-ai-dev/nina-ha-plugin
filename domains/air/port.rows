@@ -1,0 +1,72 @@
+# metis rows — catalog air_port v1; GENERATED, do not edit.
+W 1
+E offering offered does fits told_by usual persons filled runs fired_by approved_for
+E owning own passes drafts runs
+E replaying replayed replays
+E naming notion stands_for
+E reporting report reports gives raises shows proposes happened opens_wait
+E noting command notes
+E observing sensor measures
+T offered verb base
+T own verb open
+T replayed verb open
+T command - open
+T notion - base
+T report - open
+T sensor - base
+T air_verb offered closed on off night boost normal winter_on winter_off heat_on heat_off
+T air_own own closed query
+T air_notion notion closed ventilation heater
+T air_sensor sensor closed out_cold
+H approved_for
+H does
+h boost set airing
+h heat_off end heating
+h heat_on begin heating
+h night set airing
+h normal set airing
+h off end airing
+h on begin airing
+h winter_off set airing
+h winter_on set airing
+H drafts
+H filled
+H fired_by
+H fits
+h boost
+h heat_off
+h heat_on
+h night
+h normal
+h off
+h on
+h winter_off
+h winter_on
+H gives
+H happened
+H measures
+h out_cold temperature outside low
+H notes
+H opens_wait
+H passes
+h *own
+h query
+H persons
+H proposes
+H raises
+H replays
+h *replayed
+H reports
+h *report
+H runs
+H shows
+H stands_for
+h heater broad heating
+h ventilation broad airing
+H told_by
+h boost speed boost
+h night speed night
+h normal speed normal
+h winter_off winter off
+h winter_on winter on
+H usual

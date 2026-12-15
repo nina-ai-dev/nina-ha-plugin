@@ -1,0 +1,57 @@
+# metis rows — catalog scenes_port v1; GENERATED, do not edit.
+W 1
+E offering offered does fits told_by usual persons filled runs fired_by approved_for
+E owning own passes drafts runs
+E replaying replayed replays
+E naming notion stands_for
+E reporting report reports gives raises shows proposes happened opens_wait
+E noting command notes
+E observing sensor measures
+T offered verb base
+T own verb open
+T replayed verb open
+T command - open
+T notion - base
+T report - open
+T sensor - base
+T scenes_verb offered closed night away home mood
+T scenes_notion notion closed mode mood
+H approved_for
+H does
+h away set scene
+h home set scene
+h mood tune mood
+h night set scene
+H drafts
+H filled
+H fired_by
+H fits
+h away
+h home
+h mood
+h night
+H gives
+H happened
+H measures
+H notes
+H opens_wait
+H passes
+h *own
+H persons
+H proposes
+H raises
+H replays
+h *replayed
+H reports
+h *report
+H runs
+H shows
+H stands_for
+h mode broad scene
+h mood exact mood
+H told_by
+h away mode away
+h home mode home
+h mood mood any
+h night mode night
+H usual

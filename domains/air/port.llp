@@ -1,0 +1,37 @@
+% air: what it is in Nina's terms (nina-narratives ontology/port/port.llp). Its rows: port.rows (metisc --rows).
+% Not here yet: confirms (see the lights' bridge): a done verb is "sent", and nothing is noted of it. And reports:
+% what the units do with no request (a scene's sweep) is the world's register's to tell (RUNTIME step 2).
+catalog air_port 1.
+include "ontology/port/terms.llp".
+
+% its verbs that are deeds of hers
+% A person names the verb. where is for her own proposal to set the airing: it must say which of the five it means, or
+% it is ambiguous, and nothing is done.
+type air_verb < offered {on off night boost normal winter_on winter_off heat_on heat_off}.
+does(on, begin, airing).
+does(off, end, airing).
+does(night, set, airing).
+does(boost, set, airing).
+does(normal, set, airing).
+does(winter_on, set, airing).
+does(winter_off, set, airing).
+does(heat_on, begin, heating).
+does(heat_off, end, heating).
+% its own: no deed of hers
+type air_own < own {query}.
+type air_slot < slot {speed winter}.
+type air_setting < setting {night boost normal on off}.
+told_by(night, speed, night).
+told_by(boost, speed, boost).
+told_by(normal, speed, normal).
+told_by(winter_on, winter, on).
+told_by(winter_off, winter, off).
+% its notions, each tied to one class of hers
+type air_notion < notion {ventilation heater}.
+stands_for(ventilation, broad, airing).
+stands_for(heater, broad, heating).
+% what its sensors measure
+% What its ports measure. out_cold is each unit's own outdoor sensor, and true means LOW. The rooms' temperature and
+% humidity are the comfort domain's ports. A unit that runs (unit_on) is what airs a room, not a measure of its air.
+type air_sensor < sensor {out_cold}.
+measures(out_cold, temperature, outside, low).
