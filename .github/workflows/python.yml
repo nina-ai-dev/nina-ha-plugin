@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PIN_METIS_LANG: 79a0944d07117d071915ccd3abb9fce50916a650   # as certify.yml: a bump goes in both
+  PIN_METIS_LANG: 9472496ddf9791c3badad3a0d92cc82547af2745   # as certify.yml: a bump goes in both
 
 jobs:
   pytest:
