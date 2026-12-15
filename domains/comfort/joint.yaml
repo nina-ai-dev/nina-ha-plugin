@@ -27,7 +27,11 @@ steps:
     tell: ["became(humidity,here,high)", "at(cooking,here)", "at(rain,outside)", "level_is(humidity,outside,high)"]
     says: []
     going: {}
-  - say: "the control: stale air from the cooking is hers"
-    tell: ["became(freshness,here,low)", "at(cooking,here)"]
+  - say: "the control: stale air from the cooking is hers (the world: no airing goes on here)"
+    tell: ["became(freshness,here,low)", "at(cooking,here)", "still(airing,here)"]
     says: ["propose(begin,airing)"]
+    going: {}
+  - say: "stale air again, and the airing goes on here already: there is nothing to begin (R13)"
+    tell: ["became(freshness,here,low)", "at(cooking,here)", "going_on(airing,here)"]
+    says: []
     going: {}
