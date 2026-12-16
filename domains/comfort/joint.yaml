@@ -35,3 +35,17 @@ steps:
     tell: ["became(freshness,here,low)", "at(cooking,here)", "going_on(airing,here)"]
     says: []
     going: {}
+  # A room turned cold is her ontology's (remedy's reading alone, nina-controller 2026-12-16): comfort's cold rules are
+  # retired. Nothing known explains it, so what the room has that pushes it back is advised, for a person to decide.
+  - say: "it turns cold, the room's unit runs without its heater: she advises heating, a person decides"
+    tell: ["became(temperature,here,low)", "going_on(airing,here)", "still(heating,here)"]
+    says: ["suggest(begin,heating)"]
+    going: {}
+  - say: "the control: cold, and the heating goes on already: nothing to begin, nothing advised"
+    tell: ["became(temperature,here,low)", "going_on(heating,here)"]
+    says: []
+    going: {}
+  - say: "the control: cold, and the room has no heating: nothing advised (it stays the model's question)"
+    tell: ["became(temperature,here,low)"]
+    says: []
+    going: {}
