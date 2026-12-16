@@ -155,9 +155,9 @@ func TestAWindowsContactReadsWindowOpen(t *testing.T) {
 }
 
 // A siren and an alarm panel are devices of their rooms of their own kinds (siren, alarm: metis-worlds home.Kinds),
-// turned on and off as their power: a siren by siren.turn_on and turn_off, an alarm armed away and disarmed. An
-// alarm reads on in any way armed, off disarmed. CONTROL: a panel that cannot arm away has no power (nothing her
-// verbs could carry), and a siren's turn_on stays its own.
+// each with acts of its own: a siren sounded and silenced (siren.turn_on, turn_off), an alarm armed away and disarmed.
+// An alarm reads on in any way armed, off disarmed. CONTROL: a panel that cannot arm away has no power (nothing her
+// verbs could carry); no turn_on or turn_off reaches a siren or an alarm, and sound and arm no lamp.
 func TestASirenAndAnAlarmPanelAreTheirOwnKinds(t *testing.T) {
 	reg := Registries{Areas: []Area{{ID: "hall", Name: "Hall"}},
 		Devices: []Device{{ID: "s", Area: "hall", Name: "Hall siren"}, {ID: "p", Area: "hall", Name: "House alarm"},
@@ -186,9 +186,11 @@ func TestASirenAndAnAlarmPanelAreTheirOwnKinds(t *testing.T) {
 	if q == nil || q["kind"] != "alarm" || len(q["can"].([]any)) != 0 {
 		t.Errorf("CONTROL: a panel that cannot arm away can be ordered: %v", q)
 	}
-	for _, c := range [][3]string{{"turn_on", "alarm_control_panel.house", "alarm_control_panel.alarm_arm_away"},
-		{"turn_off", "alarm_control_panel.house", "alarm_control_panel.alarm_disarm"},
-		{"turn_on", "siren.hall", "siren.turn_on"}, {"turn_off", "siren.hall", "siren.turn_off"}} {
+	for _, c := range [][3]string{{"arm", "alarm_control_panel.house", "alarm_control_panel.alarm_arm_away"},
+		{"disarm", "alarm_control_panel.house", "alarm_control_panel.alarm_disarm"},
+		{"sound", "siren.hall", "siren.turn_on"}, {"silence", "siren.hall", "siren.turn_off"},
+		{"turn_on", "alarm_control_panel.house", ""}, {"turn_off", "alarm_control_panel.house", ""},
+		{"turn_on", "siren.hall", ""}, {"turn_off", "siren.hall", ""}, {"sound", "light.hall", ""}, {"arm", "light.hall", ""}} {
 		if got, _, why := Carry(Thing{}, c[0], c[1], "", "", nil); got != c[2] {
 			t.Errorf("%s %s: %q (%s), want %s", c[0], c[1], got, why, c[2])
 		}

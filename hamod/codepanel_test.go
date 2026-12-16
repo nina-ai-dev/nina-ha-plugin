@@ -16,7 +16,7 @@ func TestAnAlarmThatAsksForACodeIsNotTaken(t *testing.T) {
 	p, h, _ := wired(t, f, nil)
 	h.pump(p, 100*time.Millisecond)
 	f.took()
-	for _, act := range []string{"turn_on", "turn_off"} {
+	for _, act := range []string{"arm", "disarm"} {
 		txt, e := tool(p, "nina_home_do", map[string]any{"act": act, "entity": "alarm_control_panel.house"})
 		if e || !strings.Contains(txt, `"ok":false`) || !strings.Contains(txt, "requires a code") {
 			t.Errorf("%s on a panel that asks for a code: %s (error %v), want not taken, with its why", act, txt, e)

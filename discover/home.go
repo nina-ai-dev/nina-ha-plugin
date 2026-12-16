@@ -712,8 +712,12 @@ func (h Home) Reads() []string {
 
 // services: an order's act → the service of the entity's own domain that carries it.
 var services = map[string]map[string]string{
-	"turn_on": {"": "turn_on", "alarm_control_panel": "alarm_arm_away"}, "turn_off": {"": "turn_off", "alarm_control_panel": "alarm_disarm"}, "open": {"": "open_cover"}, "shut": {"": "close_cover"},
+	"turn_on": {"": "turn_on", "siren": "", "alarm_control_panel": ""}, "turn_off": {"": "turn_off", "siren": "", "alarm_control_panel": ""}, "open": {"": "open_cover"}, "shut": {"": "close_cover"},
 	"stop": {"cover": "stop_cover", "media_player": "media_stop"}, "play": {"": "media_play"}, "pause": {"": "media_pause"},
+	// a siren's and an alarm's acts are their own (metis-worlds home.Acts): no turn_on reaches either, and they reach
+	// nothing else
+	"sound": {"siren": "turn_on"}, "silence": {"siren": "turn_off"},
+	"arm": {"alarm_control_panel": "alarm_arm_away"}, "disarm": {"alarm_control_panel": "alarm_disarm"},
 }
 
 // Carry: an order of the world's as Home Assistant's action: (service, data), or the reason it cannot be carried.
@@ -730,7 +734,7 @@ func Carry(t Thing, act, entity, what, value string, attrs map[string]any) (stri
 		if !ok {
 			v, ok = s[""]
 		}
-		if !ok {
+		if !ok || v == "" { // "": the domain's acts are its own, and this is not one (a siren's, an alarm's)
 			return "", nil, act + " is not " + dom + "'s"
 		}
 		return dom + "." + v, map[string]any{}, ""
