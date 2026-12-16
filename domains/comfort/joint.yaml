@@ -49,3 +49,17 @@ steps:
     tell: ["became(temperature,here,low)"]
     says: []
     going: {}
+  # A room turned warm is hers too (nina-controller, 2026-12-16: the ontology wins): comfort's warm rules are retired.
+  # Airing is advised for warmth only when the outside air is known to be cooler; with the outside unknown, nothing.
+  - say: "it turns warm, cooler outside, the room's unit stopped: she advises airing, a person decides"
+    tell: ["became(temperature,here,high)", "level_is(temperature,outside,low)", "still(airing,here)"]
+    says: ["suggest(begin,airing)"]
+    going: {}
+  - say: "the control: warm, and nothing is known of the outside: no airing advised (it stays the model's question)"
+    tell: ["became(temperature,here,high)", "still(airing,here)"]
+    says: []
+    going: {}
+  - say: "the control: warm, cooler outside, and the airing goes on already: nothing to begin"
+    tell: ["became(temperature,here,high)", "level_is(temperature,outside,low)", "going_on(airing,here)"]
+    says: []
+    going: {}

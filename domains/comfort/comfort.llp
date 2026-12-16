@@ -97,18 +97,9 @@ stage serve {
   unaim_unknown [dyn] : cmd_unaim(rx) -o refused(aim).
 
   % ── advice on an edge, given on a sure level only; a doubtful one is noted, never advised on ──
-  % A room turned cold is advised on by her ontology (nina-narratives remedy's reading alone: heating where the room
-  % has it and none goes on), so comfort's cold rules are retired (nina-controller, 2026-12-16; comfort/joint.yaml).
-  %% {R} is getting warm and its ventilation is stopped: shall I start it?
-  warm_start [dyn] : got_warm(R) * $heat(warm, R) * $unit_in(U, R) * $power(off, U) -o advise_air(R).
-  %% {R} is getting warm; its ventilation is already running.
-  warm_running [dyn] : got_warm(R) * $heat(warm, R) * $unit_in(U, R) * $power(on, U) -o noted(R).
-  %% {R} is getting warm; its ventilation has not confirmed its last switch, so I advise nothing yet.
-  warm_unconfirmed [dyn] : got_warm(R) * $heat(warm, R) * $unit_in(U, R) * $power(unconfirmed, U) -o noted(R).
-  %% {R} is getting warm and has no ventilation unit: opening a window would help.
-  warm_no_unit [dyn] : got_warm(R) * $heat(warm, R) * $no_unit(R) -o advise_open(R).
-  %% {R} may be getting warm; the reading is borderline, so I advise nothing yet.
-  warm_unsure [dyn] : got_warm(R) * $heat(maybe_warm, R) -o noted(R).
+  % A room turned cold or warm is advised on by her ontology (nina-narratives remedy's reading alone: what the room has
+  % that pushes it back and is not going; airing for warmth only when the outside air is known to be cooler), so
+  % comfort's cold and warm rules are retired (nina-controller, 2026-12-16; comfort/joint.yaml). Humidity stays here.
   %% {R} is getting humid and its ventilation is stopped: shall I start it?
   humid_start [dyn] : got_humid(R) * $damp(humid, R) * $unit_in(U, R) * $power(off, U) -o advise_air(R).
   %% {R} is getting humid; its ventilation is already running.
