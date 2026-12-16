@@ -35,6 +35,17 @@ var capabilities = []string{"power", "level", "mode", "motion", "halt", "playbac
 var presenceClasses = []string{"occupancy", "presence", "motion"}
 var airClasses = map[string]string{"temperature": "temperature", "humidity": "humidity"}
 
+// roomMeasures: what an entity measures of the area it is in, by Home Assistant's own entity model (a room variable
+// → the state attribute): a climate's current_temperature and current_humidity, a humidifier's current_humidity are
+// measured in the room it keeps. Its target of the same quantity (temperature, humidity) is a level, its setting,
+// never this. A water heater's current_temperature is its water's, not the room's: none. Declared only where its
+// state reports it (a thermostat with no sensor of its own has none); the world reads it as the room's where the
+// room has no sensor of its own (metis-worlds home: DDevice.Measures).
+var roomMeasures = map[string]map[string]string{
+	"climate":    {"temperature": "current_temperature", "humidity": "current_humidity"},
+	"humidifier": {"humidity": "current_humidity"},
+}
+
 // settingDomains: an entity of these domains, of the config category, is a setting of its device.
 var settingDomains = []string{"number", "select", "switch"}
 
@@ -563,6 +574,15 @@ func HomeOf(reg Registries) Home {
 			"levels": lv, "modes": md, "words": []any{}, "settings": []any{}}
 		if fn, _ := attrs(e)["friendly_name"].(string); fn != "" {
 			d["words"] = []any{fn}
+		}
+		ms := map[string]any{}
+		for q, attr := range roomMeasures[dom] {
+			if _, ok := fnum(attrs(e)[attr]); ok {
+				ms[q] = attr
+			}
+		}
+		if len(ms) > 0 {
+			d["measures"] = ms
 		}
 		if c := class(e); c != "" { // its device class: with its domain, the label of its kind in her ontology (ha.llp known_as)
 			d["device_class"] = c

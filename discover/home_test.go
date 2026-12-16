@@ -122,7 +122,7 @@ func TestALightsBrightnessIsToldAsAPercentage(t *testing.T) {
 func TestAWindowsContactReadsWindowOpen(t *testing.T) {
 	window, door := map[string]any{"device_class": "window"}, map[string]any{"device_class": "door"}
 	reg := Registries{Areas: []Area{{ID: "kitchen", Name: "Kitchen"}},
-		Devices: []Device{{ID: "w", Area: "kitchen", Name: "Kitchen window"}, {ID: "d", Area: "kitchen", Name: "Back door"}},
+		Devices:  []Device{{ID: "w", Area: "kitchen", Name: "Kitchen window"}, {ID: "d", Area: "kitchen", Name: "Back door"}},
 		Entities: []Entity{{ID: "binary_sensor.kitchen_window", Device: "w", UID: "e-w"}, {ID: "binary_sensor.back_door", Device: "d", UID: "e-d"}},
 		States: []State{{ID: "binary_sensor.kitchen_window", State: "off", Attributes: window},
 			{ID: "binary_sensor.back_door", State: "off", Attributes: door}}}
@@ -194,5 +194,43 @@ func TestASirenAndAnAlarmPanelAreTheirOwnKinds(t *testing.T) {
 		if got, _, why := Carry(Thing{}, c[0], c[1], "", "", nil); got != c[2] {
 			t.Errorf("%s %s: %q (%s), want %s", c[0], c[1], got, why, c[2])
 		}
+	}
+}
+
+// A THERMOSTAT MEASURES ITS ROOM, AND ITS TARGET IS ITS SETTING (the Fire, 2026-12-16: a thermostat's target was read
+// as the room's temperature, and the room had no thermometer). A climate whose state reports current_temperature and
+// current_humidity declares them as what it measures of its room; its temperature attribute stays its level.
+// CONTROLS: a thermostat whose state reports no current_temperature declares none; a water heater's
+// current_temperature is its water's, never the room's.
+func TestAThermostatMeasuresItsRoom(t *testing.T) {
+	climate := map[string]any{"supported_features": 1.0, "min_temp": 7.0, "max_temp": 30.0, "temperature": 28.0,
+		"current_temperature": 18.0, "current_humidity": 40.0, "hvac_modes": []any{"off", "heat"}}
+	bare := map[string]any{"supported_features": 1.0, "min_temp": 7.0, "max_temp": 30.0, "temperature": 21.0, "hvac_modes": []any{"off", "heat"}}
+	boiler := map[string]any{"supported_features": 1.0, "min_temp": 30.0, "max_temp": 75.0, "temperature": 60.0, "current_temperature": 55.0}
+	reg := Registries{Areas: []Area{{ID: "living", Name: "Living room"}, {ID: "hall", Name: "Hall"}, {ID: "utility", Name: "Utility"}},
+		Devices: []Device{{ID: "c", Area: "living", Name: "Heating"}, {ID: "b", Area: "hall", Name: "Hall heating"}, {ID: "w", Area: "utility", Name: "Boiler"}},
+		Entities: []Entity{{ID: "climate.living", Device: "c", UID: "e-c"}, {ID: "climate.hall", Device: "b", UID: "e-b"},
+			{ID: "water_heater.boiler", Device: "w", UID: "e-w"}},
+		States: []State{{ID: "climate.living", State: "heat", Attributes: climate}, {ID: "climate.hall", State: "heat", Attributes: bare},
+			{ID: "water_heater.boiler", State: "eco", Attributes: boiler}}}
+	b, _ := json.Marshal(HomeOf(reg).Home["devices"])
+	var devs []map[string]any
+	json.Unmarshal(b, &devs)
+	by := map[string]map[string]any{}
+	for _, d := range devs {
+		by[d["entity"].(string)] = d
+	}
+	want := map[string]any{"temperature": "current_temperature", "humidity": "current_humidity"}
+	if d := by["climate.living"]; d == nil || !reflect.DeepEqual(d["measures"], want) {
+		t.Fatalf("the thermostat's measures: %v, want %v", d, want)
+	}
+	if lv, _ := by["climate.living"]["levels"].(map[string]any)["temperature"].(map[string]any); lv == nil || lv["from"] != "temperature" {
+		t.Errorf("the thermostat's setting: %v, want its level read from temperature", by["climate.living"]["levels"])
+	}
+	if d := by["climate.hall"]; d == nil || d["measures"] != nil {
+		t.Errorf("CONTROL: a thermostat that reports no measure declares %v", d)
+	}
+	if d := by["water_heater.boiler"]; d == nil || d["measures"] != nil {
+		t.Errorf("CONTROL: the boiler's water is its room's: %v", d)
 	}
 }
