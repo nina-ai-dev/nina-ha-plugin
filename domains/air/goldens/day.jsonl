@@ -52,11 +52,11 @@
 {"clock": "beat"}
 {"id": "c14", "domain": "air", "verb": "BOOST", "args": {"device": "fan"}}
 {"clock": "beat"}
-{"world": ["-mode(u2,normal)", "+mode(u2,boost)"], "id": "m1"}
+{"world": ["-preset(u2,normal)", "+preset(u2,boost)"], "id": "m1"}
 {"clock": "beat"}
 {"id": "n1", "domain": "air", "verb": "NIGHT", "args": {"device": "lab ventilation"}}
 {"clock": "beat"}
-{"world": ["-mode(u2,boost)", "+mode(u2,night)"], "id": "m2"}
+{"world": ["-preset(u2,boost)", "+preset(u2,night)"], "id": "m2"}
 {"clock": "beat"}
 {"id": "b1", "domain": "air", "verb": "BOOST", "args": {"device": "lab ventilation"}}
 {"clock": "beat"}
