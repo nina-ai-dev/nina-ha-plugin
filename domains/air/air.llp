@@ -11,7 +11,7 @@
 % weather): a unit without one holds no outside atom, so the advice does not fire.
 %
 % The host keeps the families: running | stopped (the likeliest power: a refusal's blocker),
-% normal_mode | night_mode | boost_mode (the preset), heater_on | heater_off, winter_on | winter_off,
+% mode(U, M) (the preset: one of normal, night, boost), heater_on | heater_off, winter_on | winter_off,
 % unit_ok | unit_missing, cold_out | mild_out | out_unknown (with hysteresis; no rule reads them now).
 % chilled(U) is the edge into cold outside air (from trusted readings only), for one beat.
 catalog air 1.
@@ -25,9 +25,13 @@ include "air_fan.llp".                  % a scene's wish, per unit the map place
 
 type air_act {on off night boost normal heat winter scene query}.
 
-pred normal_mode(ventilator) : home.
-pred night_mode(ventilator) : home.
-pred boost_mode(ventilator) : home.
+type air_mode {normal night boost}.        % a unit's preset
+pred mode(ventilator, air_mode) : home.    % the unit's preset now: one mode for each unit, the host's (was a
+                                           % predicate for each mode)
+% two different modes: static, so that a refusal that is the same from either of two modes is one rule
+bwd other_mode(air_mode, air_mode).
+other_mode(normal, night). other_mode(normal, boost). other_mode(night, normal). other_mode(night, boost).
+other_mode(boost, normal). other_mode(boost, night).
 pred winter_on(ventilator) : home.
 pred winter_off(ventilator) : home.
 pred cold_out(ventilator) : home.
@@ -67,11 +71,11 @@ stage serve {
   %% {U} is stopped.
   query_stopped [dyn] : cmd_air(query, U) * $power(off, U) * $unit_ok(U) -o done(query).
   %% {U} is running at normal speed.
-  query_normal [dyn] : cmd_air(query, U) * $power(on, U) * $normal_mode(U) * $unit_ok(U) -o done(query).
+  query_normal [dyn] : cmd_air(query, U) * $power(on, U) * $mode(U, normal) * $unit_ok(U) -o done(query).
   %% {U} is running in night mode.
-  query_night [dyn] : cmd_air(query, U) * $power(on, U) * $night_mode(U) * $unit_ok(U) -o done(query).
+  query_night [dyn] : cmd_air(query, U) * $power(on, U) * $mode(U, night) * $unit_ok(U) -o done(query).
   %% {U} is running in boost mode.
-  query_boost [dyn] : cmd_air(query, U) * $power(on, U) * $boost_mode(U) * $unit_ok(U) -o done(query).
+  query_boost [dyn] : cmd_air(query, U) * $power(on, U) * $mode(U, boost) * $unit_ok(U) -o done(query).
   %% I can't confirm whether {U} is running yet.
   query_unconfirmed [dyn] : cmd_air(query, U) * $power(unconfirmed, U) * $unit_ok(U) -o refused(query).
   %% I can't tell whether {U} is running: it does not answer.
@@ -105,53 +109,41 @@ stage serve {
 
   % ── the presets: a unit the world believes running only ──
   %% I set {U} to night mode: quiet and slow.
-  air_night [dyn] : cmd_air(night, U) * $power(on, U) * normal_mode(U) * $unit_ok(U) -o night_mode(U) * done(night).
+  air_night [dyn] : cmd_air(night, U) * $power(on, U) * mode(U, normal) * $unit_ok(U) -o mode(U, night) * done(night).
   %% I set {U} from boost to night mode.
-  air_night_from_boost [dyn] : cmd_air(night, U) * $power(on, U) * boost_mode(U) * $unit_ok(U) -o night_mode(U) * done(night).
+  air_night_from_boost [dyn] : cmd_air(night, U) * $power(on, U) * mode(U, boost) * $unit_ok(U) -o mode(U, night) * done(night).
   %% {U} is already in night mode.
-  night_already [dyn] : cmd_air(night, U) * $night_mode(U) -o refused(night).
+  night_already [dyn] : cmd_air(night, U) * $mode(U, night) -o refused(night).
   %% I boost {U} for a while.
-  air_boost [dyn] : cmd_air(boost, U) * $power(on, U) * normal_mode(U) * $unit_ok(U) -o boost_mode(U) * done(boost).
+  air_boost [dyn] : cmd_air(boost, U) * $power(on, U) * mode(U, normal) * $unit_ok(U) -o mode(U, boost) * done(boost).
   %% I boost {U} out of night mode.
-  air_boost_from_night [dyn] : cmd_air(boost, U) * $power(on, U) * night_mode(U) * $unit_ok(U) -o boost_mode(U) * done(boost).
+  air_boost_from_night [dyn] : cmd_air(boost, U) * $power(on, U) * mode(U, night) * $unit_ok(U) -o mode(U, boost) * done(boost).
   %% {U} is already on boost.
-  boost_already [dyn] : cmd_air(boost, U) * $boost_mode(U) -o refused(boost).
+  boost_already [dyn] : cmd_air(boost, U) * $mode(U, boost) -o refused(boost).
   %% I take {U} out of night mode.
-  normal_from_night [dyn] : cmd_air(normal, U) * night_mode(U) * $unit_ok(U) -o normal_mode(U) * done(normal).
+  normal_from_night [dyn] : cmd_air(normal, U) * mode(U, night) * $unit_ok(U) -o mode(U, normal) * done(normal).
   %% I take {U} off boost.
-  normal_from_boost [dyn] : cmd_air(normal, U) * boost_mode(U) * $unit_ok(U) -o normal_mode(U) * done(normal).
+  normal_from_boost [dyn] : cmd_air(normal, U) * mode(U, boost) * $unit_ok(U) -o mode(U, normal) * done(normal).
   %% {U} is already at its normal speed.
-  normal_already [dyn] : cmd_air(normal, U) * $normal_mode(U) -o refused(normal).
+  normal_already [dyn] : cmd_air(normal, U) * $mode(U, normal) -o refused(normal).
   %% I can't set night mode: {U} is stopped. Start it first.
-  night_stopped [dyn] : cmd_air(night, U) * $power(off, U) * $stopped(U) * $normal_mode(U) -o refused(night).
+  night_stopped [dyn] : cmd_air(night, U) * $power(off, U) * $stopped(U) * $mode(U, M) * other_mode(M, night) -o refused(night).
   %% I can't boost: {U} is stopped. Start it first.
-  boost_stopped [dyn] : cmd_air(boost, U) * $power(off, U) * $stopped(U) * $normal_mode(U) -o refused(boost).
-  %% I can't set night mode: {U} is stopped. Start it first.
-  night_stopped_boost [dyn] : cmd_air(night, U) * $power(off, U) * $stopped(U) * $boost_mode(U) -o refused(night).
-  %% I can't boost: {U} is stopped. Start it first.
-  boost_stopped_night [dyn] : cmd_air(boost, U) * $power(off, U) * $stopped(U) * $night_mode(U) -o refused(boost).
+  boost_stopped [dyn] : cmd_air(boost, U) * $power(off, U) * $stopped(U) * $mode(U, M) * other_mode(M, boost) -o refused(boost).
   %% I can't set night mode yet: {U} has not confirmed whether it runs. Ask me again in a moment.
-  night_unconfirmed [dyn] : cmd_air(night, U) * $power(unconfirmed, U) * $normal_mode(U) -o refused(night).
-  %% I can't set night mode yet: {U} has not confirmed whether it runs. Ask me again in a moment.
-  night_unconfirmed_boost [dyn] : cmd_air(night, U) * $power(unconfirmed, U) * $boost_mode(U) -o refused(night).
+  night_unconfirmed [dyn] : cmd_air(night, U) * $power(unconfirmed, U) * $mode(U, M) * other_mode(M, night) -o refused(night).
   %% I can't boost yet: {U} has not confirmed whether it runs. Ask me again in a moment.
-  boost_unconfirmed [dyn] : cmd_air(boost, U) * $power(unconfirmed, U) * $normal_mode(U) -o refused(boost).
-  %% I can't boost yet: {U} has not confirmed whether it runs. Ask me again in a moment.
-  boost_unconfirmed_night [dyn] : cmd_air(boost, U) * $power(unconfirmed, U) * $night_mode(U) -o refused(boost).
+  boost_unconfirmed [dyn] : cmd_air(boost, U) * $power(unconfirmed, U) * $mode(U, M) * other_mode(M, boost) -o refused(boost).
   % a unit that does not answer: each change the rules above would make is refused (2026-12-01: they left these
   % requests untaken, and nobody was told). What needs no change (already so, stopped, not confirmed) is said as before.
   %% I can't set night mode: {U} does not answer.
-  night_missing [dyn] : cmd_air(night, U) * $power(on, U) * $normal_mode(U) * $unit_missing(U) -o refused(night).
-  %% I can't set night mode: {U} does not answer.
-  night_missing_boost [dyn] : cmd_air(night, U) * $power(on, U) * $boost_mode(U) * $unit_missing(U) -o refused(night).
+  night_missing [dyn] : cmd_air(night, U) * $power(on, U) * $mode(U, M) * other_mode(M, night) * $unit_missing(U) -o refused(night).
   %% I can't boost: {U} does not answer.
-  boost_missing [dyn] : cmd_air(boost, U) * $power(on, U) * $normal_mode(U) * $unit_missing(U) -o refused(boost).
-  %% I can't boost: {U} does not answer.
-  boost_missing_night [dyn] : cmd_air(boost, U) * $power(on, U) * $night_mode(U) * $unit_missing(U) -o refused(boost).
+  boost_missing [dyn] : cmd_air(boost, U) * $power(on, U) * $mode(U, M) * other_mode(M, boost) * $unit_missing(U) -o refused(boost).
   %% I can't take {U} out of night mode: it does not answer.
-  normal_missing_night [dyn] : cmd_air(normal, U) * $night_mode(U) * $unit_missing(U) -o refused(normal).
+  normal_missing_night [dyn] : cmd_air(normal, U) * $mode(U, night) * $unit_missing(U) -o refused(normal).
   %% I can't take {U} off boost: it does not answer.
-  normal_missing_boost [dyn] : cmd_air(normal, U) * $boost_mode(U) * $unit_missing(U) -o refused(normal).
+  normal_missing_boost [dyn] : cmd_air(normal, U) * $mode(U, boost) * $unit_missing(U) -o refused(normal).
 
   % ── the heater warms the air the unit brings in: it runs only with the fans ──
   %% I turn on the heater of {U}.
@@ -196,15 +188,15 @@ stage serve {
   %% I leave {U} for the scene: it has not confirmed its last switch yet.
   sweep_air_unconfirmed [dyn] : sweep_air_off(U) * $power(unconfirmed, U) -o missed(U).
   %% I set {U} to night mode for the night.
-  sweep_night [dyn] : sweep_air_night(U) * $power(on, U) * normal_mode(U) * $unit_ok(U) -o night_mode(U) * switched(U).
+  sweep_night [dyn] : sweep_air_night(U) * $power(on, U) * mode(U, normal) * $unit_ok(U) -o mode(U, night) * switched(U).
   %% I set {U} from boost to night mode for the night.
-  sweep_night_boost [dyn] : sweep_air_night(U) * $power(on, U) * boost_mode(U) * $unit_ok(U) -o night_mode(U) * switched(U).
+  sweep_night_boost [dyn] : sweep_air_night(U) * $power(on, U) * mode(U, boost) * $unit_ok(U) -o mode(U, night) * switched(U).
   %% {U} is already quiet for the night.
-  sweep_night_kept [dyn] : sweep_air_night(U) * $night_mode(U) -o kept(U).
+  sweep_night_kept [dyn] : sweep_air_night(U) * $mode(U, night) -o kept(U).
   %% {U} is stopped: nothing to quiet for the night.
-  sweep_night_stopped [dyn] : sweep_air_night(U) * $power(off, U) * $normal_mode(U) -o kept(U).
+  sweep_night_stopped [dyn] : sweep_air_night(U) * $power(off, U) * $mode(U, normal) -o kept(U).
   %% I leave {U} for the night: it has not confirmed its last switch yet.
-  sweep_night_unconfirmed [dyn] : sweep_air_night(U) * $power(unconfirmed, U) * $normal_mode(U) -o missed(U).
+  sweep_night_unconfirmed [dyn] : sweep_air_night(U) * $power(unconfirmed, U) * $mode(U, normal) -o missed(U).
 
   % ── advice: the outside air turned cold (a reading the world trusts: taken after the warm-up) ──
   %% It turned cold outside and {U} is bringing it in without winter mode: shall I switch winter mode on?
@@ -220,7 +212,7 @@ stage serve {
 #member ventilator u1 u2
 #init stopped(U) 1
 #init power(off, U) 1
-#init normal_mode(U) 1
+#init mode(U, normal) 1
 #init heater_off(U) 1
 #init winter_off(U) 1
 #init unit_ok(U) 1
