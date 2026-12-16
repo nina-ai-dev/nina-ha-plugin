@@ -153,3 +153,44 @@ func TestAWindowsContactReadsWindowOpen(t *testing.T) {
 		t.Errorf("CONTROL: the door's contact is not unmodelled: %v", h.Unmodelled)
 	}
 }
+
+// A siren and an alarm panel are devices of their rooms of their own kinds (siren, alarm: metis-worlds home.Kinds),
+// turned on and off as their power: a siren by siren.turn_on and turn_off, an alarm armed away and disarmed. An
+// alarm reads on in any way armed, off disarmed. CONTROL: a panel that cannot arm away has no power (nothing her
+// verbs could carry), and a siren's turn_on stays its own.
+func TestASirenAndAnAlarmPanelAreTheirOwnKinds(t *testing.T) {
+	reg := Registries{Areas: []Area{{ID: "hall", Name: "Hall"}},
+		Devices: []Device{{ID: "s", Area: "hall", Name: "Hall siren"}, {ID: "p", Area: "hall", Name: "House alarm"},
+			{ID: "q", Area: "hall", Name: "Old panel"}},
+		Entities: []Entity{{ID: "siren.hall", Device: "s", UID: "e-s"}, {ID: "alarm_control_panel.house", Device: "p", UID: "e-p"},
+			{ID: "alarm_control_panel.old", Device: "q", UID: "e-q"}},
+		States: []State{{ID: "siren.hall", State: "off", Attributes: map[string]any{"supported_features": 3.0}},
+			{ID: "alarm_control_panel.house", State: "armed_home", Attributes: map[string]any{"supported_features": 3.0}},
+			{ID: "alarm_control_panel.old", State: "disarmed", Attributes: map[string]any{"supported_features": 1.0}}}}
+	h := HomeOf(reg)
+	b, _ := json.Marshal(h.Home["devices"])
+	var devs []map[string]any
+	json.Unmarshal(b, &devs)
+	by := map[string]map[string]any{}
+	for _, d := range devs {
+		by[d["entity"].(string)] = d
+	}
+	s, p, q := by["siren.hall"], by["alarm_control_panel.house"], by["alarm_control_panel.old"]
+	if s == nil || s["kind"] != "siren" || !reflect.DeepEqual(s["can"], []any{"power"}) {
+		t.Errorf("the siren: %v", s)
+	}
+	want := map[string]any{"power": map[string]any{"*": "on", "disarmed": "off"}}
+	if p == nil || p["kind"] != "alarm" || !reflect.DeepEqual(p["can"], []any{"power"}) || !reflect.DeepEqual(p["read"], want) {
+		t.Errorf("the alarm: %v, want an alarm with power that reads %v", p, want)
+	}
+	if q == nil || q["kind"] != "alarm" || len(q["can"].([]any)) != 0 {
+		t.Errorf("CONTROL: a panel that cannot arm away can be ordered: %v", q)
+	}
+	for _, c := range [][3]string{{"turn_on", "alarm_control_panel.house", "alarm_control_panel.alarm_arm_away"},
+		{"turn_off", "alarm_control_panel.house", "alarm_control_panel.alarm_disarm"},
+		{"turn_on", "siren.hall", "siren.turn_on"}, {"turn_off", "siren.hall", "siren.turn_off"}} {
+		if got, _, why := Carry(Thing{}, c[0], c[1], "", "", nil); got != c[2] {
+			t.Errorf("%s %s: %q (%s), want %s", c[0], c[1], got, why, c[2])
+		}
+	}
+}

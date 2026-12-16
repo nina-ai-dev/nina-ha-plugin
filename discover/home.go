@@ -25,7 +25,9 @@ type Floor struct {
 }
 
 // The world's closed vocabularies: the kinds, the capabilities.
-var homeKinds = []string{"light", "climate", "fan", "humidifier", "dehumidifier", "shade", "door", "water_heater", "player", "switch"}
+// siren and alarm (an alarm_control_panel): sounded and silenced, armed and disarmed, as their power (metis-worlds home.Kinds)
+var homeKinds = []string{"light", "climate", "fan", "humidifier", "dehumidifier", "shade", "door", "water_heater", "player", "switch",
+	"siren", "alarm"}
 var capabilities = []string{"power", "level", "mode", "motion", "halt", "playback"}
 
 // presenceClasses: a binary sensor of these classes in an area is the room's presence; airClasses: a sensor's class →
@@ -94,6 +96,8 @@ func worldKind(dom, class string) string {
 		return "humidifier"
 	case "media_player":
 		return "player"
+	case "alarm_control_panel":
+		return "alarm"
 	case "binary_sensor":
 		if class == "window" { // a window's contact: read, never carried (its reading: window_open)
 			return "sensor"
@@ -291,6 +295,14 @@ func features(dom string, a map[string]any) ([]string, map[string]Level, map[str
 		if f&4 != 0 {
 			level("position", "cover.set_cover_position", "position", 0.0, 100.0, nil)
 		}
+	case "siren": // SirenEntityFeature: TURN_ON 1, TURN_OFF 2
+		if f&3 != 0 {
+			caps["power"] = true
+		}
+	case "alarm_control_panel": // AlarmControlPanelEntityFeature ARM_AWAY 2: on is armed away; disarming every panel has
+		if f&2 != 0 {
+			caps["power"] = true
+		}
 	case "water_heater":
 		if f&8 != 0 {
 			caps["power"] = true
@@ -336,7 +348,9 @@ func features(dom string, a map[string]any) ([]string, map[string]Level, map[str
 	return out, levels, modes
 }
 
-var offStates = map[string][]string{"climate": {"off"}, "water_heater": {"off"}, "media_player": {"off", "standby"}}
+// an alarm is on in any way armed (arming, pending, triggered too), off disarmed
+var offStates = map[string][]string{"climate": {"off"}, "water_heater": {"off"}, "media_player": {"off", "standby"},
+	"alarm_control_panel": {"disarmed"}}
 
 // read: how the entity's state is read (the world's DDevice.Read): variable → Home Assistant's state → the value. A
 // window's contact reads window_open, the sensor her devices port names (signs(window_open, airing)): on while open.
@@ -698,7 +712,7 @@ func (h Home) Reads() []string {
 
 // services: an order's act → the service of the entity's own domain that carries it.
 var services = map[string]map[string]string{
-	"turn_on": {"": "turn_on"}, "turn_off": {"": "turn_off"}, "open": {"": "open_cover"}, "shut": {"": "close_cover"},
+	"turn_on": {"": "turn_on", "alarm_control_panel": "alarm_arm_away"}, "turn_off": {"": "turn_off", "alarm_control_panel": "alarm_disarm"}, "open": {"": "open_cover"}, "shut": {"": "close_cover"},
 	"stop": {"cover": "stop_cover", "media_player": "media_stop"}, "play": {"": "media_play"}, "pause": {"": "media_pause"},
 }
 
