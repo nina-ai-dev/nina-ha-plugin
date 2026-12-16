@@ -94,6 +94,11 @@ func worldKind(dom, class string) string {
 		return "humidifier"
 	case "media_player":
 		return "player"
+	case "binary_sensor":
+		if class == "window" { // a window's contact: read, never carried (its reading: window_open)
+			return "sensor"
+		}
+		return ""
 	}
 	if has(homeKinds, dom) {
 		return dom
@@ -333,9 +338,13 @@ func features(dom string, a map[string]any) ([]string, map[string]Level, map[str
 
 var offStates = map[string][]string{"climate": {"off"}, "water_heater": {"off"}, "media_player": {"off", "standby"}}
 
-// read: how the entity's state is read (the world's DDevice.Read): variable → Home Assistant's state → the value.
-func read(dom string, caps []string) map[string]any {
+// read: how the entity's state is read (the world's DDevice.Read): variable → Home Assistant's state → the value. A
+// window's contact reads window_open, the sensor her devices port names (signs(window_open, airing)): on while open.
+func read(dom, class string, caps []string) map[string]any {
 	out := map[string]any{}
+	if dom == "binary_sensor" && class == "window" {
+		out["window_open"] = map[string]any{"on": "on", "off": "off"}
+	}
 	if has(caps, "power") {
 		p := map[string]any{"*": "on"}
 		offs := offStates[dom]
@@ -536,7 +545,7 @@ func HomeOf(reg Registries) Home {
 			}
 			md[n] = map[string]any{"options": strs(o), "from": from(n)}
 		}
-		d := map[string]any{"uid": e.UID, "name": said, "kind": k, "entity": e.ID, "can": strs(caps), "read": read(dom, caps),
+		d := map[string]any{"uid": e.UID, "name": said, "kind": k, "entity": e.ID, "can": strs(caps), "read": read(dom, class(e), caps),
 			"levels": lv, "modes": md, "words": []any{}, "settings": []any{}}
 		if fn, _ := attrs(e)["friendly_name"].(string); fn != "" {
 			d["words"] = []any{fn}

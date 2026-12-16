@@ -115,3 +115,41 @@ func TestALightsBrightnessIsToldAsAPercentage(t *testing.T) {
 		t.Fatal("a state with nothing to tell otherwise is told as it is")
 	}
 }
+
+// A window's contact (a binary_sensor of device class window) is a device of its room that reads window_open, the
+// sensor her devices port names (signs(window_open, airing)): on while the window is open. It is read, never carried:
+// no capability, no mode, nothing to order. CONTROL: a door's contact is no window (no nearest class): unmodelled.
+func TestAWindowsContactReadsWindowOpen(t *testing.T) {
+	window, door := map[string]any{"device_class": "window"}, map[string]any{"device_class": "door"}
+	reg := Registries{Areas: []Area{{ID: "kitchen", Name: "Kitchen"}},
+		Devices: []Device{{ID: "w", Area: "kitchen", Name: "Kitchen window"}, {ID: "d", Area: "kitchen", Name: "Back door"}},
+		Entities: []Entity{{ID: "binary_sensor.kitchen_window", Device: "w", UID: "e-w"}, {ID: "binary_sensor.back_door", Device: "d", UID: "e-d"}},
+		States: []State{{ID: "binary_sensor.kitchen_window", State: "off", Attributes: window},
+			{ID: "binary_sensor.back_door", State: "off", Attributes: door}}}
+	h := HomeOf(reg)
+	b, _ := json.Marshal(h.Home["devices"])
+	var devs []map[string]any
+	json.Unmarshal(b, &devs)
+	if len(devs) != 1 {
+		t.Fatalf("devices %v, want the window's contact alone", devs)
+	}
+	d := devs[0]
+	want := map[string]any{"window_open": map[string]any{"on": "on", "off": "off"}}
+	if d["entity"] != "binary_sensor.kitchen_window" || d["kind"] != "sensor" || d["device_class"] != "window" || d["room"] != "kitchen" ||
+		!reflect.DeepEqual(d["read"], want) {
+		t.Errorf("the window's contact: %v, want a sensor of the kitchen that reads %v", d, want)
+	}
+	if len(d["can"].([]any)) != 0 || len(d["modes"].(map[string]any)) != 0 || len(d["levels"].(map[string]any)) != 0 {
+		t.Errorf("the window's contact can be ordered: can %v modes %v levels %v", d["can"], d["modes"], d["levels"])
+	}
+	found := false
+	for _, u := range h.Unmodelled {
+		found = found || u.Entity == "binary_sensor.back_door"
+		if u.Entity == "binary_sensor.kitchen_window" {
+			t.Errorf("the window's contact is unmodelled: %v", u)
+		}
+	}
+	if !found {
+		t.Errorf("CONTROL: the door's contact is not unmodelled: %v", h.Unmodelled)
+	}
+}
