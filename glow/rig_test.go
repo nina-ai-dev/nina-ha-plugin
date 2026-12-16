@@ -163,7 +163,7 @@ func TestTheBedroomLightOnTheSameRules(t *testing.T) {
 	}
 	homeCall(t, r.k, "home_glow", map[string]any{"intent": "COLOUR", "colour": "amber", "words": "amber"})
 	waitSaid("set LED Geiling lights to amber; set LED Geiling lights to 35 percent")
-	waitHeard(t, r.v, "The bedroom light goes amber, 35%")
+	waitHeard(t, r.v, "On: amber, 35%") // the output's lifted rule (output_domain.llp) says it, the host adds its level
 	homeCall(t, r.k, "home_glow", map[string]any{"intent": "COLOUR", "colour": "something cosy", "words": "something cosy"})
 	waitSaid("set LED Geiling lights to")
 	time.Sleep(300 * time.Millisecond)

@@ -264,7 +264,7 @@ func (h *Glow) OnEvent(name string, args []string, payload map[string]any) {
 }
 
 // OnConcluded: what one of the glow's rules concluded (glow.llp, taste_domain.llp): engage(O, W) a colour begins, and
-// why it is this one (moody(M) beside it: for that mood); release the light goes off; brighter, dimmer; learned(O),
+// why it is this one (moody(M) beside it: for that mood); release the light goes off; stepped(up | down) brighter or dimmer; learned(O),
 // forgot(O) evidence for and against a colour.
 func (h *Glow) OnConcluded(_ string, effects []string, payload map[string]any) {
 	h.init()
@@ -297,13 +297,15 @@ func (h *Glow) OnConcluded(_ string, effects []string, payload map[string]any) {
 		h.cur = nil
 		h.say("turn off " + h.light())
 	}
-	if _, ok := concl.Of(effects, "brighter"); ok {
-		h.bright = min(100, h.bright+20)
-		h.say("set " + h.light() + " to " + strconv.Itoa(h.bright) + " percent")
-	}
-	if _, ok := concl.Of(effects, "dimmer"); ok {
-		h.bright = max(5, h.bright-20)
-		h.say("set " + h.light() + " to " + strconv.Itoa(h.bright) + " percent")
+	if s, ok := concl.First(effects, "stepped"); ok { // a step of its output (output_domain.llp): up brighter, down dimmer
+		switch s {
+		case "up":
+			h.bright = min(100, h.bright+20)
+			h.say("set " + h.light() + " to " + strconv.Itoa(h.bright) + " percent")
+		case "down":
+			h.bright = max(5, h.bright-20)
+			h.say("set " + h.light() + " to " + strconv.Itoa(h.bright) + " percent")
+		}
 	}
 	if _, ok := concl.Of(effects, "learned"); ok && h.cur != nil {
 		h.prefer(h.cur.p.id(), h.Mood, 1)

@@ -12,14 +12,9 @@ include "../shared/home_world.llp".
 include "../iface/home.llp".
 include "../shared/offers.llp".   % the colours (gx_colour: the person's own words)
 include "../taste_domain.llp".
+include "../output_domain.llp".   % a colour by name, brighter and dimmer: an output's, lifted
+include "../output_mood.llp".     % on with the home's mood, and changing with it
 
-pred cmd_glow(offer) : home.
-pred cmd_brighter : home.
-pred cmd_dimmer : home.
-pred brighter : home.
-pred dimmer : home.
-pred mood_pick(mood, offer) : home.    % the host: the colour each mood would take now
-pred moody(mood) : home.
 % Nina's own mood (her temperament, the persona; the user 2026-11-25: "mood is changed, the lighting
 % has to change"): the host says it (her_mood, in the home's moods), and says who the light on is
 % following: a mood (follows: hers, or the home's set by the person or a routine) or the person's
@@ -29,28 +24,12 @@ pred follows : home.
 pred chosen : home.
 
 stage serve {
-  %% The bedroom light goes {O}.
-  glow [dyn] : cmd_glow(O) * idle -o active(O) * on * engage(O, asked) * ok.
-  %% The bedroom light changes to {O}.
-  reglow [dyn] : cmd_glow(O) * on -o changing * next_on(O) * engage(O, asked) * ok.
-  %% For a {M} mood: {O}.
-  mood_glow_on [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * idle * $mood_pick(M, O) -o moodseen(M) * active(O) * on * engage(O, of_mood) * moody(M).
-  %% The mood turns {M}: {O}.
-  mood_glow_change [dyn] : $home_mood(yes, M) * moodseen(X) * othermood(X, M) * on * $mood_pick(M, O) -o moodseen(M) * changing * next_on(O) * engage(O, of_mood) * moody(M).
   %% My mood turns {M}, and the light with it: {O}.
   her_glow [dyn] : her_mood(M) * on * $follows * $mood_pick(M, O) -o changing * next_on(O) * engage(O, of_mood) * moody(M).
   %% You chose this light: my mood stays in my voice.
   her_yours [dyn] : her_mood(M) * $active(A) * $on * $chosen -o ().
   %% The light is off: my mood stays in my voice.
   her_off [dyn] : her_mood(M) * $idle -o ().
-  %% Brighter.
-  up [dyn] : cmd_brighter * $active(O) * $on -o brighter * ok.
-  %% Dimmer.
-  down [dyn] : cmd_dimmer * $active(O) * $on -o dimmer * ok.
-  %% The bedroom light is off.
-  up_off [dyn] : cmd_brighter * $idle -o no.
-  %% The bedroom light is off.
-  down_off [dyn] : cmd_dimmer * $idle -o no.
 }
 
 #init idle 1

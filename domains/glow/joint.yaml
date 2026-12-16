@@ -1,5 +1,6 @@
 steps:
-  - {say: "the person chooses a warm light", ask: COLOUR, as: owner, slots: {colour: warm}, answer: go, rule: "glow[O=warm]", ends: done, going: {}}
+  - {say: "brighter with the light off is refused, and nothing switches (CONTROL: the lifted step guards an idle output)", ask: BRIGHTER, as: owner, slots: {}, answer: go, rule: "step_idle[S=up]", ends: refused, going: {}}
+  - {say: "the person chooses a warm light", ask: COLOUR, as: owner, slots: {colour: warm}, answer: go, rule: "take[O=warm]", ends: done, going: {}}
   - {say: "an accepted command is only sent", shown: false, going: {}}
   - {say: "the person chose the light; her mood leaves it alone", world: ["+chosen", "+her_mood(calm)"]}
   - {say: "keep the chosen colour", beat: true, rule: "her_yours[M=calm,A=warm]", going: {}}

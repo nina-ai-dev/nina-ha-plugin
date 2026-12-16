@@ -47,7 +47,7 @@ func Was(name string) []string {
 	}
 	engage := func(why string) []string { return []string{"engage(" + arg("O") + "," + why + ")"} }
 	switch rule {
-	case "glow", "reglow":
+	case "take", "retake", "glow", "reglow": // glow, reglow: its names before the output's lift (2026-12-16)
 		return engage("asked")
 	case "something":
 		return engage("favoured")
@@ -57,14 +57,14 @@ func Was(name string) []string {
 		return engage("last_time")
 	case "something_first", "again_first":
 		return engage("to_begin")
-	case "mood_glow_on", "mood_glow_change", "her_glow":
+	case "mood_on", "mood_change", "mood_glow_on", "mood_glow_change", "her_glow":
 		return append(engage("of_mood"), "moody("+arg("M")+")")
 	case "off":
 		return []string{"release"}
 	case "up":
-		return []string{"brighter"}
+		return []string{"stepped(up)"}
 	case "down":
-		return []string{"dimmer"}
+		return []string{"stepped(down)"}
 	case "learn":
 		return []string{"learned(" + arg("O") + ")"}
 	case "unlearn":

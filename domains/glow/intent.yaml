@@ -27,12 +27,12 @@ spoken:
   examples:
     - ["make the bedroom light warm", {"intent":"COLOUR","colour":"warm","words":"warm"}, "Warm it is."]
 map:
-  - {verb: COLOUR, atom: "cmd_glow({colour:offer})", act: glow}
+  - {verb: COLOUR, atom: "cmd_take({colour:offer})", act: glow}
   - {verb: SOMETHING, atom: "cmd_something", act: glow}
   - {verb: AGAIN, atom: "cmd_again", act: glow}
   - {verb: OFF, atom: "cmd_off", act: glow}
-  - {verb: BRIGHTER, atom: "cmd_brighter", act: glow}
-  - {verb: DIMMER, atom: "cmd_dimmer", act: glow}
+  - {verb: BRIGHTER, atom: "cmd_step(up)", act: glow}
+  - {verb: DIMMER, atom: "cmd_step(down)", act: glow}
 outcomes: {ok: done, no: refused}
 handles:
   offer:

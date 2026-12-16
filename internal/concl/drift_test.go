@@ -12,7 +12,7 @@ import (
 )
 
 // acts: the atoms of a conclusion the glow's host acts on (glow.OnConcluded).
-var acts = map[string]bool{"engage": true, "release": true, "brighter": true, "dimmer": true, "learned": true, "forgot": true, "moody": true}
+var acts = map[string]bool{"engage": true, "release": true, "stepped": true, "learned": true, "forgot": true, "moody": true}
 
 // imageGround: the glow member's ground file in her built image (nina-live's catalog: NINA_ROOT, else the checkout
 // beside this one; its composition's image built by nina-live's ./build.sh). "": none here.

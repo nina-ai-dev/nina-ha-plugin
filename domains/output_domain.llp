@@ -1,0 +1,28 @@
+% output_domain: what a device's output does whatever it puts out (a light's colour, a player's station): the rules
+% glow and music had word for word under their own names, lifted (s-bc9a6dee lift-audit batch 2, revisor 2026-12-16).
+% An instance includes it beside taste_domain.llp (whose offer it completes), and output_mood.llp where the home's mood
+% is its (a place's own mood rules are its own), and keeps only what is its own. What a step
+% pushes, and on what, is its port's (does(V, raise | lower, K)), never a name here: the host reads stepped(up | down).
+catalog output_domain 1.
+provenance text "an output's lifted rules: one of its offers by name, a step up or down, nothing to step when off" "2026-12-16".
+layers (dyn).
+
+namespace output produce (dyn).
+
+pred cmd_take(offer) : output.         % one of its offers, by name (the person's words in the payload)
+type direction {up down}.         % which way a step goes (a type of its own: a recipe has steps too, kitchen_domain.llp)
+pred cmd_step(direction) : output.          % a step of its output (brighter, louder: its intent's verb)
+pred stepped(direction) : output.          % the host: take the step
+
+stage serve {
+  %% On: {O}.
+  take [dyn] : cmd_take(O) * idle -o active(O) * on * engage(O, asked) * ok.
+  %% Now {O}.
+  retake [dyn] : cmd_take(O) * on -o changing * next_on(O) * engage(O, asked) * ok.
+  %% A step up.
+  up [dyn] : cmd_step(up) * $active(O) * $on -o stepped(up) * ok.
+  %% A step down.
+  down [dyn] : cmd_step(down) * $active(O) * $on -o stepped(down) * ok.
+  %% Nothing is on.
+  step_idle [dyn] : cmd_step(S) * $idle -o no.
+}
