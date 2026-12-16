@@ -34,6 +34,9 @@ type fakeHA struct {
 	fail  int      // the next service calls answer 500, as the Prana's server does
 	down  int      // not answering: 1 the connection closed without a word (the network), else that status (503: a proxy before it)
 	deny  string   // a path answered 401 though the token is taken (an entity this user may not use)
+	// alarm panels that ask for a code: an alarm_control_panel service on one with no code is refused (400), as Home
+	// Assistant's ServiceValidationError is
+	needCode map[string]bool
 
 	states     []map[string]any
 	config     map[string]any
@@ -125,6 +128,14 @@ func (f *fakeHA) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	f.calls = append(f.calls, r.Method+" "+path+" "+strings.TrimSpace(string(body)))
+	if strings.HasPrefix(path, "/api/services/alarm_control_panel/") {
+		var b map[string]any
+		json.Unmarshal(body, &b)
+		if id, _ := b["entity_id"].(string); f.needCode[id] && b["code"] == nil {
+			http.Error(w, `{"message":"Arming requires a code but none was given for `+id+`"}`, 400)
+			return
+		}
+	}
 	if strings.HasPrefix(path, "/api/services/") && f.fail > 0 {
 		f.fail--
 		http.Error(w, "Server disconnected", 500)
