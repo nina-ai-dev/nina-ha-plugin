@@ -1,46 +1,63 @@
 {"ports": {}, "id": "p0"}
 {"clock": "beat"}
-{"id": "c1", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
+{"world": ["+chill(not_cold,r1)", "+heat(not_warm,r1)", "+damp(dry,r1)"], "id": "w1"}
 {"clock": "beat"}
-{"world": ["+climate(r1,22,50)"], "id": "w1"}
+{"id": "q1", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
 {"clock": "beat"}
-{"id": "c2", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
+{"world": ["-damp(dry,r1)", "+damp(humid,r1)"], "id": "w2"}
 {"clock": "beat"}
-{"world": ["+climate(r1,27,50)"], "id": "w2"}
+{"id": "q2", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
 {"clock": "beat"}
+{"world": ["-damp(humid,r1)", "+damp(maybe_humid,r1)"], "id": "w3"}
 {"clock": "beat"}
-{"world": ["+running(u1)"], "id": "w3"}
+{"id": "q3", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
 {"clock": "beat"}
-{"world": ["+climate(r1,22,50)"], "id": "w4"}
+{"world": ["-damp(maybe_humid,r1)", "+humidity_unknown(r1)"], "id": "w4"}
 {"clock": "beat"}
-{"world": ["+climate(r1,27,50)"], "id": "w5"}
+{"id": "q4", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
 {"clock": "beat"}
+{"world": ["-chill(not_cold,r1)", "+chill(cold,r1)"], "id": "w5"}
 {"clock": "beat"}
-{"world": ["+climate(r3,21,50)"], "id": "w6"}
+{"id": "q5", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
 {"clock": "beat"}
-{"world": ["+climate(r3,18,70)"], "id": "w7"}
+{"world": ["-chill(cold,r1)", "+chill(maybe_cold,r1)"], "id": "w6"}
 {"clock": "beat"}
+{"id": "q6", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
 {"clock": "beat"}
+{"world": ["-chill(maybe_cold,r1)", "+chill(not_cold,r1)", "-heat(not_warm,r1)", "+heat(warm,r1)"], "id": "w7"}
 {"clock": "beat"}
-{"world": ["+climate(r4,21,50)"], "id": "d1"}
+{"id": "q7", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
 {"clock": "beat"}
-{"world": ["+climate(r4,18.9,50)"], "id": "d2"}
+{"world": ["-heat(warm,r1)", "+heat(maybe_warm,r1)"], "id": "w8"}
 {"clock": "beat"}
+{"id": "q8", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
 {"clock": "beat"}
-{"id": "d3", "domain": "comfort", "verb": "QUERY", "args": {"room": "kitchen"}}
+{"world": ["+untracked(r4)"], "id": "w9"}
 {"clock": "beat"}
+{"id": "q9", "domain": "comfort", "verb": "QUERY", "args": {"room": "kitchen"}}
 {"clock": "beat"}
-{"id": "d4", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
+{"id": "q10", "domain": "comfort", "verb": "QUERY", "args": {"room": "garage"}}
 {"clock": "beat"}
-{"world": ["+stale(r1,3000)"], "id": "d5"}
+{"id": "a1", "domain": "comfort", "verb": "AIM", "args": {"room": "bedroom", "value": 21, "quality": "temperature"}}
 {"clock": "beat"}
-{"id": "d6", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
+{"id": "a2", "domain": "comfort", "verb": "AIM", "args": {"room": "kitchen", "value": 21, "quality": "temperature"}}
 {"clock": "beat"}
-{"world": ["+stale(r1,5000)"], "id": "d7"}
+{"id": "a3", "domain": "comfort", "verb": "AIM", "args": {"room": "garage", "value": 50, "quality": "humidity"}}
 {"clock": "beat"}
-{"id": "d8", "domain": "comfort", "verb": "QUERY", "args": {"room": "bedroom"}}
+{"id": "u1", "domain": "comfort", "verb": "UNAIM", "args": {"room": "bedroom"}}
 {"clock": "beat"}
+{"id": "u2", "domain": "comfort", "verb": "UNAIM", "args": {"room": "kitchen"}}
 {"clock": "beat"}
-{"id": "c3", "domain": "comfort", "verb": "QUERY", "args": {"room": "garage"}}
+{"id": "u3", "domain": "comfort", "verb": "UNAIM", "args": {"room": "garage"}}
+{"clock": "beat"}
+{"world": ["-humidity_unknown(r1)", "+damp(humid,r1)", "+unit_in(u1,r1)", "+got_humid(r1)"], "id": "h1"}
+{"clock": "beat"}
+{"world": ["-power(off,u1)", "+power(on,u1)", "+got_humid(r1)"], "id": "h2"}
+{"clock": "beat"}
+{"world": ["-power(on,u1)", "+power(unconfirmed,u1)", "+got_humid(r1)"], "id": "h3"}
+{"clock": "beat"}
+{"world": ["+no_unit(r4)", "+damp(humid,r4)", "+got_humid(r4)"], "id": "h4"}
+{"clock": "beat"}
+{"world": ["-damp(humid,r1)", "+damp(maybe_humid,r1)", "+got_humid(r1)"], "id": "h5"}
 {"clock": "beat"}
 {"tool": "state", "args": {}}
