@@ -41,23 +41,23 @@ stage serve {
   scene_already [dyn] : cmd_scene(S) * $mode(S) -o refused(scene).
 
   %% Nobody seems to be home: shall I set the home to away?
-  suggest_away [dyn] : left_home * $mode(home) -o suggest(away).
+  suggest_away [dyn] : home_edge(left_home) * $mode(home) -o suggest(away).
   %% Nobody is home, and the home is already set for it.
-  left_settled [dyn] : left_home * $mode(away) -o welcomed.
+  left_settled [dyn] : home_edge(left_home) * $mode(away) -o welcomed.
   %% Nobody seems to be home, at night: shall I set the home to away?
-  suggest_away_night [dyn] : left_home * $mode(night) -o suggest(away).
+  suggest_away_night [dyn] : home_edge(left_home) * $mode(night) -o suggest(away).
   %% Welcome home: I set the home back from away.
-  arrive [dyn] : came_home * mode(away) -o mode(home) * welcomed.
+  arrive [dyn] : home_edge(came_home) * mode(away) -o mode(home) * welcomed.
   %% Someone came home.
-  arrive_home [dyn] : came_home * $mode(home) -o welcomed.
+  arrive_home [dyn] : home_edge(came_home) * $mode(home) -o welcomed.
   %% Someone came home at night.
-  arrive_night [dyn] : came_home * $mode(night) -o welcomed.
+  arrive_night [dyn] : home_edge(came_home) * $mode(night) -o welcomed.
   %% The sun is up: shall I end the night?
-  morning [dyn] : dawn * $mode(night) -o suggest(home).
+  morning [dyn] : home_edge(dawn) * $mode(night) -o suggest(home).
   %% The sun is up.
-  morning_day [dyn] : dawn * $mode(home) -o welcomed.
+  morning_day [dyn] : home_edge(dawn) * $mode(home) -o welcomed.
   %% The sun is up; the home is away.
-  morning_away [dyn] : dawn * $mode(away) -o welcomed.
+  morning_away [dyn] : home_edge(dawn) * $mode(away) -o welcomed.
 }
 
 #init mode(home) 1
