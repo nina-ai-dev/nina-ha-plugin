@@ -159,6 +159,7 @@ h *ha_water_heater water_heating
 h *ha_weather weather
 h *ha_zone place
 H known_as
+h *ha_alarm_control_panel alarm_control_panel
 h *ha_automation automation
 h *ha_calendar calendar
 h *ha_cover_awning cover_awning
@@ -187,6 +188,7 @@ h *ha_recuperator unit
 h *ha_scene scene
 h *ha_schedule schedule
 h *ha_script script
+h *ha_siren siren
 h *ha_switch_outlet switch_outlet
 h *ha_switch_switch switch_switch
 h *ha_switch_unclassed switch
@@ -195,6 +197,7 @@ h *ha_todo todo
 h *ha_vacuum vacuum
 h *ha_valve_gas valve_gas
 h *ha_valve_water valve_water
+h *ha_water_heater water_heater
 h *ha_weather weather
 h *ha_zone zone
 H measures
