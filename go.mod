@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/gorilla/websocket v1.5.3
-	github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261215204744-d4fe3142e326
+	github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261216052531-ef167b6f30b7
 	github.com/nina-ai-dev/nina-live v0.6.4-0.20261215213223-5e2682b0df10
 	gopkg.in/yaml.v3 v3.0.1
 )
