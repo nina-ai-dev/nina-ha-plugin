@@ -7,10 +7,10 @@ import (
 	"testing"
 )
 
-// The reference houses (made up: nina-narratives sitl/homeloop/homes/{house,flat}.yaml, through its fake Home
+// The reference houses (made up: nina-narratives sitl/homeloop/homes/{house,flat,thermostat}.yaml, through its fake Home
 // Assistant): what this plugin tells the world is what the closed loop's stand-in (sitl/homeloop/discover.py) tells.
 func TestTheHomeIsTheReferenceDiscoverys(t *testing.T) {
-	for _, h := range []string{"house", "flat"} {
+	for _, h := range []string{"house", "flat", "thermostat"} {
 		t.Run(h, func(t *testing.T) {
 			var raw struct {
 				Floors   []Floor

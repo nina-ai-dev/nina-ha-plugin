@@ -1,0 +1,208 @@
+{
+ "areas": [
+  {
+   "aliases": [],
+   "area_id": "area0001",
+   "floor_id": null,
+   "name": "Living room"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0002",
+   "floor_id": null,
+   "name": "Bedroom"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0003",
+   "floor_id": null,
+   "name": "Hall"
+  },
+  {
+   "aliases": [],
+   "area_id": "area0004",
+   "floor_id": null,
+   "name": "Utility"
+  }
+ ],
+ "devices": [
+  {
+   "area_id": "area0001",
+   "disabled_by": null,
+   "id": "dev0005",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Heating",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0002",
+   "disabled_by": null,
+   "id": "dev0007",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom heating",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0002",
+   "disabled_by": null,
+   "id": "dev0009",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Bedroom thermometer",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0003",
+   "disabled_by": null,
+   "id": "dev0011",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Hall heating",
+   "name_by_user": null
+  },
+  {
+   "area_id": "area0004",
+   "disabled_by": null,
+   "id": "dev0013",
+   "manufacturer": "Fake",
+   "model": null,
+   "name": "Boiler",
+   "name_by_user": null
+  }
+ ],
+ "entities": [
+  {
+   "area_id": null,
+   "device_id": "dev0005",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "climate.heating",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0006",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0007",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "climate.bedroom_heating",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0008",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0009",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "sensor.bedroom_thermometer",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0010",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0011",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "climate.hall_heating",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0012",
+   "name": null,
+   "original_name": null
+  },
+  {
+   "area_id": null,
+   "device_id": "dev0013",
+   "disabled_by": null,
+   "entity_category": null,
+   "entity_id": "water_heater.boiler",
+   "has_entity_name": true,
+   "hidden_by": null,
+   "id": "ent0014",
+   "name": null,
+   "original_name": null
+  }
+ ],
+ "floors": [],
+ "states": [
+  {
+   "attributes": {
+    "current_humidity": 40,
+    "current_temperature": 18,
+    "friendly_name": "Heating",
+    "hvac_modes": [
+     "off",
+     "heat"
+    ],
+    "max_temp": 30,
+    "min_temp": 7,
+    "supported_features": 385,
+    "temperature": 7
+   },
+   "entity_id": "climate.heating",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "current_temperature": 23,
+    "friendly_name": "Bedroom heating",
+    "hvac_modes": [
+     "off",
+     "heat"
+    ],
+    "max_temp": 30,
+    "min_temp": 7,
+    "supported_features": 385,
+    "temperature": 7
+   },
+   "entity_id": "climate.bedroom_heating",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "device_class": "temperature",
+    "friendly_name": "Bedroom thermometer"
+   },
+   "entity_id": "sensor.bedroom_thermometer",
+   "state": "17"
+  },
+  {
+   "attributes": {
+    "friendly_name": "Hall heating",
+    "hvac_modes": [
+     "off",
+     "heat"
+    ],
+    "max_temp": 30,
+    "min_temp": 7,
+    "supported_features": 385,
+    "temperature": 7
+   },
+   "entity_id": "climate.hall_heating",
+   "state": "off"
+  },
+  {
+   "attributes": {
+    "current_temperature": 55,
+    "friendly_name": "Boiler",
+    "max_temp": 75,
+    "min_temp": 30,
+    "supported_features": 9,
+    "temperature": 30
+   },
+   "entity_id": "water_heater.boiler",
+   "state": "off"
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "home": {
+  "devices": [
+   {
+    "can": [
+     "power",
+     "level",
+     "mode"
+    ],
+    "entity": "climate.heating",
+    "kind": "climate",
+    "levels": {
+     "temperature": {
+      "from": "temperature",
+      "max": 30,
+      "min": 7
+     }
+    },
+    "measures": {
+     "humidity": "current_humidity",
+     "temperature": "current_temperature"
+    },
+    "modes": {
+     "hvac_mode": {
+      "from": "",
+      "options": [
+       "off",
+       "heat"
+      ]
+     }
+    },
+    "name": "Heating",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "area0001",
+    "settings": [],
+    "uid": "ent0006",
+    "words": [
+     "Heating"
+    ]
+   },
+   {
+    "can": [
+     "power",
+     "level",
+     "mode"
+    ],
+    "entity": "climate.bedroom_heating",
+    "kind": "climate",
+    "levels": {
+     "temperature": {
+      "from": "temperature",
+      "max": 30,
+      "min": 7
+     }
+    },
+    "measures": {
+     "temperature": "current_temperature"
+    },
+    "modes": {
+     "hvac_mode": {
+      "from": "",
+      "options": [
+       "off",
+       "heat"
+      ]
+     }
+    },
+    "name": "Bedroom heating",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "area0002",
+    "settings": [],
+    "uid": "ent0008",
+    "words": [
+     "Bedroom heating"
+    ]
+   },
+   {
+    "can": [
+     "power",
+     "level",
+     "mode"
+    ],
+    "entity": "climate.hall_heating",
+    "kind": "climate",
+    "levels": {
+     "temperature": {
+      "from": "temperature",
+      "max": 30,
+      "min": 7
+     }
+    },
+    "modes": {
+     "hvac_mode": {
+      "from": "",
+      "options": [
+       "off",
+       "heat"
+      ]
+     }
+    },
+    "name": "Hall heating",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "area0003",
+    "settings": [],
+    "uid": "ent0012",
+    "words": [
+     "Hall heating"
+    ]
+   },
+   {
+    "can": [
+     "power",
+     "level"
+    ],
+    "entity": "water_heater.boiler",
+    "kind": "water_heater",
+    "levels": {
+     "temperature": {
+      "from": "temperature",
+      "max": 75,
+      "min": 30
+     }
+    },
+    "modes": {},
+    "name": "Boiler",
+    "read": {
+     "power": {
+      "*": "on",
+      "off": "off"
+     }
+    },
+    "room": "area0004",
+    "settings": [],
+    "uid": "ent0014",
+    "words": [
+     "Boiler"
+    ]
+   }
+  ],
+  "floors": [],
+  "rooms": [
+   {
+    "name": "Living room",
+    "uid": "area0001",
+    "words": []
+   },
+   {
+    "name": "Bedroom",
+    "temperature": "sensor.bedroom_thermometer",
+    "uid": "area0002",
+    "words": []
+   },
+   {
+    "name": "Hall",
+    "uid": "area0003",
+    "words": []
+   },
+   {
+    "name": "Utility",
+    "uid": "area0004",
+    "words": []
+   }
+  ],
+  "source": "ha"
+ },
+ "reads": [
+  "climate.bedroom_heating",
+  "climate.hall_heating",
+  "climate.heating",
+  "sensor.bedroom_thermometer",
+  "water_heater.boiler"
+ ],
+ "unmodelled": []
+}
