@@ -17,12 +17,25 @@ import (
 
 // fakeHA records the service calls; the first `fail` calls answer 500, as the Prana's server does.
 type fakeHA struct {
-	mu    sync.Mutex
-	calls []string
-	fail  int
+	mu     sync.Mutex
+	calls  []string
+	fail   int
+	preset map[string]string // an entity's state when read: "on boost", "on night"; none: 404
 }
 
 func (f *fakeHA) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if r.Method == "GET" {
+		f.mu.Lock()
+		s, ok := f.preset[strings.TrimPrefix(r.URL.Path, "/api/states/")]
+		f.mu.Unlock()
+		if !ok {
+			http.Error(w, `{"message":"Entity not found."}`, 404)
+			return
+		}
+		st, pm, _ := strings.Cut(s, " ")
+		json.NewEncoder(w).Encode(map[string]any{"state": st, "attributes": map[string]any{"preset_mode": pm}})
+		return
+	}
 	var body map[string]any
 	json.NewDecoder(r.Body).Decode(&body)
 	f.mu.Lock()
@@ -158,5 +171,32 @@ func TestFollowFeedsTheWorld(t *testing.T) {
 	token = "other"
 	if err := c.Follow(context.Background(), apply, func() float64 { return 2 }); err == nil || !strings.Contains(err.Error(), "refused") {
 		t.Fatalf("a refused token: %v", err)
+	}
+}
+
+// TestABoostEndsOnlyWhereItStillBoosts (voice-explore, book 1 ch. II: "I own the ventilation"): a boost goes back to
+// normal at its end only while the unit still boosts; one a person has set otherwise since (its remote) is left as
+// they set it. CONTROL: one still in boost goes back to normal.
+func TestABoostEndsOnlyWhereItStillBoosts(t *testing.T) {
+	f := &fakeHA{preset: map[string]string{}}
+	d := device(t, f)
+	set := func(s string) {
+		f.mu.Lock()
+		f.preset["fan.lab_supply_fan"] = s
+		f.mu.Unlock()
+	}
+	d.Do("unit", "u2", "preset", "boost")
+	set("on boost")
+	f.took()
+	time.Sleep(350 * time.Millisecond)
+	if got := f.took(); len(got) != 4 {
+		t.Fatalf("CONTROL, a unit still in boost at its end: %q, want off and on", got)
+	}
+	d.Do("unit", "u2", "preset", "boost")
+	set("on night")
+	f.took()
+	time.Sleep(350 * time.Millisecond)
+	if got := f.took(); len(got) != 0 {
+		t.Fatalf("a unit set to night by hand since the boost: %q at the boost's end, want nothing", got)
 	}
 }

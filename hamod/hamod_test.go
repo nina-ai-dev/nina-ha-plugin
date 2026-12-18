@@ -413,3 +413,74 @@ func TestTheWiringsCapabilities(t *testing.T) {
 		t.Fatalf("CONTROL: a map that does not read: %s", txt)
 	}
 }
+
+// TestABoostEndsOnlyWhereItStillBoosts (voice-explore, book 1 ch. II: "I own the ventilation"): a boost goes back to
+// normal at its end only while the unit still boosts; one a person has set otherwise since (its remote) is left as
+// they set it. CONTROL: one still in boost goes back to normal. And its end is counted on her clock (the ticks'),
+// not the machine's: with her clock ahead of the machine's, the boost still lasts BoostMax.
+func TestABoostEndsOnlyWhereItStillBoosts(t *testing.T) {
+	f := newFakeHA(t)
+	p, h, now := wired(t, f, nil)
+	h.pump(p, 100*time.Millisecond)
+	unit := func(state, preset string) {
+		f.mu.Lock()
+		defer f.mu.Unlock()
+		for _, s := range f.states {
+			if s["entity_id"] == "fan.lab_supply_fan" {
+				s["state"], s["attributes"] = state, map[string]any{"preset_mode": preset}
+				return
+			}
+		}
+		f.states = append(f.states, map[string]any{"entity_id": "fan.lab_supply_fan", "state": state, "attributes": map[string]any{"preset_mode": preset}})
+	}
+	services := func() (n int) {
+		for _, c := range f.took() {
+			if strings.HasPrefix(c, "POST /api/services/") {
+				n++
+			}
+		}
+		return n
+	}
+	boost := func() {
+		t.Helper()
+		if txt, e := tool(p, "nina_home_do", map[string]any{"kind": "unit", "role": "u2", "op": "preset", "value": "boost"}); e || txt != `{"ok":true}` {
+			t.Fatal("boost refused: " + txt)
+		}
+		unit("on", "boost")
+		f.took()
+	}
+	p.Tick(*now)
+
+	// CONTROL: still in boost at its end: back to normal (off, on: four calls)
+	boost()
+	*now = now.Add(10 * time.Minute)
+	p.Tick(*now)
+	if n := services(); n != 4 {
+		t.Fatalf("a unit still in boost at its end: %d service calls, want 4 (off, on)", n)
+	}
+
+	// the person set it to night with its remote: left as they set it
+	boost()
+	unit("on", "night")
+	*now = now.Add(10 * time.Minute)
+	p.Tick(*now)
+	if n := services(); n != 0 {
+		t.Fatalf("a unit set to night by hand since the boost: %d service calls at the boost's end, want none", n)
+	}
+
+	// her clock 6 minutes ahead of the machine's: the boost still lasts 10 minutes of hers
+	machine := now.Add(-6 * time.Minute)
+	p.Now = func() time.Time { return machine }
+	p.Tick(*now)
+	boost()
+	*now = now.Add(9 * time.Minute)
+	p.Tick(*now)
+	if n := services(); n != 0 {
+		t.Fatalf("her clock ahead of the machine's: the boost ended after 9 of her minutes (%d service calls)", n)
+	}
+	*now = now.Add(time.Minute)
+	p.Tick(*now)
+	if n := services(); n != 4 {
+		t.Fatalf("her clock ahead of the machine's: %d service calls after 10 of her minutes, want 4", n)
+	}
+}

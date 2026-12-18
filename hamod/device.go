@@ -14,12 +14,15 @@ import (
 //     process waited a second);
 //   - a preset (night, boost) is the unit's switch: set once, through the supply fan;
 //   - normal: Home Assistant can set a preset but not clear one; a stop clears it, so off, on;
-//   - a boost goes back to normal after BoostMax (her ticks): boost air is cold air.
+//   - a boost goes back to normal after BoostMax (her ticks): boost air is cold air. Its end is on her clock (the
+//     ticks'), and only while the unit still boosts: a person who has set it otherwise since (its remote, its own
+//     app) owns it, and it is left as they set it.
 type device struct {
 	lights, tvs map[string]string // role → entity ("" none)
 	units       map[string]string // role → prefix
 	boostMax    time.Duration
 	boost       map[string]time.Time // a unit's boost's end
+	at          time.Time            // her clock at the last tick (zero before one): the boost's end is counted on it
 }
 
 func newDevice(m map[string]any, boostMax time.Duration) *device {
@@ -102,7 +105,11 @@ func (d *device) do(p *P, kind, role, op string, value any) error {
 					return err
 				}
 				if v == "boost" && d.boostMax > 0 {
-					d.boost[role] = p.now().Add(d.boostMax)
+					at := d.at
+					if at.IsZero() {
+						at = p.now()
+					}
+					d.boost[role] = at.Add(d.boostMax)
 				} else {
 					delete(d.boost, role)
 				}
@@ -126,11 +133,17 @@ func (d *device) do(p *P, kind, role, op string, value any) error {
 	return errors.New("no device kind " + quote(kind))
 }
 
-// tick: a boost at its end goes back to normal.
+// tick: a boost at its end goes back to normal, if the unit still boosts. A unit that cannot be read is set back as
+// before (boost air is cold air).
 func (d *device) tick(p *P, now time.Time) {
+	d.at = now
 	for _, role := range jx.Keys(d.boost) {
 		if !now.Before(d.boost[role]) {
 			delete(d.boost, role)
+			if st, a, err := p.getState("fan." + d.units[role] + "_supply_fan"); err == nil && (st != "on" || str(a, "preset_mode") != "boost") {
+				p.logf("[hass] ", role, ": boost for ", d.boostMax.String(), ": set otherwise since (", st, ", ", str(a, "preset_mode"), "), left as it is")
+				continue
+			}
 			p.logf("[hass] ", role, ": boost for ", d.boostMax.String(), ": back to normal")
 			d.Do(p, "unit", role, "preset", "normal")
 		}

@@ -1,6 +1,7 @@
 package hass
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 	"os"
@@ -48,6 +49,28 @@ var errNoEntity = fmt.Errorf("no entity")
 // Services carries one service call of Home Assistant's (domain, service, its data with entity_id).
 type Services interface {
 	CallService(domain, service string, data map[string]any) error
+}
+
+// StateReader is a client that also reads one entity (the REST client; the MCP server does not): a boost's end asks
+// it first, and leaves a unit a person has set otherwise since.
+type StateReader interface {
+	State(id string) (state string, attributes map[string]any, err error)
+}
+
+// State is the REST client's: GET /api/states/<id>.
+func (c *Client) State(id string) (string, map[string]any, error) {
+	b, err := c.Call("GET", "/api/states/"+id, nil)
+	if err != nil {
+		return "", nil, err
+	}
+	var s struct {
+		State      string         `json:"state"`
+		Attributes map[string]any `json:"attributes"`
+	}
+	if err := json.Unmarshal(b, &s); err != nil {
+		return "", nil, err
+	}
+	return s.State, s.Attributes, nil
 }
 
 // CallService is the REST client's: POST /api/services/<domain>/<service>.
@@ -158,6 +181,15 @@ func (d *Device) boostFor(role string) {
 		d.boost = map[string]*time.Timer{}
 	}
 	d.boost[role] = time.AfterFunc(d.BoostMax, func() {
+		if r, ok := d.S.(StateReader); ok {
+			if u, ok := d.M.Units[role]; ok && u.Prefix != "" {
+				st, a, err := r.State("fan." + u.Prefix + "_supply_fan")
+				if p, _ := a["preset_mode"].(string); err == nil && (st != "on" || p != "boost") {
+					log.Printf("[hass] %s: boost for %s: set otherwise since (%s, %s), left as it is", role, d.BoostMax, st, p)
+					return
+				}
+			}
+		}
 		log.Printf("[hass] %s: boost for %s: back to normal", role, d.BoostMax)
 		d.Do("unit", role, "preset", "normal")
 	})
