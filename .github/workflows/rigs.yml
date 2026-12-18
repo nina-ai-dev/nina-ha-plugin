@@ -1,5 +1,5 @@
-# The plugin's rigs: its packages' rules run by nina-live's core on the home's built composition (glow's rig_test.go,
-# internal/concl's drift against the image). Under CI a rig runs or fails (internal/rigenv), so this job gives them
+# The plugin's rigs: its Go side linked with a Nina and the Metis runtime (binding/), and internal/rigenv, which
+# makes a rig run or fail under CI (the glow's rigs went with its host to nina-live, 2026-12-18). This job gives them
 # what they need, as on a machine: nina-live beside (its catalog/domains links ../../nina-narratives/devices, which
 # links this plugin's, the household's and Google's packages), metis-lang's metisc and libmetis_rt, the image built.
 name: rigs
@@ -61,4 +61,4 @@ jobs:
           METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc
           CGO_CFLAGS: -I${{ github.workspace }}/perotheia-packages/metis-lang/runtime/c
           CGO_LDFLAGS: -L${{ github.workspace }}/perotheia-packages/metis-lang/runtime/build -Wl,-rpath,${{ github.workspace }}/perotheia-packages/metis-lang/runtime/build
-        run: go test -count=1 ./glow ./internal/concl ./internal/rigenv
+        run: go test -count=1 ./binding ./internal/rigenv

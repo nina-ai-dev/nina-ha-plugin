@@ -82,7 +82,7 @@ jobs:
           METISC: ${{ github.workspace }}/perotheia-packages/metis-lang/src/metisc
         run: |
           cd nina-narratives/devices
-          for p in air comfort scenes glow; do "$METISC" --link $p --check | grep '^image '; done | diff ../../nina-ha-plugin/domains/images.golden -
+          for p in air comfort scenes; do "$METISC" --link $p --check | grep '^image '; done | diff ../../nina-ha-plugin/domains/images.golden -
           echo "nina-ha-plugin: its images as pinned"
       - name: the plugin's goldens (each package's goldens/, so none goes stale again)
         env:
@@ -90,7 +90,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/nina-narratives/sitl
         run: |
           cd nina-narratives/devices
-          for p in air comfort scenes glow; do
+          for p in air comfort scenes; do
             [ -d "$p/goldens" ] || continue
             ../../venv/bin/python -m metis.catalog --root . golden --check $p
           done

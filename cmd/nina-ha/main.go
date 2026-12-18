@@ -4,14 +4,13 @@
 //
 //   - her home's own calls, the nina_home_* MCP tools (nina-live app/remotehome.go): the home's map discovered from
 //     Home Assistant's registries, her rules' commands to its devices, its player, her lists and calendars there, her
-//     read tools' entities, the glow's rule host (the bedroom light through Alexa), her persona published to a sensor,
-//     the photo albums;
+//     read tools' entities, her persona published to a sensor, the photo albums;
 //   - her tasks' tools (its other MCP tools): Home Assistant's own MCP servers behind her three (hatools);
 //   - and it posts to her panel what happens at home: each state change as a reading of her world (home_event), the
 //     lines of Home Assistant's weather, lists, calendars, people and players (home_line, home_observed), a radar's
 //     presence (home_presence).
 //
-// Its settings (NINA_PLUGIN_CONFIG, her Settings' card): url, token (the token itself); persona_sensor, glow_script,
+// Its settings (NINA_PLUGIN_CONFIG, her Settings' card): url, token (the token itself); persona_sensor,
 // radar, albums as a home had them; assist_mcp (Home Assistant's own MCP server, default <url>/api/mcp) and config_mcp
 // (ha-mcp's, "" none) for her tasks' tools. Nothing of Nina is linked: no cgo, one static binary per platform.
 package main
@@ -32,7 +31,6 @@ import (
 
 	semhome "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/home"
 
-	"github.com/nina-ai-dev/nina-ha-plugin/glow"
 	"github.com/nina-ai-dev/nina-ha-plugin/ha"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 	"github.com/nina-ai-dev/nina-ha-plugin/hatools"
@@ -47,7 +45,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	p := &Plugin{conf: conf, cfg: ha.ReadConfig(conf), data: data, ctx: ctx,
-		nina: &Nina{URL: os.Getenv("NINA_URL"), Token: os.Getenv("NINA_PLUGIN_TOKEN")}, hosts: map[string]*glow.Host{}}
+		nina: &Nina{URL: os.Getenv("NINA_URL"), Token: os.Getenv("NINA_PLUGIN_TOKEN")}}
 	if p.cfg.URL == "" {
 		p.cfg.URL = "http://127.0.0.1:8123"
 	}
@@ -80,7 +78,6 @@ type Plugin struct {
 	cl     *hass.Client
 	dev    *hass.Device
 	obs    *hass.Observer
-	hosts  map[string]*glow.Host
 	hush   *ha.Players // hush_players, for nina_home_hush
 	wired  bool
 	cancel context.CancelFunc
@@ -278,7 +275,6 @@ func (p *Plugin) homeTools() []Tool {
 			}
 			return nil, fmt.Errorf("read: no op %q", str(a, "op"))
 		}),
-		t("nina_home_host", "Nina's own: a rule package's host here", func(ctx context.Context, a map[string]any) (any, error) { return p.host(a) }),
 		t("nina_home_publish", "Nina's own: her persona on its sensor", func(ctx context.Context, a map[string]any) (any, error) {
 			cl, err := p.client()
 			if err != nil || p.cfg.PersonaSensor == "" {
@@ -344,12 +340,6 @@ func (p *Plugin) wire(a map[string]any) (any, error) {
 	obs := hass.NewObserver(cl)
 	p.obs = obs
 	p.wired = true
-	p.hosts = map[string]*glow.Host{}
-	if p.cfg.GlowScript != "" {
-		p.hosts["glow"] = &glow.Host{Say: func(ctx context.Context, commands []string) error {
-			return p.call(ctx, "script", p.cfg.GlowScript, map[string]any{"commands": commands})
-		}}
-	}
 	p.mu.Unlock()
 	go p.watch(ctx, cl, obs)
 	if p.cfg.Radar != "" {
@@ -361,9 +351,6 @@ func (p *Plugin) wire(a map[string]any) (any, error) {
 		"reader": true, "watch": true, "observed": true, "publish": p.cfg.PersonaSensor != "", "presence": p.cfg.Radar != "", "albums": p.cfg.Albums,
 		"music_pause": true,                       // the music tool's pause, resume and state (her hush pauses her radio, nina-live music/hush.go)
 		"hush":        len(p.cfg.HushPlayers) > 0} // nina_home_hush: the other players listed, paused while the person and she talk
-	if p.cfg.GlowScript != "" {
-		caps["hosts"] = []map[string]any{{"package": "glow", "outcomes": glow.Outcomes, "mood_kind": "colour"}}
-	}
 	log.Printf("nina-ha: the home wired (%s)", path)
 	return caps, nil
 }
@@ -395,68 +382,6 @@ func (p *Plugin) watch(ctx context.Context, cl *hass.Client, obs *hass.Observer)
 	if err := cl.Follow(ctx, obs.Feed(apply), now); err != nil && ctx.Err() == nil {
 		log.Printf("nina-ha: Home Assistant's changes: %v: her world gets no readings", err)
 	}
-}
-
-// host: a rule package's host here (the glow).
-func (p *Plugin) host(a map[string]any) (any, error) {
-	p.mu.Lock()
-	h := p.hosts[str(a, "package")]
-	p.mu.Unlock()
-	if h == nil {
-		return nil, fmt.Errorf("no host %q here", str(a, "package"))
-	}
-	switch str(a, "op") {
-	case "tick":
-		counts := map[string]int{}
-		if c, ok := a["counts"].(map[string]any); ok {
-			for k, v := range c {
-				f, _ := v.(float64)
-				counts[k] = int(f)
-			}
-		}
-		return map[string]any{"lines": h.Tick(counts), "mood_now": h.MoodNow()}, nil
-	case "event":
-		var args []string
-		if l, ok := a["args"].([]any); ok {
-			for _, x := range l {
-				s, _ := x.(string)
-				args = append(args, s)
-			}
-		}
-		pl, _ := a["payload"].(map[string]any)
-		if l, told := a["effects"]; told { // what the rule concluded (nina-live 2026-12-15 on)
-			var effects []string
-			xs, _ := l.([]any)
-			for _, x := range xs {
-				s, _ := x.(string)
-				effects = append(effects, s)
-			}
-			h.OnConcluded(str(a, "name"), effects, pl)
-			return nil, nil
-		}
-		h.OnEvent(str(a, "name"), args, pl)
-		return nil, nil
-	case "name":
-		n, ok := h.Name(str(a, "handle"))
-		return map[string]any{"name": n, "ok": ok}, nil
-	case "her_mood":
-		h.HerMood(str(a, "mood"))
-		return nil, nil
-	case "set_moods":
-		tags := map[string][]string{}
-		if m, ok := a["tags"].(map[string]any); ok {
-			for k, v := range m {
-				l, _ := v.([]any)
-				for _, x := range l {
-					s, _ := x.(string)
-					tags[k] = append(tags[k], s)
-				}
-			}
-		}
-		h.SetMoods(tags)
-		return nil, nil
-	}
-	return nil, fmt.Errorf("host: no op %q", str(a, "op"))
 }
 
 // taskTools: her tasks' tools, her three over Home Assistant's own MCP servers (hatools), each as its MCP tool here.

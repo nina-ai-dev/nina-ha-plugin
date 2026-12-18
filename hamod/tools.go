@@ -159,8 +159,6 @@ func (p *P) homeTool(name string, a map[string]any) (any, error) {
 			return obj("text", s), err
 		}
 		return nil, errors.New("read: no op " + quote(str(a, "op")))
-	case "nina_home_host":
-		return p.host(a)
 	case "nina_home_publish":
 		if err := p.ready(); err != nil || p.cfg.PersonaSensor == "" {
 			return nil, err

@@ -6,7 +6,7 @@ kind: full                      # knowledge | endpoints | full
 category: management/devices
 version: 0.6.0
 line: "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant"
-domains: [air, comfort, scenes, glow]   # domains/<pkg>: Metis packages; their images in domains/images.golden
+domains: [air, comfort, scenes]   # domains/<pkg>: Metis packages; their images in domains/images.golden
 composed_in:                    # where its packages are composed and certified with the persona (nina-narratives)
   - devices                     # the home's composition (image.golden)
   - workspaces/live/domains     # Nina live: the persona, this plugin, nina-google-plugin
@@ -19,7 +19,7 @@ module:                         # a WASM module in Nina's own process, on her co
   mcp: true                     # nina-live app/remotehome.go's protocol, never shown to her tasks), her tasks' three
   home: true                    # beside them (ha_*, over her MCP client: Home Assistant's own MCP server and ha-mcp).
                                 # Home Assistant reached by her facilities: http, http_start, sock_open with Pull
-                                # (sock_recv: the registries' websocket within a call), mcp, taste (the glow), tell,
+                                # (sock_recv: the registries' websocket within a call), mcp, taste, tell,
                                 # clock. Its release carries nina-ha.wasm. Needs a Nina with sock_recv, taste and sock_open's Text
                                 # option (0.5.1: Home Assistant's websockets in text frames; nina-live 603e900; nina-live
                                 # s-231fe072: plugin-unification.md). The old process (cmd/nina-ha) is kept as source until
@@ -46,9 +46,6 @@ module:                         # a WASM module in Nina's own process, on her co
     - name: nina_home_read
       description: "Nina's own: the home's lists, calendars and weather, read"
       input_schema: {"properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "n": {"type": "number"}, "op": {"enum": ["named", "items", "events", "forecast"], "type": "string"}, "status": {"type": "string"}, "window_s": {"type": "number"}}, "required": ["op"], "type": "object"}
-    - name: nina_home_host
-      description: "Nina's own: a rule package's host here (the glow)"
-      input_schema: {"properties": {"args": {"items": {"type": "string"}, "type": "array"}, "counts": {"type": "object"}, "handle": {"type": "string"}, "mood": {"type": "string"}, "name": {"type": "string"}, "op": {"enum": ["tick", "event", "name", "her_mood", "set_moods"], "type": "string"}, "package": {"type": "string"}, "payload": {"type": "object"}, "tags": {"type": "object"}}, "required": ["package", "op"], "type": "object"}
     - name: nina_home_publish
       description: "Nina's own: her persona's state on Home Assistant's sensor"
       input_schema: {"properties": {"attrs": {"type": "object"}, "state": {"type": "string"}}, "required": ["state"], "type": "object"}
@@ -66,9 +63,9 @@ module:                         # a WASM module in Nina's own process, on her co
       input_schema: {"properties":{"action":{"enum":["list","get","set","remove","runs"],"type":"string"},"config":{"description":"set: the whole automation (alias, description, triggers, conditions, actions, mode)","type":"object"},"id":{"description":"the automation's entity_id (automation.x); set: omit to create","type":"string"},"words":{"description":"list: what to look for (empty: all)","type":"string"}},"required":["action"],"type":"object"}
     - name: ha_diagnose
       description: "Find why something in Home Assistant failed or disagrees. log: the system log's errors and warnings (optionally one integration's); history: how entities changed over the last hours."
-      input_schema: {"properties":{"about":{"description":"log: an integration or logger (hue, automation, alexa_devices); history: entity_ids, comma separated","type":"string"},"hours":{"description":"history: how far back (default 6)","type":"number"},"warnings":{"description":"log: warnings too (default: errors only)","type":"boolean"},"what":{"enum":["log","history"],"type":"string"}},"required":["what"],"type":"object"}
+      input_schema: {"properties":{"about":{"description":"log: an integration or logger (hue, automation, mqtt); history: entity_ids, comma separated","type":"string"},"hours":{"description":"history: how far back (default 6)","type":"number"},"warnings":{"description":"log: warnings too (default: errors only)","type":"boolean"},"what":{"enum":["log","history"],"type":"string"}},"required":["what"],"type":"object"}
 binding:                        # the connector meeting the interface
-  code: [ha/, hass/, discover/, glow/, hatools/]   # Home Assistant's side, no Nina linked (no cgo): what cmd/nina-ha serves
+  code: [ha/, hass/, discover/, hatools/]   # Home Assistant's side, no Nina linked (no cgo): what cmd/nina-ha serves
   module: [hamod/, discover/, internal/jx/]         # the same as the WASM module (cmd/nina-ha-module): no fmt, reflect, os, net, JSON or YAML packages
   go: binding/                  # the same linked into a Nina's own process (registry.Home), for a deployment that still links it
 setup: [home_assistant]         # nina-live setup: its long-lived token
@@ -77,14 +74,12 @@ config:                         # her Settings' card for this plugin: where Home
                                 # may reach is the token's (Home Assistant's users and permissions), not a list here (the user, 2026-11-29)
   - {key: url, label: "Home Assistant's address", kind: url, default: "http://homeassistant.local:8123", help: "where your Home Assistant answers"}
   - {key: token, label: "A long-lived access token", kind: secret, help: "Home Assistant: your profile, Security, Long-lived access tokens"}
-  - {key: glow_script, label: "The Echo's light: its script", kind: text, help: "a script that says commands to Alexa (alexa_quiet); empty: no glow"}
-  - {key: glow_light, label: "The Echo's light: its entity", kind: text, help: "the same light in Home Assistant (light.…), read for whether it is on, whoever turned it on; empty: only her own colours count"}
   - {key: persona_sensor, label: "Her persona's sensor", kind: text, help: "her mood shown on Home Assistant's dashboards (sensor.nina_persona); empty: not"}
   - {key: radar, label: "A radar's sensor", kind: text, help: "someone in front of her screen (sensor.nina_viewer); empty: none"}
   - {key: config_mcp, label: "ha-mcp's address", kind: url, help: "Home Assistant's configuration for her tasks (http://127.0.0.1:8086/mcp); empty: only its own MCP"}
   - {key: hush_players, label: "Players paused while you talk to her", kind: text, help: "media players (TVs, speakers) paused when her name is heard and played on when she sleeps, if still paused on the same thing: their ids, e.g. media_player.living_room_tv, media_player.kitchen; empty (the default): none. Her own radio is always paused"}
 provides:                       # what it provides of her skills (nina-live app/skills.go; SKILLS-AND-PROVIDERS.md)
-  home: {discover: true, devices: [air, comfort, scenes, glow]}   # the Household plugin's home interface
+  home: {discover: true, devices: [air, comfort, scenes]}   # the Household plugin's home interface
                                 # (nina-household-plugin domains/iface, domains/shared: linked here): the map found by
                                 # discovery, the devices carried out (the maintainer, 2026-12-05: HA a provider, not premises)
 skills:                         # its own skills, in her charter's {{skills}} wherever it is installed (any premises)

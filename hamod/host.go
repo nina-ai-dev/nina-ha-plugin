@@ -1,7 +1,7 @@
 // Package hamod is the home-assistant plugin as a WASM module in Nina's process (nina-live wasmplug/ABI.md): her home
 // from Home Assistant, as its process (cmd/nina-ha) serves it, with the same tools and answers: the nina_home_* calls
 // of her home (nina-live app/remotehome.go: the map discovered from Home Assistant's registries, her rules' commands to
-// its devices, its player, her lists and calendars there, her read tools' entities, the glow's rule host, her persona
+// its devices, its player, her lists and calendars there, her read tools' entities, her persona
 // on a sensor, the photo albums), her tasks' three Home Assistant tools, and what happens at home posted to her
 // (home_event, home_line, home_observed, home_presence). Nina carries the frameworks: HTTP, websockets, MCP, her taste,
 // her clock. It keeps to what TinyGo builds small: no encoding/json, fmt, net/http, net/url or os here (internal/jx is

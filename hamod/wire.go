@@ -24,18 +24,6 @@ func (p *P) wire(a map[string]any) (any, error) {
 	p.dev = newDevice(m, p.BoostMax)
 	p.obs = newObserver()
 	p.radar = radar{}
-	p.glow = nil
-	if p.cfg.GlowScript != "" {
-		script := p.cfg.GlowScript
-		p.glow = &Glow{T: p.H, Now: p.now, Local: p.local, Say: func(commands []string) {
-			gen := p.gen
-			p.restStart("POST", "/api/services/script/"+pathEsc(script), obj("commands", commands), func(_ int, _ []byte, err error) {
-				if err != nil && gen == p.gen {
-					p.logf("nina-ha: the glow's script ", script, ": ", err.Error())
-				}
-			})
-		}}
-	}
 	p.wired = true
 	p.f = follow{}
 	p.f.open(p)
@@ -44,61 +32,8 @@ func (p *P) wire(a map[string]any) (any, error) {
 		"albums", p.cfg.Albums,
 		"music_pause", true, // the music tool's pause, resume and state (her hush pauses her radio, nina-live music/hush.go)
 		"hush", len(p.cfg.HushPlayers) > 0) // nina_home_hush: the other players listed, paused while the person and she talk
-	if p.glow != nil {
-		caps["hosts"] = []any{obj("package", "glow", "outcomes", []string{"ok", "no"}, "mood_kind", "colour")}
-	}
 	p.logf("nina-ha: the home wired")
 	return caps, nil
-}
-
-// host: a rule package's host here (the glow).
-func (p *P) host(a map[string]any) (any, error) {
-	h := p.glow
-	if h == nil || str(a, "package") != "glow" {
-		return nil, errors.New("no host " + quote(str(a, "package")) + " here")
-	}
-	switch str(a, "op") {
-	case "tick":
-		var lines any
-		if l := h.Tick(); l != nil {
-			lines = l
-		}
-		return obj("lines", lines, "mood_now", h.Mood), nil
-	case "event":
-		var args []string
-		for _, x := range jx.Arr(a["args"]) {
-			s, _ := x.(string)
-			args = append(args, s)
-		}
-		if l, told := a["effects"]; told { // what the rule concluded (nina-live 2026-12-15 on)
-			var effects []string
-			for _, x := range jx.Arr(l) {
-				s, _ := x.(string)
-				effects = append(effects, s)
-			}
-			h.OnConcluded(str(a, "name"), effects, jx.Obj(a["payload"]))
-			return nil, nil
-		}
-		h.OnEvent(str(a, "name"), args, jx.Obj(a["payload"]))
-		return nil, nil
-	case "name":
-		n, ok := h.Name(str(a, "handle"))
-		return obj("name", n, "ok", ok), nil
-	case "her_mood":
-		h.HerMood(str(a, "mood"))
-		return nil, nil
-	case "set_moods":
-		tags := map[string][]string{}
-		for k, v := range jx.Obj(a["tags"]) {
-			for _, x := range jx.Arr(v) {
-				s, _ := x.(string)
-				tags[k] = append(tags[k], s)
-			}
-		}
-		h.Moods = tags
-		return nil, nil
-	}
-	return nil, errors.New("host: no op " + quote(str(a, "op")))
 }
 
 // ---- exchanges over a pulled socket: Home Assistant's websocket API asked and answered within one of her calls

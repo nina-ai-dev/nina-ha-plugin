@@ -125,7 +125,7 @@ func diagnose(c Caller, now func() time.Time) tasks.Tool {
 		Description: "Find why something in Home Assistant failed or disagrees. log: the system log's errors and warnings (optionally one integration's); history: how entities changed over the last hours.",
 		Parameters: map[string]any{"type": "object", "properties": map[string]any{
 			"what":     map[string]any{"type": "string", "enum": []string{"log", "history"}},
-			"about":    map[string]any{"type": "string", "description": "log: an integration or logger (hue, automation, alexa_devices); history: entity_ids, comma separated"},
+			"about":    map[string]any{"type": "string", "description": "log: an integration or logger (hue, automation, mqtt); history: entity_ids, comma separated"},
 			"hours":    map[string]any{"type": "number", "description": "history: how far back (default 6)"},
 			"warnings": map[string]any{"type": "boolean", "description": "log: warnings too (default: errors only)"}},
 			"required": []string{"what"}},

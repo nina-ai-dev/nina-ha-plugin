@@ -301,12 +301,12 @@ func TestARegistryTooLargeForHerSockets(t *testing.T) {
 	}
 }
 
-// TestHerHomesCallsReachHomeAssistant (cmd/nina-ha): the player, her lists and the glow host crossing as JSON reach
-// Home Assistant as its services. CONTROLS: an op it does not have is an error; a host it has not is an error.
+// TestHerHomesCallsReachHomeAssistant (cmd/nina-ha): the player and her lists crossing as JSON reach Home Assistant
+// as its services. CONTROL: an op it does not have is an error.
 func TestHerHomesCallsReachHomeAssistant(t *testing.T) {
 	f := newFakeHA(t)
 	f.responses["todo/get_items todo.shopping_list"] = map[string]any{"items": []any{map[string]any{"summary": "milk"}}}
-	p, h, _ := wired(t, f, map[string]any{"glow_script": "alexa_quiet"})
+	p, h, _ := wired(t, f, map[string]any{})
 	h.pump(p, 100*time.Millisecond)
 	f.took()
 	if _, e := tool(p, "nina_home_music", map[string]any{"op": "play", "url": "http://jazz"}); e {
@@ -327,26 +327,6 @@ func TestHerHomesCallsReachHomeAssistant(t *testing.T) {
 		if !strings.Contains(calls, w) {
 			t.Errorf("Home Assistant not asked %s:\n%s", w, calls)
 		}
-	}
-	if txt, e := tool(p, "nina_home_host", map[string]any{"package": "glow", "op": "set_moods", "tags": map[string]any{"calm": []any{"warm"}}}); e {
-		t.Fatal(txt)
-	}
-	if txt, e := tool(p, "nina_home_host", map[string]any{"package": "glow", "op": "tick", "counts": map[string]any{"x": 1.0}}); e ||
-		!strings.Contains(txt, `"lines":[`) || !strings.Contains(txt, "+mood_pick(calm,") || !strings.Contains(txt, `"mood_now":""`) {
-		t.Fatalf("tick: %s", txt)
-	}
-	if txt, e := tool(p, "nina_home_host", map[string]any{"package": "glow", "op": "event", "name": "glow[O=amber]", "args": []any{"amber"}}); e {
-		t.Fatal(txt)
-	}
-	h.drain(p)
-	if c := strings.Join(f.took(), "\n"); !strings.Contains(c, `POST /api/services/script/alexa_quiet {"commands":["turn on LED Geiling lights","set LED Geiling lights to amber","set LED Geiling lights to 35 percent"]}`) {
-		t.Fatalf("the glow's script: %s", c)
-	}
-	if txt, _ := tool(p, "nina_home_host", map[string]any{"package": "glow", "op": "name", "handle": "amber"}); txt != `{"name":"amber, 35%","ok":true}` {
-		t.Fatalf("name: %s", txt)
-	}
-	if txt, e := tool(p, "nina_home_host", map[string]any{"package": "radio", "op": "tick"}); !e || txt != `no host "radio" here` {
-		t.Errorf("CONTROL: a host it has not: %s", txt)
 	}
 	if txt, e := tool(p, "nina_home_agenda", map[string]any{"op": "add_item", "id": "todo.shopping_list", "summary": "Milk", "note": "Nina's"}); e || txt != "{}" {
 		t.Fatalf("add_item: %s", txt)
@@ -422,10 +402,10 @@ func TestNoTokenNoHome(t *testing.T) {
 func TestTheWiringsCapabilities(t *testing.T) {
 	f := newFakeHA(t)
 	now := clock()
-	h := newHost(t, f, map[string]any{"glow_script": "alexa_quiet", "radar": "sensor.nina_viewer", "albums": "yes", "hush_players": []any{"media_player.tv"}}, now)
+	h := newHost(t, f, map[string]any{"radar": "sensor.nina_viewer", "albums": "yes", "hush_players": []any{"media_player.tv"}}, now)
 	p := plugin(h)
 	txt, e := tool(p, "nina_home_wire", map[string]any{"map": wiredMap(t)})
-	want := `{"agenda":true,"albums":true,"device":true,"handles":{"my_tasks":"todo.my_tasks","nina_cal":"calendar.nina","nina_local":"calendar.nina_local","nina_todo":"todo.nina_local","person_cal":"calendar.aaosdeveloper_gmail_com","shopping":"todo.shopping_list"},"has":["hass"],"hosts":[{"mood_kind":"colour","outcomes":["ok","no"],"package":"glow"}],"hush":true,"music":true,"music_pause":true,"observed":true,"presence":true,"publish":false,"reader":true,"watch":true}`
+	want := `{"agenda":true,"albums":true,"device":true,"handles":{"my_tasks":"todo.my_tasks","nina_cal":"calendar.nina","nina_local":"calendar.nina_local","nina_todo":"todo.nina_local","person_cal":"calendar.aaosdeveloper_gmail_com","shopping":"todo.shopping_list"},"has":["hass"],"hush":true,"music":true,"music_pause":true,"observed":true,"presence":true,"publish":false,"reader":true,"watch":true}`
 	if e || txt != want {
 		t.Fatalf("%s\nwant\n%s", txt, want)
 	}

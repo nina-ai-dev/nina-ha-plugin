@@ -54,7 +54,7 @@ func TestWireHome(t *testing.T) {
 	if len(h.Hosts) != 0 || h.Publish != nil || h.Presence != nil || h.Albums != nil {
 		t.Fatal("the old home's extras without their config")
 	}
-	cfg := map[string]any{"url": "http://127.0.0.1:1", "persona_sensor": "sensor.nina_persona", "glow_script": "alexa_quiet",
+	cfg := map[string]any{"url": "http://127.0.0.1:1", "persona_sensor": "sensor.nina_persona",
 		"radar": "sensor.nina_viewer", "albums": true}
 	old := map[string]any{"url": "http://127.0.0.1:1"}
 	for name, env := range map[string]plugin.Env{
@@ -65,12 +65,12 @@ func TestWireHome(t *testing.T) {
 		if err := (ha{}).WireHome(context.Background(), env, m, "", &w); err != nil {
 			t.Fatal(err)
 		}
-		if len(w.Hosts) != 1 || w.Hosts[0].Package != "glow" || w.Publish == nil || w.Presence == nil || w.Albums == nil {
+		if len(w.Hosts) != 0 || w.Publish == nil || w.Presence == nil || w.Albums == nil {
 			t.Fatalf("%s: the old home's extras lost", name)
 		}
 	}
 	viaMCP := plugin.Env{Config: map[string]any{}, ConfigDir: dir, Section: func(string) map[string]any { return map[string]any{"url": "http://x", "via": "mcp"} }}
-	if c := Of(viaMCP); c.GlowScript != "" || c.URL != "http://127.0.0.1:8123" {
+	if c := Of(viaMCP); c.PersonaSensor != "" || c.URL != "http://127.0.0.1:8123" {
 		t.Fatalf("via mcp is the deployment's own: %+v", c)
 	}
 }

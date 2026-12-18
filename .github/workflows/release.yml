@@ -2,7 +2,7 @@
 # to the tag's release, and the old process's binaries beside it while a Nina without modules may take them (nina-live
 # market: nina-ha-<os>-<arch>). Static (CGO off): it runs beside her,
 # in her persona's container from the mounted store or on the host, whatever is there. Only Home Assistant's side is
-# built (ha, hass, discover, glow, hatools, cmd/nina-ha): binding/ links a Nina and is not the process's.
+# built (ha, hass, discover, hatools, cmd/nina-ha): binding/ links a Nina and is not the process's.
 name: release
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: test
-        run: CGO_ENABLED=0 go test ./hamod ./internal/jx ./ha ./hass ./discover ./hatools ./cmd/nina-ha && CGO_ENABLED=0 go build ./glow   # glow's rig test links the Metis runtime (certify.yml runs it)
+        run: CGO_ENABLED=0 go test ./hamod ./internal/jx ./ha ./hass ./discover ./hatools ./cmd/nina-ha
       - name: tinygo
         run: | # TinyGo 0.45.0 (its release on GitHub, checked against its digest)
           curl -fsSL -o tinygo.tgz https://github.com/tinygo-org/tinygo/releases/download/v0.45.0/tinygo0.45.0.linux-amd64.tar.gz

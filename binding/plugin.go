@@ -11,7 +11,6 @@
 //	url: http://homeassistant.local:8123
 //	token: ~/.config/fsttm/hass.token    # its file
 //	persona_sensor: sensor.nina_persona   # her persona published there ("": not)
-//	glow_script: alexa_quiet              # the Echo silenced for the glow ("": no glow)
 //	radar: sensor.nina_viewer             # a radar's presence ("": none)
 //	albums: true                          # Google Photos' albums through Home Assistant's media source
 //
@@ -30,7 +29,6 @@ import (
 	semhome "github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go/home"
 
 	"github.com/nina-ai-dev/nina-ha-plugin/discover"
-	"github.com/nina-ai-dev/nina-ha-plugin/glow"
 	haside "github.com/nina-ai-dev/nina-ha-plugin/ha"
 	"github.com/nina-ai-dev/nina-ha-plugin/hass"
 	"github.com/nina-ai-dev/nina-ha-plugin/hatools"
@@ -53,7 +51,7 @@ func ReadConfig(m map[string]any) Config { return haside.ReadConfig(m) }
 // Of is the plugin's config at her start: its settings' (env.Config), the token its settings folder's file (never
 // nina.yaml's: she asks the person to make one, her Settings: Home Assistant), the address else the old hass: section's
 // else the local socket; where the old section is set (not via mcp), what the home did before the plugin: its persona
-// sensor, the Echo's glow, the radar, the photo albums (each unless the config says otherwise).
+// sensor, the radar, the photo albums (each unless the config says otherwise).
 func Of(env plugin.Env) Config {
 	c := ReadConfig(env.Config)
 	var old map[string]any
@@ -78,7 +76,6 @@ func Of(env plugin.Env) Config {
 			}
 		}
 		def("persona_sensor", "sensor.nina_persona", &c.PersonaSensor)
-		def("glow_script", "alexa_quiet", &c.GlowScript)
 		def("radar", "sensor.nina_viewer", &c.Radar)
 		if _, set := env.Config["albums"]; !set {
 			c.Albums = true
@@ -144,11 +141,6 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 			stdlog.Printf("[hass] %v: the world gets no readings", err)
 		}
 	}
-	if c.GlowScript != "" { // the bedroom light through Alexa, the Echo silenced: the glow package's host
-		h.Hosts = append(h.Hosts, Glow(func(ctx context.Context, commands []string) error {
-			return call(ctx, "script", c.GlowScript, map[string]any{"commands": commands})
-		}))
-	}
 	if c.PersonaSensor != "" { // her persona, for the home's dashboards
 		h.Publish = func(state string, attrs map[string]any) {
 			if _, err := cl.Call("POST", "/api/states/"+c.PersonaSensor, map[string]any{"state": state, "attributes": attrs}); err != nil {
@@ -165,11 +157,6 @@ func (ha) WireHome(ctx context.Context, env plugin.Env, m *semhome.Map, _ string
 		h.Albums = func(ctx context.Context) ([]string, error) { return haside.GoogleAlbums(ctx, cl) }
 	}
 	return nil
-}
-
-// Glow is the glow package's host for her rules (core.PluginHost): the bedroom light's colours said to Alexa by say.
-func Glow(say func(ctx context.Context, commands []string) error) core.PluginHost {
-	return core.PluginHost{Package: "glow", Host: &glow.Host{Say: say}, Outcomes: glow.Outcomes}
 }
 
 // Test: her Settings' Test, with the address and token as saved now: Home Assistant reached, its home discovered (not

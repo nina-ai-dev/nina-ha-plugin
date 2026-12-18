@@ -11,7 +11,6 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/nina-ai-dev/nina-ha-plugin/glow"
 	"github.com/nina-ai-dev/nina-ha-plugin/ha"
 )
 
@@ -57,12 +56,12 @@ func call(t *testing.T, m *MCP, name string, args map[string]any) (string, bool)
 	return r.Result.Content[0].Text, r.Result.IsError
 }
 
-// Her home's calls as the plugin's process takes them (nina-live app/remotehome.go's protocol): the player, her lists
-// and the glow host crossing as JSON reach Home Assistant as its services. CONTROLS: an op it does not have is an
-// error; a host it has not is an error; her tasks' tool list carries hers (nina_*) for her to leave out.
+// Her home's calls as the plugin's process takes them (nina-live app/remotehome.go's protocol): the player and her lists
+// crossing as JSON reach Home Assistant as its services. CONTROLS: an op it does not have is an error; her tasks'
+// tool list carries hers (nina_*) for her to leave out.
 func TestHerHomesCallsReachHomeAssistant(t *testing.T) {
 	srv, got := fakeHA(t)
-	p := &Plugin{cfg: ha.Config{URL: srv.URL, Token: "tok", GlowScript: "alexa_quiet"}, ctx: context.Background(), hosts: map[string]*glow.Host{}}
+	p := &Plugin{cfg: ha.Config{URL: srv.URL, Token: "tok"}, ctx: context.Background()}
 	m := &MCP{Tools: p.homeTools()}
 	if _, e := call(t, m, "nina_home_music", map[string]any{"op": "play", "url": "http://jazz"}); e {
 		t.Fatal("play")
@@ -83,19 +82,6 @@ func TestHerHomesCallsReachHomeAssistant(t *testing.T) {
 			t.Errorf("Home Assistant not asked %s:\n%s", w, calls)
 		}
 	}
-
-	// the glow host, as wired: its beat, its mood, an event's args and payload across JSON
-	said := []string{}
-	p.hosts["glow"] = &glow.Host{Say: func(_ context.Context, c []string) error { said = append(said, c...); return nil }}
-	if txt, e := call(t, m, "nina_home_host", map[string]any{"package": "glow", "op": "set_moods", "tags": map[string]any{"calm": []any{"warm"}}}); e {
-		t.Fatal(txt)
-	}
-	if txt, e := call(t, m, "nina_home_host", map[string]any{"package": "glow", "op": "tick", "counts": map[string]any{"x": 1.0}}); e || !strings.Contains(txt, `"lines"`) {
-		t.Fatalf("tick: %s", txt)
-	}
-	if txt, e := call(t, m, "nina_home_host", map[string]any{"package": "radio", "op": "tick"}); !e {
-		t.Errorf("CONTROL: a host it has not: %s", txt)
-	}
 }
 
 // Her hush through the plugin: the music tool's pause, resume and state reach Home Assistant; nina_home_hush pauses
@@ -115,7 +101,7 @@ func TestHerHushReachesHomeAssistant(t *testing.T) {
 	}))
 	t.Cleanup(srv.Close)
 	p := &Plugin{cfg: ha.Config{URL: srv.URL, Token: "tok", HushPlayers: []string{"media_player.tv", "media_player.music_player_daemon"}},
-		ctx: context.Background(), hosts: map[string]*glow.Host{}}
+		ctx: context.Background()}
 	m := &MCP{Tools: p.homeTools()}
 	for _, op := range []string{"pause", "resume"} {
 		if txt, e := call(t, m, "nina_home_music", map[string]any{"op": op}); e {
@@ -138,7 +124,7 @@ func TestHerHushReachesHomeAssistant(t *testing.T) {
 			t.Errorf("not asked %s:\n%s", w, calls)
 		}
 	}
-	none := &Plugin{cfg: ha.Config{URL: srv.URL, Token: "tok"}, ctx: context.Background(), hosts: map[string]*glow.Host{}}
+	none := &Plugin{cfg: ha.Config{URL: srv.URL, Token: "tok"}, ctx: context.Background()}
 	if txt, _ := call(t, &MCP{Tools: none.homeTools()}, "nina_home_hush", map[string]any{"op": "hush"}); txt != `{"paused":0}` {
 		t.Errorf("CONTROL: none listed: %s", txt)
 	}

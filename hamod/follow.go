@@ -133,7 +133,6 @@ func (p *P) states() {
 	}
 	for _, x := range jx.Arr(v) {
 		st := jx.Obj(x)
-		p.glowLit(str(st, "entity_id"), str(st, "state"))
 		p.observe(st)
 		if t := discover.Told(st); t != nil && (strings.HasPrefix(str(st, "entity_id"), "light.") || strings.HasPrefix(str(st, "entity_id"), "fan.")) {
 			st = t
@@ -150,11 +149,6 @@ func (p *P) states() {
 
 // stateChanged: a state_changed event's new state, as Home Assistant wrote it, to her world.
 func (p *P) stateChanged(raw []byte) {
-	if p.glow != nil && p.cfg.GlowLight != "" {
-		if v, err := jx.DecodeObject(raw); err == nil {
-			p.glowLit(str(v, "entity_id"), str(v, "state"))
-		}
-	}
 	if p.obs != nil {
 		if id, ok := jx.Field(raw, "entity_id"); ok {
 			s, _ := jx.Decode(id)
@@ -172,16 +166,6 @@ func (p *P) stateChanged(raw []byte) {
 	}
 	p.tell("home_event", obj("event", obj("at", p.at(), "kind", "ha_state", "ha", jx.Raw(append([]byte(nil), raw...)))))
 }
-
-// glowLit: the glow's light's own state (glow_light), whoever changed it: its going or still.
-func (p *P) glowLit(entity, state string) {
-	if p.glow != nil && p.cfg.GlowLight != "" && entity == p.cfg.GlowLight {
-		p.glow.Lit(state == haOn)
-	}
-}
-
-// haOn: Home Assistant's state of a light that is on.
-const haOn = "on"
 
 // reading: one reading of her world (semantic-world's home event): its kind, a state (nil: none).
 func (p *P) reading(kind string, st map[string]any) {

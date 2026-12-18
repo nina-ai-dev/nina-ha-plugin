@@ -13,24 +13,22 @@ import (
 // Config is the plugin's settings (her Settings' card, NINA_PLUGIN_CONFIG), as the process's ha.Config:
 //
 //	url, token                         Home Assistant and its long-lived token (the token itself)
-//	persona_sensor, glow_script, radar her persona's sensor, the Echo's script for the glow, a radar's sensor ("": none)
-//	glow_light                         the glow's light in Home Assistant (light.…), read for its own state ("": none)
+//	persona_sensor, radar              her persona's sensor, a radar's sensor ("": none)
 //	albums                             Google Photos' albums through Home Assistant's media source
 //	hush_players                       other players paused while the person and Nina talk (a list, or ids in a text)
 //	assist_mcp, config_mcp             Home Assistant's own MCP server (default <url>/api/mcp), ha-mcp's ("" none)
 type Config struct {
-	URL, Token                       string
-	PersonaSensor, GlowScript, Radar string
-	GlowLight                        string // the glow's light entity: its on/off is the glow's going or still
-	Albums                           bool
-	HushPlayers                      []string
-	AssistMCP, ConfigMCP             string
+	URL, Token           string
+	PersonaSensor, Radar string
+	Albums               bool
+	HushPlayers          []string
+	AssistMCP, ConfigMCP string
 }
 
 // ReadConfig is the settings from their map.
 func ReadConfig(m map[string]any) Config {
 	s := func(k string) string { return strings.TrimSpace(str(m, k)) }
-	c := Config{URL: strings.TrimRight(s("url"), "/"), Token: s("token"), PersonaSensor: s("persona_sensor"), GlowScript: s("glow_script"), GlowLight: s("glow_light"),
+	c := Config{URL: strings.TrimRight(s("url"), "/"), Token: s("token"), PersonaSensor: s("persona_sensor"),
 		Radar: s("radar"), HushPlayers: hushList(m["hush_players"]), AssistMCP: s("assist_mcp"), ConfigMCP: s("config_mcp")}
 	switch v := m["albums"].(type) {
 	case bool:
@@ -83,7 +81,6 @@ type P struct {
 	wired bool
 	dev   *device
 	obs   *observer
-	glow  *Glow
 	hush  *players
 	f     follow
 	// things: what carrying an order of the world's needs, each entity's (its last discovery's: discover.HomeOf)
@@ -135,7 +132,7 @@ func (p *P) Start() error {
 }
 
 // Tick: each second. Its own self-check (health.go), its readings' socket again when it is time, her posts she did not take yet, the observed
-// entities' lines, the radar, a boost's end, the glow's fade.
+// entities' lines, the radar, a boost's end.
 func (p *P) Tick(now time.Time) {
 	p.healthTick(now)
 	p.f.tick(p, now)
@@ -154,9 +151,6 @@ func (p *P) Tick(now time.Time) {
 	p.radar.tick(p, now)
 	if p.dev != nil {
 		p.dev.tick(p, now)
-	}
-	if p.glow != nil {
-		p.glow.tick(now)
 	}
 }
 

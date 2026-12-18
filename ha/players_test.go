@@ -15,7 +15,11 @@ type fakePlayers struct {
 	calls []string
 }
 
-func (f *fakePlayers) set(id, state, media string) { f.mu.Lock(); f.st[id] = [2]string{state, media}; f.mu.Unlock() }
+func (f *fakePlayers) set(id, state, media string) {
+	f.mu.Lock()
+	f.st[id] = [2]string{state, media}
+	f.mu.Unlock()
+}
 
 func (f *fakePlayers) get(_ context.Context, id string) (string, map[string]any, error) {
 	f.mu.Lock()
@@ -47,7 +51,11 @@ func (f *fakePlayers) call(_ context.Context, domain, service string, data map[s
 	return nil
 }
 
-func (f *fakePlayers) did() string { f.mu.Lock(); defer f.mu.Unlock(); return strings.Join(f.calls, "|") }
+func (f *fakePlayers) did() string {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return strings.Join(f.calls, "|")
+}
 
 // The listed players: the one playing paused at Hush and played on at Continue; twice changes nothing.
 // CONTROLS: a player not listed is never touched; one idle at Hush is not played at Continue; one the person
