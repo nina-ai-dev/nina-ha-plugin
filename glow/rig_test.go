@@ -306,3 +306,84 @@ func TestHerMoodMovesTheLightItFollows(t *testing.T) {
 	rigGlow.HerMood("cozy")
 	still("her mood on a light that is off", before)
 }
+
+// ownPlayer: a player that says whether it plays, whoever started it (music.Goer, music.Sounder)
+type ownPlayer struct {
+	mu      sync.Mutex
+	playing bool
+}
+
+func (p *ownPlayer) Play(context.Context, string) error    { p.set(true); return nil }
+func (p *ownPlayer) Stop(context.Context) error            { p.set(false); return nil }
+func (p *ownPlayer) Volume(context.Context, float64) error { return nil }
+func (p *ownPlayer) Going(context.Context) (bool, error) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.playing, nil
+}
+func (p *ownPlayer) Sounding(c context.Context) (bool, string, error) {
+	on, _ := p.Going(c)
+	return on, "the player stopped", nil
+}
+func (p *ownPlayer) set(on bool) { p.mu.Lock(); p.playing = on; p.mu.Unlock() }
+
+// TestWhatWasStartedOutsideHerIsStoppedByHer: two outputs of unrelated types under the same lifted rules (the taste's
+// going | still, off_outside): the radio played by another app on her player, the bedroom light turned on by hand.
+// Her rules have nothing on for either; asked to stop, she stops each ("I turn it off.": the player stopped, Alexa
+// told to turn the light off). CONTROLs: each still (nothing plays, the light off), stop is refused, "Nothing is on."
+func TestWhatWasStartedOutsideHerIsStoppedByHer(t *testing.T) {
+	var mu sync.Mutex
+	var said []string
+	rigGlow = &Host{SkipWithin: time.Hour, Say: func(_ context.Context, cmds []string) error {
+		mu.Lock()
+		said = append(said, cmds...)
+		mu.Unlock()
+		return nil
+	}}
+	p := &ownPlayer{}
+	rigMusic = &music.Host{Backend: p}
+	defer func() { rigGlow, rigMusic = nil, nil }()
+	r := newRig(t)
+	ctx, stop := context.WithCancel(context.Background())
+	defer stop()
+	go r.k.Music.Watch(ctx, 100*time.Millisecond) // her own music host (her core rebuilds it from her log)
+	stopIt := func(tool string, args map[string]any) (string, string) {
+		c, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		o := r.k.Call(c, tool, args)
+		return o.Status, o.Text
+	}
+	cases := []struct {
+		what  string
+		tool  string
+		args  map[string]any
+		start func(on bool)
+		off   func() bool // stopped by her
+	}{
+		{"the radio", "home_music", map[string]any{"intent": "STOP"}, p.set, func() bool { on, _ := p.Going(ctx); return !on }},
+		{"the light", "home_glow", map[string]any{"intent": "OFF"}, rigGlow.Lit, func() bool {
+			mu.Lock()
+			defer mu.Unlock()
+			return len(said) > 0 && said[len(said)-1] == "turn off LED Geiling lights"
+		}},
+	}
+	for _, c := range cases {
+		// CONTROL: still, nothing of hers nor by hand
+		time.Sleep(500 * time.Millisecond)
+		if st, text := stopIt(c.tool, c.args); st != "refused" || !strings.Contains(text, "Nothing is on") {
+			t.Fatalf("%s still, stopped: %s %q", c.what, st, text)
+		}
+		c.start(true) // started outside her
+		time.Sleep(500 * time.Millisecond)
+		if st, text := stopIt(c.tool, c.args); st != "done" || !strings.Contains(text, "I turn it off") {
+			t.Fatalf("%s started outside her, stopped: %s %q", c.what, st, text)
+		}
+		for i := 0; i < 30 && !c.off(); i++ {
+			time.Sleep(100 * time.Millisecond)
+		}
+		if !c.off() {
+			t.Fatalf("%s: not stopped by her", c.what)
+		}
+		c.start(false) // its own state follows (the light's reading says off)
+	}
+}

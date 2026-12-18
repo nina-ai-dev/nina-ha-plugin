@@ -37,7 +37,8 @@ type Glow struct {
 	pend       []string
 	led        bool // the light on follows a mood (hers, or the home's), not the person's own choice
 	bright     int
-	fade       int // a fade's generation: a newer change stops an older fade
+	lit        bool // the light is on by its own state (Lit: a reading of it), whoever turned it on
+	fade       int  // a fade's generation: a newer change stops an older fade
 	fading     *fade
 }
 
@@ -231,6 +232,13 @@ func (h *Glow) Tick() []string {
 		l = "warm"
 	}
 	want["last_here("+l+")"] = true
+	// the light's own state (taste_domain.llp's closed pair): going while a colour of hers is on or the light is lit by
+	// its own reading (a hand on its switch, another app), else still
+	if h.cur != nil || h.lit {
+		want[going] = true
+	} else {
+		want[still] = true
+	}
 	var out []string
 	for a := range h.asserted {
 		if !want[a] {
@@ -295,6 +303,7 @@ func (h *Glow) OnConcluded(_ string, effects []string, payload map[string]any) {
 		h.led = false
 		h.leaving()
 		h.cur = nil
+		h.lit = false // off now: still until a reading says otherwise
 		h.say("turn off " + h.light())
 	}
 	if s, ok := concl.First(effects, "stepped"); ok { // a step of its output (output_domain.llp): up brighter, down dimmer
@@ -426,3 +435,14 @@ func (h *Glow) Name(handle string) (string, bool) {
 
 // HerMood tells the rules Nina's own mood (one of the home's moods): her_mood, at the next beat.
 func (h *Glow) HerMood(m string) { h.pend = append(h.pend, "+her_mood("+m+")") }
+
+// Lit: a reading of the light's own state (on: lit), whoever changed it; none given, only her own colours count.
+func (h *Glow) Lit(on bool) {
+	h.lit = on
+}
+
+// the output's own state, as her rules read it (taste_domain.llp): exactly one asserted at every beat
+const (
+	going = "going"
+	still = "still"
+)

@@ -316,3 +316,39 @@ func TestObservedLines(t *testing.T) {
 		t.Fatalf("named: %s", txt)
 	}
 }
+
+// TestTheGlowLightsOwnStateIsItsGoingOrStill: glow_light's state in Home Assistant, whoever changed it, is the glow's
+// going (on) or still (off) for her rules (taste_domain.llp's closed pair): one of the two at every beat. CONTROL:
+// another entity's state, or no glow_light set, changes nothing.
+func TestTheGlowLightsOwnStateIsItsGoingOrStill(t *testing.T) {
+	now := time.Date(2026, 12, 8, 20, 0, 0, 0, time.UTC)
+	p := &P{cfg: Config{GlowLight: "light.invented_bedroom"}, glow: &Glow{T: newHost(t, nil, nil, &now), Now: func() time.Time { return now }, Say: func([]string) {}}}
+	has := func(line string) bool {
+		for _, l := range p.glow.Tick() {
+			if l == line {
+				return true
+			}
+		}
+		return false
+	}
+	if !has("+still") {
+		t.Fatalf("before any reading: not still")
+	}
+	p.glowLit("light.another_lamp", "on")
+	if has("+going") || has("-still") {
+		t.Fatalf("CONTROL: another lamp lit the glow")
+	}
+	p.glowLit("light.invented_bedroom", "on")
+	if l := p.glow.Tick(); !reflect.DeepEqual(l, []string{"+going", "-still"}) && !reflect.DeepEqual(l, []string{"-still", "+going"}) {
+		t.Fatalf("lit by hand: %q", l)
+	}
+	p.glowLit("light.invented_bedroom", "off")
+	if !has("+still") {
+		t.Fatalf("off by hand: not still")
+	}
+	p.cfg.GlowLight = ""
+	p.glowLit("light.invented_bedroom", "on")
+	if has("+going") {
+		t.Fatalf("CONTROL: no glow_light set, a reading lit it")
+	}
+}

@@ -59,7 +59,7 @@ func Was(name string) []string {
 		return engage("to_begin")
 	case "mood_on", "mood_change", "mood_glow_on", "mood_glow_change", "her_glow":
 		return append(engage("of_mood"), "moody("+arg("M")+")")
-	case "off":
+	case "off", "off_outside": // off_outside: what was started outside her (taste_domain.llp, 2026-12-18)
 		return []string{"release"}
 	case "up":
 		return []string{"stepped(up)"}

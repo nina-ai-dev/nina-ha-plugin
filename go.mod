@@ -4,8 +4,8 @@ go 1.26.0
 
 require (
 	github.com/gorilla/websocket v1.5.3
-	github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261216052531-ef167b6f30b7
-	github.com/nina-ai-dev/nina-live v0.6.4-0.20261215213223-5e2682b0df10
+	github.com/metis-lang-dev/metis-worlds/libs/semantic-world/go v0.0.0-20261216173326-702b4da4f9ae
+	github.com/nina-ai-dev/nina-live v0.7.2-0.20261218154759-2e549f75f932
 	gopkg.in/yaml.v3 v3.0.1
 )
 
@@ -26,9 +26,9 @@ require (
 	github.com/k2-fsa/sherpa-onnx-go-windows v1.13.6 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/maxhawkins/go-webrtcvad v0.0.0-20210121163624-be60036f3083 // indirect
-	github.com/metis-lang-dev/metis-runtime v0.1.1-0.20261215212633-ee16f270319e // indirect
+	github.com/metis-lang-dev/metis-runtime v0.1.1-0.20261218145902-15ee2b866b43 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect
-	github.com/nina-ai-dev/fsttm-live v0.0.0-20261215111617-6fba719e5924 // indirect
+	github.com/nina-ai-dev/fsttm-live v0.0.0-20261217213319-296755a2dea5 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/sky-valley/pi v1.6.32 // indirect
 	github.com/warthog618/go-gpiocdev v0.10.0 // indirect

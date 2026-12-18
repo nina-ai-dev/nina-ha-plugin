@@ -78,6 +78,7 @@ config:                         # her Settings' card for this plugin: where Home
   - {key: url, label: "Home Assistant's address", kind: url, default: "http://homeassistant.local:8123", help: "where your Home Assistant answers"}
   - {key: token, label: "A long-lived access token", kind: secret, help: "Home Assistant: your profile, Security, Long-lived access tokens"}
   - {key: glow_script, label: "The Echo's light: its script", kind: text, help: "a script that says commands to Alexa (alexa_quiet); empty: no glow"}
+  - {key: glow_light, label: "The Echo's light: its entity", kind: text, help: "the same light in Home Assistant (light.…), read for whether it is on, whoever turned it on; empty: only her own colours count"}
   - {key: persona_sensor, label: "Her persona's sensor", kind: text, help: "her mood shown on Home Assistant's dashboards (sensor.nina_persona); empty: not"}
   - {key: radar, label: "A radar's sensor", kind: text, help: "someone in front of her screen (sensor.nina_viewer); empty: none"}
   - {key: config_mcp, label: "ha-mcp's address", kind: url, help: "Home Assistant's configuration for her tasks (http://127.0.0.1:8086/mcp); empty: only its own MCP"}
