@@ -2,3 +2,5 @@
 .metis/
 # image.lock names the folders the image was built in, on the machine that built it: the runtime reads none of it
 image.lock
+__pycache__/
+.pytest_cache/
