@@ -1,9 +1,0 @@
-% A device named without its room where the home has more than one (the handle ua: the map's unnamed words):
-% refused, the reason naming the rooms that have one ({W}: the host names them from the map), so the conversation
-% asks which room. The rules never pick one. Fixed for every home: where the home has one, its unnamed words are
-% that device's own and this never fires.
-catalog air_which 2.
-stage serve {
-  %% I can't tell which ventilation unit you mean: there is one in {W}. Which room?
-  which_air [dyn] : cmd_air(V, ua) * of_units(W) * act_of(V, A) -o refused(A).
-}

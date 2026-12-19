@@ -1,5 +1,6 @@
 # Home Assistant tied to Nina's ontology (nina-narratives methodology/ONTOLOGY-FIRST.md; checked by
-# ontology/providers.py). Its domains' verbs are tied by their own ports (domains/<pkg>/port.llp), and its
+# ontology/providers.py). The household's packages' verbs are tied by their own ports (nina-household-plugin
+# domains/<pkg>/port.llp), and its
 # automations' operations by ontology/automations.yaml; this file is for its module's own tools, readings and skill.
 ontology: nina_ontology
 entities:
@@ -13,7 +14,7 @@ tools:
   # these are its deeds.
   ha_automation: {class: automation_definition, by: action, deeds: {set: install, remove: retire}}
 readings:
-  temperature: {quality: temperature, sphere: here}   # as comfort observes them (domains/comfort/port.llp)
+  temperature: {quality: temperature, sphere: here}   # as comfort observes them (nina-household-plugin domains/comfort/port.llp)
   humidity: {quality: humidity, sphere: here}
 provides:
   home: [lighting, airing, heating, scene, mood]   # lights, air, comfort, scenes, moods (no TV: the maintainer, 2026-12-10)

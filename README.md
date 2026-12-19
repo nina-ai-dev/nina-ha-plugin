@@ -1,18 +1,13 @@
 # nina-ha-plugin
 
-Nina's **Home Assistant plugin**: the home's competence. Its knowledge is the certified Metis domains for the
-ventilation, the TV, the scenes and a room's comfort (`domains/`), built on Home Assistant's entity schema. Its
-binding is Home Assistant over MCP: the home's discovery (`discover/`) and the carrier of the world's orders. The
+Nina's **Home Assistant plugin**: it provides the home, its rooms found (`discover/`) and its devices carried out,
+through Home Assistant over MCP. It holds no rules: how she behaves with the devices (the ventilation, the scenes, a
+room's comfort) is the household's, and those packages went to nina-household-plugin `domains/` on 2026-12-19. The
 lights are no longer here: since nina-narratives HOME-MODEL.md §10 step 7 her member `devices` (nina-narratives
 `devices/devices`, provider-neutral) takes every provider's devices by subject. The architecture: nina-live
 `docs/design/plugins.md`.
 
 - `plugin.yaml` is the manifest: the plugin's parts, and where each part not yet here lives now.
-- `domains/<pkg>` holds the packages, moved here with their history from nina-narratives `devices/`, which now
-  links them (`devices/<pkg> -> ../../nina-ha-plugin/domains/<pkg>`). Check this repo out beside nina-narratives.
-- `domains/images.golden` holds each package's image, built in its composition with the pinned metisc.
-- CI (`.github/workflows/certify.yml`) checks these images, then the catalog's whole certification with this
-  version of the plugin in it. No LLM is involved.
 
 Deployed by nina-ha-integration ("Nina with Home Assistant").
 
