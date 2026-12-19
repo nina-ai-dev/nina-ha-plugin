@@ -66,6 +66,8 @@ pred kept(ventilator) : home.
 pred missed(ventilator) : home.
 pred advise_winter(ventilator) : home.
 pred noted(ventilator) : home.
+pred boost_when_running(ventilator) : home.   % a boost asked of a stopped unit: started, its boost waits for the world
+pred boost_on_run(ventilator) : home.         % the start taken by the world: the boost waits for the reading that it runs
 
 stage serve {
   %% {U} is stopped.
@@ -128,8 +130,22 @@ stage serve {
   normal_already [dyn] : cmd_air(normal, U) * $mode(U, normal) -o refused(normal).
   %% I can't set night mode: {U} is stopped. Start it first.
   night_stopped [dyn] : cmd_air(night, U) * $power(off, U) * $stopped(U) * $mode(U, M) * other_mode(M, night) -o refused(night).
-  %% I can't boost: {U} is stopped. Start it first.
-  boost_stopped [dyn] : cmd_air(boost, U) * $power(off, U) * $stopped(U) * $mode(U, M) * other_mode(M, boost) -o refused(boost).
+  % boost on a stopped unit: two deeds of one ask, the start now and the boost once the world says it runs (the user,
+  % 2026-12-19: "world should Set the state, and domain rules should start prana and then boost"); the person hears one
+  % result. The start's wish waits for the world to take the command (power unconfirmed: the host's prediction for its
+  % grace), so it never reads the stopped reading of the same beat as a failure; then the reading decides.
+  %% I start {U}, and boost it as soon as it runs.
+  air_on_then_boost [dyn] : cmd_air(boost, U) * $power(off, U) * $stopped(U) * $mode(U, M) * other_mode(M, boost) * $unit_ok(U) -o boost_when_running(U) * done(boost).
+  %% {U} has taken the start; its boost waits for it to run.
+  boost_start_taken [dyn] : boost_when_running(U) * $power(unconfirmed, U) -o boost_on_run(U).
+  %% {U} runs now: I boost it.
+  air_boost_once_running [dyn] : boost_on_run(U) * $power(on, U) * mode(U, M) * other_mode(M, boost) * $unit_ok(U) -o mode(U, boost) * done(boost).
+  %% {U} did not start, so I did not boost it.
+  boost_not_started [dyn] : boost_on_run(U) * $power(off, U) * $stopped(U) -o refused(boost).
+  %% I can't boost {U}: it does not answer.
+  boost_start_missing [dyn] : boost_when_running(U) * $unit_missing(U) -o refused(boost).
+  %% I can't boost {U}: it stopped answering as it started.
+  boost_run_missing [dyn] : boost_on_run(U) * $unit_missing(U) -o refused(boost).
   %% I can't set night mode yet: {U} has not confirmed whether it runs. Ask me again in a moment.
   night_unconfirmed [dyn] : cmd_air(night, U) * $power(unconfirmed, U) * $mode(U, M) * other_mode(M, night) -o refused(night).
   %% I can't boost yet: {U} has not confirmed whether it runs. Ask me again in a moment.

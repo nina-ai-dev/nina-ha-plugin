@@ -43,3 +43,19 @@ steps:
   - {say: "it did not obey: it still runs, and is still known to", shown: false, going: {airing: 1}}
   - {say: "once more", ask: "OFF", as: owner, slots: {device: u1}, answer: go, rule: "air_off_cold[U=u1]", ends: done, going: {airing: 1}}
   - {say: "and a reading shows it stopped", shown: true, going: {}}
+  # boost on a stopped unit (the user, 2026-12-19): the start now and the boost once the world says it runs, one ask
+  - {say: "the first unit's reading says it is stopped", world: ["-power(on,u1)", "+power(off,u1)", "+stopped(u1)"]}
+  - {say: "boost on the stopped unit: it is started, its boost waits", ask: BOOST, as: owner, slots: {device: u1}, answer: go, rule: "air_on_then_boost[U=u1,M=normal]", ends: done, fired: ["air_on_then_boost[U=u1,M=normal]"]}
+  - {say: "the world takes the start", world: ["-power(off,u1)", "+power(unconfirmed,u1)"]}
+  - {say: "its boost waits for the reading", beat: true, rule: "boost_start_taken[U=u1]"}
+  - {say: "the reading says it runs", world: ["-power(unconfirmed,u1)", "+power(on,u1)", "-stopped(u1)"]}
+  - {say: "so it is boosted, with no second ask", beat: true, rule: "air_boost_once_running[U=u1,M=normal]"}
+  - {say: "back to normal", ask: NORMAL, as: owner, slots: {device: u1}, answer: go, rule: "normal_from_boost[U=u1]", ends: done}
+  - {say: "CONTROL: boost on a running unit is one deed", ask: BOOST, as: owner, slots: {device: u1}, answer: go, rule: "air_boost[U=u1]", ends: done, fired: ["air_boost[U=u1]"]}
+  - {say: "and back to normal, then stopped", ask: NORMAL, as: owner, slots: {device: u1}, answer: go, rule: "normal_from_boost[U=u1]", ends: done}
+  - {say: "its reading says stopped", world: ["-power(on,u1)", "+power(off,u1)", "+stopped(u1)"]}
+  - {say: "CONTROL: boost on a unit that will not start: started", ask: BOOST, as: owner, slots: {device: u1}, answer: go, rule: "air_on_then_boost[U=u1,M=normal]", ends: done}
+  - {say: "the world takes the start", world: ["-power(off,u1)", "+power(unconfirmed,u1)"]}
+  - {say: "its boost waits", beat: true, rule: "boost_start_taken[U=u1]"}
+  - {say: "but the reading says it is still stopped", world: ["-power(unconfirmed,u1)", "+power(off,u1)"]}
+  - {say: "so it is not boosted, and the person is told", beat: true, rule: "boost_not_started[U=u1]"}
